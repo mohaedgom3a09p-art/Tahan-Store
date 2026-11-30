@@ -1437,7 +1437,12 @@
                 });
                 const data = await res.json();
                 if (data.ok) {
-                    appliedPromo = { code: data.code, prize: data.prize, discountPercent: data.discountPercent || 0 };
+                    let pct = parseInt(data.discountPercent) || 0;
+                    if (!pct && data.prize) {
+                        const pm = String(data.prize).match(/(\d+)\s*%/);
+                        if (pm) pct = parseInt(pm[1]) || 0;
+                    }
+                    appliedPromo = { code: data.code, prize: data.prize, discountPercent: pct };
                     localStorage.setItem('tahan_applied_promo', JSON.stringify(appliedPromo));
                     playSuccessSound();
                     showToast(currentLang === 'ar' ? `تم تفعيل الكود: ${data.prize} 🎉` : `Promo applied: ${data.prize}`);
@@ -1511,8 +1516,9 @@
 
             let finalEgp = rawTotalEgp;
             if (appliedPromo && appliedPromo.discountPercent > 0) {
-                finalEgp = Math.max(0, Math.round(rawTotalEgp * (1 - appliedPromo.discountPercent / 100)));
-                totalEgpDisplay.innerHTML = `<span class="line-through text-xs text-slate-500 ml-1">${rawTotalEgp}</span> ${finalEgp} ج`;
+                const discountAmount = Math.round(rawTotalEgp * (appliedPromo.discountPercent / 100));
+                finalEgp = Math.max(0, rawTotalEgp - discountAmount);
+                totalEgpDisplay.innerHTML = `<span class="line-through text-xs text-slate-500 ml-1">${rawTotalEgp} ج</span> <span class="text-emerald-400 font-black">${finalEgp} ج</span> <span class="text-[11px] text-amber-300">(-${appliedPromo.discountPercent}%)</span>`;
             } else {
                 totalEgpDisplay.innerText = `${finalEgp} ج`;
             }
