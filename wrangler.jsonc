@@ -1,15 +1,20 @@
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tahan-store",
   "main": "worker.js",
-  "compatibility_date": "2026-04-01",
-  "assets": {
-    "directory": ".",
-    "binding": "ASSETS"
+  "compatibility_date": "2025-02-04",
+  "observability": {
+    "enabled": true
   },
+
+  // Add this to your wrangler.jsonc
   "kv_namespaces": [
     {
       "binding": "STORE_KV",
-      "id": "860db39c985140cfaec318a9824b8cb7"
+      "id": "0af6b33953c64dd08777880dee00e09a",
+      
+      // Optional: preview_id used when running `wrangler dev` for local dev
+      "preview_id": "<ID_OF_PREVIEW_KV_NAMESPACE_FOR_LOCAL_DEVELOPMENT>"
     }
   ]
 }
