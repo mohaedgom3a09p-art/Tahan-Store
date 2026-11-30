@@ -481,17 +481,33 @@
         .wheel-pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 24px solid #facc15; z-index: 10; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6)); }
         #wheelCanvas { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--accent-primary); box-shadow: 0 0 25px var(--glow-color-1); transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
 
-        /* درج سلة المشتريات */
+        /* درج سلة المشتريات + قسم البروموكود */
         .cart-drawer-overlay { position: fixed; inset: 0; background: rgba(4, 6, 18, 0.85); z-index: 600; opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.25s ease; }
         .cart-drawer-overlay.active { opacity: 1; pointer-events: auto; visibility: visible; }
         .cart-drawer { position: fixed; top: 0; bottom: 0; right: 0; width: 100%; max-width: 420px; background: #0b1124; border-left: 1px solid rgba(255, 255, 255, 0.15); border-radius: 34px 0 0 34px; z-index: 601; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.28s ease-out; padding: 24px 20px; }
         html[dir="ltr"] .cart-drawer { right: auto; left: 0; border-left: none; border-right: 1px solid rgba(255, 255, 255, 0.15); border-radius: 0 34px 34px 0; transform: translateX(-100%); }
         .cart-drawer-overlay.active .cart-drawer { transform: translateX(0); }
-        .cart-items-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; margin: 16px 0; }
+        .cart-items-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; margin: 12px 0; }
         .cart-item-card { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 24px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; }
         .cart-qty-ctrl { display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.07); padding: 4px 10px; border-radius: 999px; }
         .qty-btn { color: #94a3b8; font-size: 14px; font-weight: 900; padding: 0 4px; }
-        .cart-total-box { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 26px; padding: 16px; margin-bottom: 16px; }
+
+        .promo-box {
+            display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 999px; padding: 4px 6px 4px 14px;
+        }
+        html[dir="ltr"] .promo-box { padding: 4px 14px 4px 6px; }
+        .promo-box input {
+            flex: 1; background: transparent; border: none; outline: none; color: #fff;
+            font-size: 13px; font-weight: 700; text-transform: uppercase;
+        }
+        .promo-apply-btn {
+            background: linear-gradient(135deg, #facc15, #f97316); color: #0b1120;
+            padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 900; border: none;
+        }
+
+        .cart-total-box { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 26px; padding: 14px 16px; margin-bottom: 14px; }
         .whatsapp-checkout-btn { background: #22c55e; color: #ffffff; padding: 14px; border-radius: 999px; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 
         .payment-methods-list { display: flex; flex-direction: column; gap: 13px; }
@@ -734,7 +750,6 @@
 
             <!-- روابط السوشيال ميديا والدعم الداخلي -->
             <div class="links-wrapper">
-                <!-- زرار تواصل مع الدعم جوه الموقع نفسه -->
                 <div onclick="openSupportModal()" class="social-button btn-support">
                     <div class="btn-content-right">
                         <div class="icon-square"><i class="fa-solid fa-headset"></i></div>
@@ -796,9 +811,7 @@
                     <i class="fa-solid fa-headset" style="color: #c084fc;"></i>
                     <span data-i18n="support_modal_title">تواصل مع الدعم الفني</span>
                 </div>
-                <div class="close-modal-btn" onclick="closeSupportModal()">
-                    <i class="fa-solid fa-xmark"></i>
-                </div>
+                <div class="close-modal-btn" onclick="closeSupportModal()"><i class="fa-solid fa-xmark"></i></div>
             </div>
 
             <div class="text-xs text-slate-400 mb-3" data-i18n="support_modal_sub">اكتب بياناتك واستفسارك وهنتواصل معاك فوراً</div>
@@ -823,9 +836,7 @@
                     <i class="fa-solid fa-dharmachakra" style="color: #facc15;"></i>
                     <span data-i18n="wheel_modal_title">عجلة الحظ اليومية</span>
                 </div>
-                <div class="close-modal-btn" onclick="closeWheelModal()">
-                    <i class="fa-solid fa-xmark"></i>
-                </div>
+                <div class="close-modal-btn" onclick="closeWheelModal()"><i class="fa-solid fa-xmark"></i></div>
             </div>
 
             <div class="wheel-box">
@@ -850,9 +861,7 @@
                     <i class="fa-solid fa-qrcode" style="color: var(--accent-primary);"></i>
                     <span data-i18n="share_modal_title">مشاركة رابط المتجر</span>
                 </div>
-                <div class="close-modal-btn" onclick="closeShareModal()">
-                    <i class="fa-solid fa-xmark"></i>
-                </div>
+                <div class="close-modal-btn" onclick="closeShareModal()"><i class="fa-solid fa-xmark"></i></div>
             </div>
 
             <div class="text-xs text-slate-400 mb-2" data-i18n="share_modal_sub">امسح الكود بكاميرا الموبايل لفتح الموقع فوراً</div>
@@ -885,19 +894,14 @@
                 <div class="close-modal-btn" onclick="closePricingModal()"><i class="fa-solid fa-xmark"></i></div>
             </div>
 
-            <div class="tabs-header">
-                <button class="tab-btn active" onclick="switchGameTab('pubg', this)" data-i18n="tab_pubg">ببجي (PUBG)</button>
-                <button class="tab-btn" onclick="switchGameTab('freefire', this)" data-i18n="tab_freefire">فري فاير (Free Fire)</button>
-                <button class="tab-btn" onclick="switchGameTab('tiktok', this)" data-i18n="tab_tiktok">تيك توك (TikTok)</button>
-                <button class="tab-btn" onclick="switchGameTab('efootball', this)" data-i18n="tab_efootball">بيس (eFootball)</button>
-                <button class="tab-btn" onclick="switchGameTab('roblox', this)" data-i18n="tab_roblox">روبوكس (Roblox)</button>
-            </div>
+            <!-- التبويبات تتولد ديناميكياً حسب الألعاب الموجودة في البوت -->
+            <div class="tabs-header" id="gameTabsHeader"></div>
 
             <div class="pricing-scroll-area" id="pricingContentArea"></div>
         </div>
     </div>
 
-    <!-- درج سلة المشتريات -->
+    <!-- درج سلة المشتريات + خانة البروموكود -->
     <div class="cart-drawer-overlay" id="cartDrawerOverlay" onclick="if(event.target.id==='cartDrawerOverlay') closeCartDrawer()">
         <div class="cart-drawer">
             <div class="modal-header">
@@ -910,6 +914,14 @@
 
             <div class="cart-items-scroll" id="cartItemsList"></div>
 
+            <!-- خانة إدخال البروموكود -->
+            <div class="promo-box">
+                <i class="fa-solid fa-ticket text-amber-400"></i>
+                <input type="text" id="promoCodeInput" placeholder="أدخل البروموكود هنا..." data-i18n-ph="ph_promo">
+                <button class="promo-apply-btn" onclick="applyPromoCode()" data-i18n="apply_promo_btn">تفعيل</button>
+            </div>
+            <div id="activePromoBadge" class="text-xs font-bold text-amber-300 mb-2 px-2 hidden"></div>
+
             <div class="cart-total-box">
                 <div class="flex justify-between items-center mb-1">
                     <span class="text-sm font-bold text-slate-400" data-i18n="cart_total_egp">المجموع بالجنيه:</span>
@@ -921,7 +933,7 @@
                 </div>
             </div>
 
-            <button class="whatsapp-checkout-btn" onclick="checkoutViaWhatsApp()">
+            <button class="whatsapp-checkout-btn" id="checkoutWaBtn" onclick="checkoutViaWhatsApp()">
                 <i class="fa-brands fa-whatsapp text-xl"></i>
                 <span data-i18n="checkout_btn">إرسال الطلب عبر واتساب</span>
             </button>
@@ -1103,13 +1115,10 @@
                 ph_name: 'الاسم بالكامل',
                 ph_phone: 'رقم الهاتف أو الواتساب للتواصل (مثال: 010xxxxxxxx)',
                 ph_msg: 'اكتب استفسارك أو تفاصيل طلبك هنا...',
+                ph_promo: 'أدخل البروموكود هنا...',
+                apply_promo_btn: 'تفعيل',
                 send_support_btn: 'إرسال الاستفسار',
                 pricing_modal_title: 'أسعار شحن الألعاب',
-                tab_pubg: 'ببجي (PUBG)',
-                tab_freefire: 'فري فاير (Free Fire)',
-                tab_tiktok: 'تيك توك (TikTok)',
-                tab_efootball: 'بيس (eFootball)',
-                tab_roblox: 'روبوكس (Roblox)',
                 payment_modal_title: 'طرق الدفع والشحن المعتمدة',
                 pay_instapay: 'إنستاباي (InstaPay)',
                 pay_vodafone: 'فودافون كاش (Vodafone)',
@@ -1146,13 +1155,10 @@
                 ph_name: 'Full Name',
                 ph_phone: 'Phone or WhatsApp Number',
                 ph_msg: 'Write your inquiry or order details here...',
+                ph_promo: 'Enter promo code...',
+                apply_promo_btn: 'Apply',
                 send_support_btn: 'Send Inquiry',
                 pricing_modal_title: 'Game Top-Up Prices',
-                tab_pubg: 'PUBG Mobile',
-                tab_freefire: 'Free Fire',
-                tab_tiktok: 'TikTok',
-                tab_efootball: 'eFootball',
-                tab_roblox: 'Roblox',
                 payment_modal_title: 'Accepted Payment Methods',
                 pay_instapay: 'InstaPay',
                 pay_vodafone: 'Vodafone Cash',
@@ -1178,102 +1184,22 @@
         let USD_FIXED_RATE = 50.0;
         let isOnline = true;
         let wheelConfig = { enabled: false, cooldownHours: 24, prizes: [] };
+        let gamesMeta = {
+            pubg: { ar: "ببجي (PUBG)", en: "PUBG Mobile" },
+            freefire: { ar: "فري فاير (Free Fire)", en: "Free Fire" },
+            tiktok: { ar: "تيك توك (TikTok)", en: "TikTok" },
+            efootball: { ar: "بيس (eFootball)", en: "eFootball" },
+            roblox: { ar: "روبوكس (Roblox)", en: "Roblox" }
+        };
         let gamesData = {
             pubg: [
                 { type: 'header', title: 'أسعار PUBG ID', title_en: 'PUBG Mobile ID Prices' },
-                { id: 'p_35', name: '35 شدة', name_en: '35 UC', egp: 35 },
-                { id: 'p_60', name: '60 شدة', name_en: '60 UC', egp: 60 },
-                { id: 'p_325', name: '325 شدة', name_en: '325 UC', egp: 250 },
-                { id: 'p_385', name: '385 شدة', name_en: '385 UC', egp: 310 },
-                { id: 'p_660', name: '660 شدة', name_en: '660 UC', egp: 490 },
-                { id: 'p_720', name: '720 شدة', name_en: '720 UC', egp: 540 },
-                { id: 'p_1800', name: '1800 شدة', name_en: '1800 UC', egp: 1200 },
-                { id: 'p_3850', name: '3850 شدة', name_en: '3850 UC', egp: 2400 },
-                { id: 'p_8100', name: '8100 شدة', name_en: '8100 UC', egp: 4500 },
-                { id: 'p_16200', name: '16200 شدة', name_en: '16200 UC', egp: 9000 },
-                { type: 'header', title: 'أسعار PUBG QR', title_en: 'PUBG Mobile QR Prices' },
-                { id: 'pq_60', name: '60 شدة (QR)', name_en: '60 UC (QR)', egp: 60 },
-                { id: 'pq_230', name: '230 شدة (QR)', name_en: '230 UC (QR)', egp: 230 },
-                { id: 'pq_385', name: '385 شدة (QR)', name_en: '385 UC (QR)', egp: 290 },
-                { id: 'pq_650', name: '650 شدة (QR)', name_en: '650 UC (QR)', egp: 450 },
-                { id: 'pq_710', name: '710 شدة (QR)', name_en: '710 UC (QR)', egp: 500 },
-                { id: 'pq_1100', name: '1100 شدة (QR)', name_en: '1100 UC (QR)', egp: 1100 },
-                { id: 'pq_2150', name: '2150 شدة (QR)', name_en: '2150 UC (QR)', egp: 2150 },
-                { id: 'pq_4300', name: '4300 شدة (QR)', name_en: '4300 UC (QR)', egp: 4300 },
-                { id: 'pq_16200', name: '16200 شدة (QR)', name_en: '16200 UC (QR)', egp: 8500 },
-                { type: 'header', title: 'عروض الازدهار والاشتراكات', title_en: 'Subscriptions & Passes' },
-                { id: 'p_sub1', name: 'الانضمام الأول', name_en: 'First Join', egp: 60 },
-                { id: 'p_sub2', name: 'الانضمام الثاني', name_en: 'Second Join', egp: 160 },
-                { id: 'p_sub3', name: 'الانضمام الثالث', name_en: 'Third Join', egp: 255 },
-                { id: 'p_prm', name: 'برايم عادي', name_en: 'Prime', egp: 70 },
-                { id: 'p_prm_plus', name: 'برايم بلس', name_en: 'Prime Plus', egp: 480 }
+                { id: 'p35', name: '35 شدة', name_en: '35 UC', egp: 35 },
+                { id: 'p60', name: '60 شدة', name_en: '60 UC', egp: 60 },
+                { id: 'p325', name: '325 شدة', name_en: '325 UC', egp: 250 },
+                { id: 'p660', name: '660 شدة', name_en: '660 UC', egp: 490 }
             ],
-            freefire: [
-                { type: 'header', title: 'أسعار شحن Free Fire بالأيدي (ID)', title_en: 'Free Fire ID Top-up' },
-                { id: 'ff_110', name: '110 جوهرة', name_en: '110 Diamonds', egp: 60 },
-                { id: 'ff_231', name: '231 جوهرة', name_en: '231 Diamonds', egp: 120 },
-                { id: 'ff_341', name: '341 جوهرة', name_en: '341 Diamonds', egp: 165 },
-                { id: 'ff_462', name: '462 جوهرة', name_en: '462 Diamonds', egp: 220 },
-                { id: 'ff_583', name: '583 جوهرة', name_en: '583 Diamonds', egp: 275 },
-                { id: 'ff_1045', name: '1045 جوهرة', name_en: '1045 Diamonds', egp: 470 },
-                { id: 'ff_1188', name: '1188 جوهرة', name_en: '1188 Diamonds', egp: 530 },
-                { id: 'ff_2002', name: '2002 جوهرة', name_en: '2002 Diamonds', egp: 900 },
-                { id: 'ff_3003', name: '3003 جوهرة', name_en: '3003 Diamonds', egp: 1300 },
-                { id: 'ff_4070', name: '4070 جوهرة', name_en: '4070 Diamonds', egp: 1800 },
-                { id: 'ff_5071', name: '5071 جوهرة', name_en: '5071 Diamonds', egp: 2450 },
-                { id: 'ff_10021', name: '10021 جوهرة', name_en: '10021 Diamonds', egp: 4300 },
-                { type: 'header', title: 'أسعار فري فاير (حساب)', title_en: 'Free Fire Account Login' },
-                { id: 'ff_acc_110', name: '110 جوهرة (حساب)', name_en: '110 Diamonds (Login)', egp: 60 },
-                { id: 'ff_acc_310', name: '310 جوهرة (حساب)', name_en: '310 Diamonds (Login)', egp: 145 },
-                { id: 'ff_acc_520', name: '520 جوهرة (حساب)', name_en: '520 Diamonds (Login)', egp: 210 },
-                { id: 'ff_acc_1060', name: '1060 جوهرة (حساب)', name_en: '1060 Diamonds (Login)', egp: 380 },
-                { id: 'ff_acc_2180', name: '2180 جوهرة (حساب)', name_en: '2180 Diamonds (Login)', egp: 750 },
-                { id: 'ff_acc_3240', name: '3240 جوهرة (حساب)', name_en: '3240 Diamonds (Login)', egp: 1130 },
-                { id: 'ff_acc_5600', name: '5600 جوهرة (حساب)', name_en: '5600 Diamonds (Login)', egp: 1800 },
-                { id: 'ff_acc_11200', name: '11200 جوهرة (حساب)', name_en: '11200 Diamonds (Login)', egp: 3550 },
-                { type: 'header', title: 'العضويات والعروض الخاصة', title_en: 'Memberships & Special Drops' },
-                { id: 'ff_w', name: 'العضوية الأسبوعية +100', name_en: 'Weekly Membership +100', egp: 125 },
-                { id: 'ff_m', name: 'العضوية الشهرية +500', name_en: 'Monthly Membership +500', egp: 530 },
-                { id: 'ff_w_acc', name: 'أسبوعي (حساب) +100', name_en: 'Weekly (Login) +100', egp: 85 },
-                { id: 'ff_m_acc', name: 'شهري (حساب) +500', name_en: 'Monthly (Login) +500', egp: 380 },
-                { id: 'ff_dr1', name: 'دروب 1', name_en: 'Airdrop Tier 1', egp: 50 },
-                { id: 'ff_dr2', name: 'دروب 2', name_en: 'Airdrop Tier 2', egp: 100 },
-                { id: 'ff_lvl', name: 'باقة المستوى (ID)', name_en: 'Level Up Pass (ID)', egp: 200 }
-            ],
-            tiktok: [
-                { type: 'header', title: 'أسعار عملات TikTok', title_en: 'TikTok Coins Rates' },
-                { id: 'tt_70', name: '70 عملة', name_en: '70 Coins', egp: 60 },
-                { id: 'tt_200', name: '200 عملة', name_en: '200 Coins', egp: 140 },
-                { id: 'tt_350', name: '350 عملة', name_en: '350 Coins', egp: 230 },
-                { id: 'tt_500', name: '500 عملة', name_en: '500 Coins', egp: 300 },
-                { id: 'tt_700', name: '700 عملة', name_en: '700 Coins', egp: 440 },
-                { id: 'tt_1000', name: '1000 عملة', name_en: '1000 Coins', egp: 580 },
-                { id: 'tt_2000', name: '2000 عملة', name_en: '2000 Coins', egp: 1150 },
-                { id: 'tt_3000', name: '3000 عملة', name_en: '3000 Coins', egp: 1730 },
-                { id: 'tt_5000', name: '5000 عملة', name_en: '5000 Coins', egp: 2900 }
-            ],
-            efootball: [
-                { type: 'header', title: 'أسعار كوينز eFootball', title_en: 'eFootball Coins Rates' },
-                { id: 'ef_130', name: '130 كوين', name_en: '130 Coins', egp: 70 },
-                { id: 'ef_300', name: '300 كوين', name_en: '300 Coins', egp: 150 },
-                { id: 'ef_550', name: '550 كوين', name_en: '550 Coins', egp: 250 },
-                { id: 'ef_750', name: '750 كوين', name_en: '750 Coins', egp: 340 },
-                { id: 'ef_1040', name: '1040 كوين', name_en: '1040 Coins', egp: 450 },
-                { id: 'ef_2130', name: '2130 كوين', name_en: '2130 Coins', egp: 890 },
-                { id: 'ef_3250', name: '3250 كوين', name_en: '3250 Coins', egp: 1300 },
-                { id: 'ef_5700', name: '5700 كوين', name_en: '5700 Coins', egp: 2150 },
-                { id: 'ef_12800', name: '12800 كوين', name_en: '12800 Coins', egp: 4300 }
-            ],
-            roblox: [
-                { type: 'header', title: 'أسعار روبوكس Roblox', title_en: 'Roblox Robux Rates' },
-                { id: 'rb_80', name: '80 روبوكس', name_en: '80 Robux', egp: 60 },
-                { id: 'rb_160', name: '160 روبوكس', name_en: '160 Robux', egp: 120 },
-                { id: 'rb_400', name: '400 روبوكس', name_en: '400 Robux', egp: 240 },
-                { id: 'rb_800', name: '800 روبوكس', name_en: '800 Robux', egp: 480 },
-                { id: 'rb_1600', name: '1600 روبوكس', name_en: '1600 Robux', egp: 940 },
-                { id: 'rb_2400', name: '2400 روبوكس', name_en: '2400 Robux', egp: 1420 },
-                { id: 'rb_3200', name: '3200 روبوكس', name_en: '3200 Robux', egp: 1850 }
-            ]
+            freefire: [], tiktok: [], efootball: [], roblox: []
         };
 
         async function loadLiveConfigFromBot() {
@@ -1292,7 +1218,9 @@
                     updateStatusUI();
                 }
                 if (cfg.usdRate) USD_FIXED_RATE = parseFloat(cfg.usdRate) || 50.0;
-                if (cfg.games && cfg.games.pubg && cfg.games.pubg.length > 0) gamesData = cfg.games;
+                if (cfg.gamesMeta && Object.keys(cfg.gamesMeta).length > 0) gamesMeta = cfg.gamesMeta;
+                if (cfg.games && Object.keys(cfg.games).length > 0) gamesData = cfg.games;
+
                 if (cfg.ticker && cfg.ticker.enabled && cfg.ticker.text) {
                     document.getElementById('newsTickerText').innerText = cfg.ticker.text;
                     document.getElementById('newsTickerBar').classList.add('active');
@@ -1307,6 +1235,7 @@
                     document.getElementById('wheelTriggerBtn').classList.add('active');
                     drawWheel();
                 }
+                renderGameTabs();
                 renderCartItems();
             } catch (e) {}
         }
@@ -1336,6 +1265,7 @@
             });
 
             updateStatusUI();
+            renderGameTabs();
             if (document.getElementById('pricingModal').classList.contains('active')) renderPricingItems(currentActiveGame);
             renderCartItems();
         }
@@ -1358,7 +1288,6 @@
             }
         }
 
-        // إرسال نموذج الدعم الفني الداخلي مع إلزام رقم هاتف صحيح
         async function submitSupportForm(e) {
             e.preventDefault();
             const btn = document.getElementById('supSubmitBtn');
@@ -1399,11 +1328,24 @@
             }
         }
 
-        const gameDisplayNames = {
-            ar: { pubg: "ببجي", freefire: "فري فاير", tiktok: "تيك توك", efootball: "بيس", roblox: "روبوكس" },
-            en: { pubg: "PUBG Mobile", freefire: "Free Fire", tiktok: "TikTok", efootball: "eFootball", roblox: "Roblox" }
-        };
         let currentActiveGame = 'pubg';
+
+        function renderGameTabs() {
+            const header = document.getElementById('gameTabsHeader');
+            if (!header) return;
+            const keys = Object.keys(gamesMeta);
+            if (!keys.includes(currentActiveGame) && keys.length > 0) {
+                currentActiveGame = keys[0];
+            }
+            header.innerHTML = '';
+            keys.forEach(gKey => {
+                const btn = document.createElement('button');
+                btn.className = 'tab-btn' + (gKey === currentActiveGame ? ' active' : '');
+                btn.innerText = currentLang === 'en' ? (gamesMeta[gKey].en || gKey) : (gamesMeta[gKey].ar || gKey);
+                btn.onclick = () => switchGameTab(gKey, btn);
+                header.appendChild(btn);
+            });
+        }
 
         function renderPricingItems(gameKey) {
             const container = document.getElementById('pricingContentArea');
@@ -1451,10 +1393,18 @@
             renderPricingItems(gameKey);
         }
 
-        // سلة المشتريات
+        // سلة المشتريات والبروموكود
         let cart = JSON.parse(localStorage.getItem('tahan_cart_items') || '[]');
-        function saveCart() { localStorage.setItem('tahan_cart_items', JSON.stringify(cart)); updateCartBadge(); renderCartItems(); }
-        function updateCartBadge() { document.getElementById('cartBadgeCount').innerText = cart.reduce((sum, item) => sum + item.qty, 0); }
+        let appliedPromo = JSON.parse(localStorage.getItem('tahan_applied_promo') || 'null');
+
+        function saveCart() {
+            localStorage.setItem('tahan_cart_items', JSON.stringify(cart));
+            updateCartBadge();
+            renderCartItems();
+        }
+        function updateCartBadge() {
+            document.getElementById('cartBadgeCount').innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+        }
         function addToCart(itemId, gameKey) {
             playSuccessSound();
             const itemObj = (gamesData[gameKey] || []).find(i => i.id === itemId);
@@ -1474,10 +1424,57 @@
                 saveCart();
             }
         }
+
+        async function applyPromoCode() {
+            const input = document.getElementById('promoCodeInput');
+            const code = input.value.trim().toUpperCase();
+            if (!code) return;
+            playCyberClick();
+
+            try {
+                const res = await fetch('/api/promo/check', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ code })
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    appliedPromo = { code: data.code, prize: data.prize, discountPercent: data.discountPercent || 0 };
+                    localStorage.setItem('tahan_applied_promo', JSON.stringify(appliedPromo));
+                    playSuccessSound();
+                    showToast(currentLang === 'ar' ? `تم تفعيل الكود: ${data.prize} 🎉` : `Promo applied: ${data.prize}`);
+                    renderCartItems();
+                } else {
+                    appliedPromo = null;
+                    localStorage.removeItem('tahan_applied_promo');
+                    showToast(data.message || 'كود غير صالح');
+                    renderCartItems();
+                }
+            } catch (e) {
+                showToast('تعذر التحقق من الكود');
+            }
+        }
+
+        function removePromoCode() {
+            appliedPromo = null;
+            localStorage.removeItem('tahan_applied_promo');
+            document.getElementById('promoCodeInput').value = '';
+            renderCartItems();
+        }
+
         function renderCartItems() {
             const container = document.getElementById('cartItemsList');
             const totalEgpDisplay = document.getElementById('cartTotalEgpDisplay');
             const totalUsdDisplay = document.getElementById('cartTotalUsdDisplay');
+            const promoBadge = document.getElementById('activePromoBadge');
+
+            if (appliedPromo) {
+                document.getElementById('promoCodeInput').value = appliedPromo.code;
+                promoBadge.classList.remove('hidden');
+                promoBadge.innerHTML = `🎟️ مفعل: <b>${appliedPromo.code}</b> (${appliedPromo.prize}) <button onclick="removePromoCode()" class="text-red-400 underline mr-2">إلغاء</button>`;
+            } else {
+                promoBadge.classList.add('hidden');
+            }
 
             if (cart.length === 0) {
                 container.innerHTML = `<div class="text-center text-slate-500 py-10 font-bold">${i18nTranslations[currentLang].cart_empty}</div>`;
@@ -1486,13 +1483,14 @@
                 return;
             }
             const fragment = document.createDocumentFragment();
-            let totalEgp = 0;
+            let rawTotalEgp = 0;
             const isEn = (currentLang === 'en');
 
             cart.forEach(item => {
                 const itemTotal = item.egp * item.qty;
-                totalEgp += itemTotal;
-                const gameName = gameDisplayNames[currentLang][item.gameKey] || item.gameKey;
+                rawTotalEgp += itemTotal;
+                const gInfo = gamesMeta[item.gameKey] || { ar: item.gameKey, en: item.gameKey };
+                const gameName = isEn ? gInfo.en : gInfo.ar;
                 const displayName = isEn ? (item.name_en || item.name) : item.name;
                 const itemRow = document.createElement('div');
                 itemRow.className = 'cart-item-card';
@@ -1512,32 +1510,73 @@
             });
             container.innerHTML = '';
             container.appendChild(fragment);
-            totalEgpDisplay.innerText = `${totalEgp} ج`;
-            totalUsdDisplay.innerText = `$${(totalEgp / USD_FIXED_RATE).toFixed(2)}`;
+
+            let finalEgp = rawTotalEgp;
+            if (appliedPromo && appliedPromo.discountPercent > 0) {
+                finalEgp = Math.max(0, Math.round(rawTotalEgp * (1 - appliedPromo.discountPercent / 100)));
+                totalEgpDisplay.innerHTML = `<span class="line-through text-xs text-slate-500 ml-1">${rawTotalEgp}</span> ${finalEgp} ج`;
+            } else {
+                totalEgpDisplay.innerText = `${finalEgp} ج`;
+            }
+            totalUsdDisplay.innerText = `$${(finalEgp / USD_FIXED_RATE).toFixed(2)}`;
             refreshCursorHoverTargets();
         }
 
-        function checkoutViaWhatsApp() {
+        // التحقق من البروموكود لحظة الإرسال للواتساب (لو الأدمن عمله مستخدم يرفض الإرسال فوراً)
+        async function checkoutViaWhatsApp() {
             if (cart.length === 0) return showToast(currentLang === 'ar' ? 'السلة فارغة!' : 'Cart is empty!');
+
+            if (appliedPromo) {
+                try {
+                    const res = await fetch('/api/promo/check', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ code: appliedPromo.code })
+                    });
+                    const check = await res.json();
+                    if (!check.ok) {
+                        playCyberClick();
+                        alert(currentLang === 'ar'
+                            ? `⚠️ عذراً! البروموكود (${appliedPromo.code}) تم تحديده كمستخدم بالفعل ولا يمكن إتمام الطلب به.
+سيتم إلغاء الكود من السلة.`
+                            : `⚠️ Sorry! Promo code (${appliedPromo.code}) is already marked as USED.`);
+                        removePromoCode();
+                        return;
+                    }
+                } catch (e) {}
+            }
+
             playSuccessSound();
-            let totalEgp = 0, itemsText = "";
+            let rawTotalEgp = 0, itemsText = "";
             const isEn = (currentLang === 'en');
             cart.forEach((item, idx) => {
                 const itemTotal = item.egp * item.qty;
-                totalEgp += itemTotal;
-                const gameName = gameDisplayNames[currentLang][item.gameKey] || item.gameKey;
+                rawTotalEgp += itemTotal;
+                const gInfo = gamesMeta[item.gameKey] || { ar: item.gameKey, en: item.gameKey };
+                const gameName = isEn ? gInfo.en : gInfo.ar;
                 const displayName = isEn ? (item.name_en || item.name) : item.name;
                 itemsText += `
 ${idx + 1}. [${gameName}] - ${displayName} (×${item.qty}) = ${itemTotal} ج`;
             });
-            const totalUsd = (totalEgp / USD_FIXED_RATE).toFixed(2);
+
+            let finalEgp = rawTotalEgp;
+            let promoLine = "";
+            if (appliedPromo) {
+                if (appliedPromo.discountPercent > 0) {
+                    finalEgp = Math.max(0, Math.round(rawTotalEgp * (1 - appliedPromo.discountPercent / 100)));
+                }
+                promoLine = `
+🎟️ البروموكود: ${appliedPromo.code} (${appliedPromo.prize})`;
+            }
+
+            const totalUsd = (finalEgp / USD_FIXED_RATE).toFixed(2);
             const message = currentLang === 'ar'
-                ? `السلام عليكم، عايز أطلب الباقات دي من Tahan Store:${itemsText}
+                ? `السلام عليكم، عايز أطلب الباقات دي من Tahan Store:${itemsText}${promoLine}
 
-💰 الإجمالي: ${totalEgp} ج.م ($${totalUsd})`
-                : `Hello, I want to order from Tahan Store:${itemsText}
+💰 الإجمالي: ${finalEgp} ج.م ($${totalUsd})`
+                : `Hello, I want to order from Tahan Store:${itemsText}${promoLine}
 
-💰 Total: ${totalEgp} EGP ($${totalUsd})`;
+💰 Total: ${finalEgp} EGP ($${totalUsd})`;
             window.open(`https://wa.me/${ORDERS_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
         }
 
@@ -1603,22 +1642,32 @@ ${idx + 1}. [${gameName}] - ${displayName} (×${item.qty}) = ${itemTotal} ج`;
             currentRotation += 1800 + targetAngle - (currentRotation % 360);
             document.getElementById('wheelCanvas').style.transform = `rotate(${currentRotation}deg)`;
 
-            setTimeout(() => {
+            setTimeout(async () => {
                 isSpinning = false;
                 localStorage.setItem('tahan_last_spin', String(Date.now()));
                 playSuccessSound();
-                const wonLabel = prizes[winIdx].label;
-                const code = 'TAHAN-' + Math.floor(1000 + Math.random() * 9000);
-                document.getElementById('wheelResultText').innerHTML =
-                    currentLang === 'ar'
-                    ? `🎉 مبروك! كسبت: <b>${wonLabel}</b> (كود: ${code})`
-                    : `🎉 Congrats! You won: <b>${wonLabel}</b> (Code: ${code})`;
+                const wonPrize = prizes[winIdx];
+
+                try {
+                    const res = await fetch('/api/wheel-win', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ prize: wonPrize.label, discountPercent: wonPrize.discountPercent || 0 })
+                    });
+                    const data = await res.json();
+                    if (data.ok && data.code) {
+                        document.getElementById('wheelResultText').innerHTML =
+                            currentLang === 'ar'
+                            ? `🎉 مبروك! كسبت: <b>${wonPrize.label}</b><br>البروموكود: <span class="text-sky-400 select-all">${data.code}</span> <button onclick="copyToClipboard('${data.code}','البروموكود','Promo Code')" class="underline text-xs mr-1">نسخ</button>`
+                            : `🎉 Congrats! You won: <b>${wonPrize.label}</b><br>Code: <span class="text-sky-400 select-all">${data.code}</span>`;
+                    }
+                } catch (e) {}
             }, 4100);
         }
 
         function openSupportModal() { playCyberClick(); document.getElementById('supportModal').classList.add('active'); }
         function closeSupportModal() { playCyberClick(); document.getElementById('supportModal').classList.remove('active'); }
-        function openPricingModal() { playCyberClick(); renderPricingItems(currentActiveGame); document.getElementById('pricingModal').classList.add('active'); }
+        function openPricingModal() { playCyberClick(); renderGameTabs(); renderPricingItems(currentActiveGame); document.getElementById('pricingModal').classList.add('active'); }
         function closePricingModal() { playCyberClick(); document.getElementById('pricingModal').classList.remove('active'); }
         function openCartDrawer() { playCyberClick(); renderCartItems(); document.getElementById('cartDrawerOverlay').classList.add('active'); }
         function closeCartDrawer() { playCyberClick(); document.getElementById('cartDrawerOverlay').classList.remove('active'); }
