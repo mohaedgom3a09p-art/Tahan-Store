@@ -894,7 +894,6 @@
                 <div class="close-modal-btn" onclick="closePricingModal()"><i class="fa-solid fa-xmark"></i></div>
             </div>
 
-            <!-- التبويبات تتولد ديناميكياً حسب الألعاب الموجودة في البوت -->
             <div class="tabs-header" id="gameTabsHeader"></div>
 
             <div class="pricing-scroll-area" id="pricingContentArea"></div>
@@ -914,7 +913,6 @@
 
             <div class="cart-items-scroll" id="cartItemsList"></div>
 
-            <!-- خانة إدخال البروموكود -->
             <div class="promo-box">
                 <i class="fa-solid fa-ticket text-amber-400"></i>
                 <input type="text" id="promoCodeInput" placeholder="أدخل البروموكود هنا..." data-i18n-ph="ph_promo">
@@ -1522,7 +1520,6 @@
             refreshCursorHoverTargets();
         }
 
-        // التحقق من البروموكود لحظة الإرسال للواتساب (لو الأدمن عمله مستخدم يرفض الإرسال فوراً)
         async function checkoutViaWhatsApp() {
             if (cart.length === 0) return showToast(currentLang === 'ar' ? 'السلة فارغة!' : 'Cart is empty!');
 
@@ -1645,9 +1642,18 @@ ${idx + 1}. [${gameName}] - ${displayName} (×${item.qty}) = ${itemTotal} ج`;
             setTimeout(async () => {
                 isSpinning = false;
                 localStorage.setItem('tahan_last_spin', String(Date.now()));
-                playSuccessSound();
                 const wonPrize = prizes[winIdx];
+                const isLose = wonPrize.isWin === false || /حظ\s*[أا]وفر|luck|lose|empty/i.test(wonPrize.label);
 
+                if (isLose) {
+                    document.getElementById('wheelResultText').innerHTML =
+                        currentLang === 'ar'
+                        ? `😅 <b>${wonPrize.label}</b> في المرة القادمة!`
+                        : `😅 <b>${wonPrize.label}</b> next time!`;
+                    return;
+                }
+
+                playSuccessSound();
                 try {
                     const res = await fetch('/api/wheel-win', {
                         method: 'POST',
