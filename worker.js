@@ -1,8 +1,8 @@
 const BOT_TOKEN = "8812418657:AAGUcaCZT3pVeoC3mQUaGlgZcPo35Oyhyh8";
+const ADMIN_ID = "5180158812";
 const TG_API = `https://api.telegram.org/bot${BOT_TOKEN}`;
 
 const DEFAULT_CONFIG = {
-  adminId: null,
   pin: "1234",
   name: "Hassan El-Tahan",
   avatar: "me.jpeg",
@@ -128,7 +128,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // 1. تفعيل الويب هوك تلقائياً عند زيارة /api/setup
+    // 1. تفعيل الويب هوك تلقائياً
     if (url.pathname === "/api/setup") {
       const webhookUrl = `${url.origin}/api/webhook`;
       const res = await sendTg("setWebhook", { url: webhookUrl });
@@ -138,11 +138,10 @@ export default {
       });
     }
 
-    // 2. جلب بيانات الموقع (يستدعيه الموقع عند الفتح)
+    // 2. جلب بيانات الموقع
     if (url.pathname === "/api/config") {
       const cfg = await getConfig(env);
       const publicCfg = { ...cfg };
-      delete publicCfg.adminId;
       delete publicCfg.pin;
       return new Response(JSON.stringify(publicCfg), {
         headers: {
@@ -157,14 +156,14 @@ export default {
       const update = await request.json();
       const cfg = await getConfig(env);
 
-      // التعامل مع ضغطات الأزرار (Callback Query)
+      // ضغطات الأزرار (مقصورة على حسابك فقط)
       if (update.callback_query) {
         const cb = update.callback_query;
-        const chatId = cb.message.chat.id;
+        const chatId = String(cb.message.chat.id);
         const msgId = cb.message.message_id;
         const data = cb.data;
 
-        if (String(chatId) !== String(cfg.adminId)) {
+        if (chatId !== ADMIN_ID) {
           await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: "غير مصرح لك" });
           return new Response("OK");
         }
@@ -191,7 +190,7 @@ export default {
           await sendTg("sendMessage", { chat_id: chatId, text: `💵 سعر الدولار الحالي: **${cfg.usdRate}**\nأرسل السعر الجديد الآن (مثال: 51.5):`, parse_mode: "Markdown" });
         } else if (data === "ask_name") {
           await env.STORE_KV.put(`state_${chatId}`, "wait_name");
-          await sendTg("sendMessage", { chat_id: chatId, text: `✏️ الاسم الحالي: **${cfg.name}**\nأرسل الاسم الجديد:` , parse_mode: "Markdown" });
+          await sendTg("sendMessage", { chat_id: chatId, text: `✏️ الاسم الحالي: **${cfg.name}**\nأرسل الاسم الجديد:`, parse_mode: "Markdown" });
         } else if (data === "ask_pin") {
           await env.STORE_KV.put(`state_${chatId}`, "wait_pin");
           await sendTg("sendMessage", { chat_id: chatId, text: `🔐 أرسل رمز الحماية (PIN) الجديد المكون من أرقام:` });
@@ -215,7 +214,6 @@ export default {
         } else if (data === "toggle_ticker") {
           cfg.ticker.enabled = !cfg.ticker.enabled;
           await saveConfig(env, cfg);
-          await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: "تم تحديث حالة الشريط!" });
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
@@ -250,7 +248,6 @@ export default {
         } else if (data === "toggle_wheel") {
           cfg.wheel.enabled = !cfg.wheel.enabled;
           await saveConfig(env, cfg);
-          await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: "تم تحديث عجلة الحظ!" });
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
@@ -287,7 +284,6 @@ export default {
         } else if (data === "toggle_contest") {
           cfg.contest.enabled = !cfg.contest.enabled;
           await saveConfig(env, cfg);
-          await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: "تم تحديث المسابقة!" });
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
@@ -356,28 +352,11 @@ export default {
       // التعامل مع الرسائل النصية والصور
       if (update.message) {
         const msg = update.message;
-        const chatId = msg.chat.id;
+        const chatId = String(msg.chat.id);
         const text = (msg.text || "").trim();
 
-        // تفعيل حساب الأدمن لأول مرة باستخدام /admin 1234
-        if (text.startsWith("/admin ")) {
-          const pass = text.replace("/admin ", "").trim();
-          if (pass === cfg.pin) {
-            cfg.adminId = chatId;
-            await saveConfig(env, cfg);
-            await sendTg("sendMessage", {
-              chat_id: chatId,
-              text: "✅ تم تفعيل حسابك كمدير للموقع بنجاح!\n\n⚙️ **لوحة تحكم Tahan Store**:",
-              parse_mode: "Markdown",
-              reply_markup: mainAdminKeyboard(cfg)
-            });
-            return new Response("OK");
-          }
-        }
-
-        // إذا كان المرسل هو الأدمن
-        if (String(chatId) === String(cfg.adminId)) {
-          // الرد على رسالة عميل (Reply)
+        // لو المرسل هو حسابك الشخصي (5180158812)
+        if (chatId === ADMIN_ID) {
           if (msg.reply_to_message && msg.reply_to_message.text) {
             const match = msg.reply_to_message.text.match(/#ID(\d+)/);
             if (match) {
@@ -492,7 +471,7 @@ export default {
           }
         }
 
-        // إذا كان المرسل عميل (نظام الدعم الفني المباشر)
+        // أي شخص آخر غيرك = عميل في الدعم الفني
         if (text === "/start") {
           await sendTg("sendMessage", {
             chat_id: chatId,
@@ -502,31 +481,29 @@ export default {
           return new Response("OK");
         }
 
-        if (cfg.adminId) {
-          const senderName = msg.from.first_name || "عميل";
-          const username = msg.from.username ? `@${msg.from.username}` : "بدون يوزر";
-          if (msg.text) {
-            await sendTg("sendMessage", {
-              chat_id: cfg.adminId,
-              text: `📩 **رسالة دعم جديدة** من ${senderName} (${username})\n#ID${chatId}\n\n${msg.text}\n\n_(اعمل Reply على الرسالة دي للرد عليه)_`,
-              parse_mode: "Markdown"
-            });
-          } else if (msg.photo) {
-            const fileId = msg.photo[msg.photo.length - 1].file_id;
-            await sendTg("sendPhoto", {
-              chat_id: cfg.adminId,
-              photo: fileId,
-              caption: `📸 صورة من ${senderName} (${username})\n#ID${chatId}\n${msg.caption || ""}`
-            });
-          }
-          await sendTg("sendMessage", { chat_id: chatId, text: "✅ تم استلام رسالتك وتحويلها للدعم الفني، انتظر الرد هنا." });
+        const senderName = msg.from.first_name || "عميل";
+        const username = msg.from.username ? `@${msg.from.username}` : "بدون يوزر";
+        if (msg.text) {
+          await sendTg("sendMessage", {
+            chat_id: ADMIN_ID,
+            text: `📩 **رسالة دعم جديدة** من ${senderName} (${username})\n#ID${chatId}\n\n${msg.text}\n\n_(اعمل Reply على الرسالة دي للرد عليه)_`,
+            parse_mode: "Markdown"
+          });
+        } else if (msg.photo) {
+          const fileId = msg.photo[msg.photo.length - 1].file_id;
+          await sendTg("sendPhoto", {
+            chat_id: ADMIN_ID,
+            photo: fileId,
+            caption: `📸 صورة من ${senderName} (${username})\n#ID${chatId}\n${msg.caption || ""}`
+          });
         }
+        await sendTg("sendMessage", { chat_id: chatId, text: "✅ تم استلام رسالتك وتحويلها للدعم الفني، انتظر الرد هنا." });
       }
 
       return new Response("OK");
     }
 
-    // 4. تقديم ملفات الموقع العادية (index.html والصور)
+    // 4. تقديم ملفات الموقع العادية
     return env.ASSETS.fetch(request);
   }
 };
