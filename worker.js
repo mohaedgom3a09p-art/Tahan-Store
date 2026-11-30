@@ -10,7 +10,7 @@ const DEFAULT_CONFIG = {
   usdRate: 50.0,
   bannedIps: [],
   notifyVisitors: true,
-  promoCodes: {}, // { "TAHAN-1234": { prize: "خصم 5%", discountPercent: 5, used: false, createdAt: 123456 } }
+  promoCodes: {},
   ticker: {
     enabled: false,
     text: "أهلاً بكم في متجر Tahan Store - شحن فوري ومضمون 100% 🔥"
@@ -363,11 +363,17 @@ export default {
       });
     }
 
-    // 3. تسجيل بروموكود جديد لما العميل يكسب في عجلة الحظ
+    // 3. تسجيل بروموكود جديد لما العميل يكسب في عجلة الحظ (تجاهل حظ أوفر)
     if (url.pathname === "/api/wheel-win" && request.method === "POST") {
       try {
         const body = await request.json();
         const prize = (body.prize || "").trim();
+        if (!prize || /حظ\s*[أا]وفر|luck|lose|empty/i.test(prize)) {
+          return new Response(JSON.stringify({ ok: false, reason: "no_prize" }), {
+            headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+          });
+        }
+
         const discountPercent = parseInt(body.discountPercent) || 0;
         const code = "TAHAN-" + Math.floor(1000 + Math.random() * 9000);
 
@@ -400,7 +406,7 @@ export default {
       }
     }
 
-    // 4. التحقق من صلاحية البروموكود في السلة (هل هو صالح أم مستخدم أم غير موجود)
+    // 4. التحقق من صلاحية البروموكود في السلة
     if (url.pathname === "/api/promo/check" && request.method === "POST") {
       try {
         const body = await request.json();
@@ -631,7 +637,7 @@ _${cfg.ticker.text}_`,
 `الاسم | نسبة الظهور | نسبة الخصم %`
 مثال:
 `خصم 10% | 20 | 10`
-*(لو هدية بدون نسبة خصم اكتب 0 في الخانة التالتة)*",
+*(لو كتبت حظ أوفر مش هيطلع بروموكود)*",
             parse_mode: "Markdown"
           });
         } else if (data === "wadd") {
@@ -724,7 +730,7 @@ _${cfg.ticker.text}_`,
 مثال:
 مسابقة الجمعة | اشحن 660 شدة واكسب 60 مجاناً" });
         }
-        // --- إدارة الألعاب والكاتيجوري والأسعار (باستخدام الفهرس idx لضمان الحذف والتعديل 100%) ---
+        // --- إدارة الألعاب والكاتيجوري والأسعار ---
         else if (data === "menu_games") {
           await sendTg("editMessageText", {
             chat_id: chatId,
@@ -896,11 +902,12 @@ _${cfg.ticker.text}_`,
             const idx = parseInt(state.split(":")[1]);
             const parts = text.split("|").map(s => s.trim());
             if (parts.length >= 2 && cfg.wheel.prizes[idx]) {
+              const isLose = /حظ\s*[أا]وفر|luck|lose|empty/i.test(parts[0]);
               cfg.wheel.prizes[idx] = {
                 label: parts[0],
                 chance: parseInt(parts[1]) || 10,
-                discountPercent: parseInt(parts[2]) || 0,
-                isWin: true
+                discountPercent: isLose ? 0 : (parseInt(parts[2]) || 0),
+                isWin: !isLose
               };
               await saveConfig(env, cfg);
               await env.STORE_KV.delete(`state_${chatId}`);
@@ -909,11 +916,12 @@ _${cfg.ticker.text}_`,
           } else if (state === "wait_wadd") {
             const parts = text.split("|").map(s => s.trim());
             if (parts.length >= 2) {
+              const isLose = /حظ\s*[أا]وفر|luck|lose|empty/i.test(parts[0]);
               cfg.wheel.prizes.push({
                 label: parts[0],
                 chance: parseInt(parts[1]) || 10,
-                discountPercent: parseInt(parts[2]) || 0,
-                isWin: true
+                discountPercent: isLose ? 0 : (parseInt(parts[2]) || 0),
+                isWin: !isLose
               });
               await saveConfig(env, cfg);
               await env.STORE_KV.delete(`state_${chatId}`);
