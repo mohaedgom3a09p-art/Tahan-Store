@@ -308,7 +308,6 @@ export default {
 
     const cfg = await getConfig(env);
 
-    // منع أي IP محظور
     if (cfg.bannedIps.includes(clientIp) && url.pathname !== "/api/webhook" && url.pathname !== "/api/setup") {
       return new Response(
         `<html dir="rtl"><body style="background:#080a1f;color:#f87171;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center;"><div><h1>🚫 تم حظرك من دخول الموقع</h1><p style="color:#94a3b8;">تم تقييد وصول هذا الجهاز من قبل الإدارة.</p></div></body></html>`,
@@ -316,7 +315,6 @@ export default {
       );
     }
 
-    // 1. تفعيل الويب هوك
     if (url.pathname === "/api/setup") {
       const webhookUrl = `${url.origin}/api/webhook`;
       const res = await sendTg("setWebhook", { url: webhookUrl });
@@ -326,7 +324,6 @@ export default {
       });
     }
 
-    // 2. جلب بيانات الموقع + إشعار الزوار
     if (url.pathname === "/api/config") {
       if (cfg.notifyVisitors && clientIp !== "Unknown") {
         const deviceHash = btoa(unescape(encodeURIComponent(clientIp + "_" + deviceInfo))).slice(0, 32);
@@ -336,12 +333,7 @@ export default {
           await env.STORE_KV.put(visitKey, "1", { expirationTtl: 180 });
           await sendTg("sendMessage", {
             chat_id: ADMIN_ID,
-            text: `👁️ **زائر جديد فتح الموقع**
-
-🌐 **IP:** \`${clientIp}\`
-📍 **المكان:** ${city} - ${country}
-📡 **الشبكة:** ${isp}
-📱 **الجهاز:** ${deviceInfo}`,
+            text: `👁️ **زائر جديد فتح الموقع**\n\n🌐 **IP:** \`${clientIp}\`\n📍 **المكان:** ${city} - ${country}\n📡 **الشبكة:** ${isp}\n📱 **الجهاز:** ${deviceInfo}`,
             parse_mode: "Markdown",
             reply_markup: {
               inline_keyboard: [[{ text: "🚫 حظر هذا الشخص (Ban)", callback_data: `banip:${clientIp}` }]]
@@ -363,7 +355,6 @@ export default {
       });
     }
 
-    // 3. تسجيل بروموكود جديد لما العميل يكسب في عجلة الحظ (تجاهل حظ أوفر)
     if (url.pathname === "/api/wheel-win" && request.method === "POST") {
       try {
         const body = await request.json();
@@ -388,10 +379,7 @@ export default {
 
         await sendTg("sendMessage", {
           chat_id: ADMIN_ID,
-          text: `🎡 **فائز جديد في عجلة الحظ!**
-🎁 **الجائزة:** ${prize}
-🎟️ **البروموكود:** \`${code}\`
-🌐 **IP:** \`${clientIp}\` (${city})`,
+          text: `🎡 **فائز جديد في عجلة الحظ!**\n🎁 **الجائزة:** ${prize}\n🎟️ **البروموكود:** \`${code}\`\n🌐 **IP:** \`${clientIp}\` (${city})`,
           parse_mode: "Markdown",
           reply_markup: {
             inline_keyboard: [[{ text: "🔴 تحديد الكود كمستخدم الآن", callback_data: `ptoggle:${code}` }]]
@@ -406,7 +394,6 @@ export default {
       }
     }
 
-    // 4. التحقق من صلاحية البروموكود في السلة
     if (url.pathname === "/api/promo/check" && request.method === "POST") {
       try {
         const body = await request.json();
@@ -438,7 +425,6 @@ export default {
       }
     }
 
-    // 5. استقبال رسائل الدعم من داخل الموقع
     if (url.pathname === "/api/support" && request.method === "POST") {
       try {
         const body = await request.json();
@@ -455,16 +441,7 @@ export default {
 
         await sendTg("sendMessage", {
           chat_id: ADMIN_ID,
-          text: `📩 **استفسار جديد من داخل الموقع**
-
-👤 **الاسم:** ${senderName}
-📞 **رقم الهاتف:** \`${senderPhone}\`
-💬 **الاستفسار:**
-${message}
-
-🌐 **IP:** \`${clientIp}\`
-📍 **المكان:** ${city} - ${country}
-📱 **الجهاز:** ${deviceInfo}`,
+          text: `📩 **استفسار جديد من داخل الموقع**\n\n👤 **الاسم:** ${senderName}\n📞 **رقم الهاتف:** \`${senderPhone}\`\n💬 **الاستفسار:**\n${message}\n\n🌐 **IP:** \`${clientIp}\`\n📍 **المكان:** ${city} - ${country}\n📱 **الجهاز:** ${deviceInfo}`,
           parse_mode: "Markdown",
           reply_markup: {
             inline_keyboard: [
@@ -482,7 +459,6 @@ ${message}
       }
     }
 
-    // 6. ويب هوك بوت التليجرام
     if (url.pathname === "/api/webhook" && request.method === "POST") {
       const update = await request.json();
 
@@ -504,8 +480,7 @@ ${message}
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
-            text: "⚙️ **لوحة تحكم متجر Tahan Store**
-اختر ما تريد تعديله في الموقع مباشرة:",
+            text: "⚙️ **لوحة تحكم متجر Tahan Store**\nاختر ما تريد تعديله في الموقع مباشرة:",
             parse_mode: "Markdown",
             reply_markup: mainAdminKeyboard(cfg)
           });
@@ -528,9 +503,7 @@ ${message}
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
-            text: cfg.bannedIps.length ? "🚫 **إدارة الحظر (IP Ban):**
-اضغط على أي IP لفك الحظر، أو أضف IP جديد:" : "🚫 **إدارة الحظر (IP Ban):**
-لا يوجد محظورين حالياً.",
+            text: cfg.bannedIps.length ? "🚫 **إدارة الحظر (IP Ban):**\nاضغط على أي IP لفك الحظر، أو أضف IP جديد:" : "🚫 **إدارة الحظر (IP Ban):**\nلا يوجد محظورين حالياً.",
             parse_mode: "Markdown",
             reply_markup: bansKeyboard(cfg)
           });
@@ -551,12 +524,10 @@ ${message}
           });
         } else if (data === "ask_usd") {
           await env.STORE_KV.put(`state_${chatId}`, "wait_usd");
-          await sendTg("sendMessage", { chat_id: chatId, text: `💵 سعر الدولار الحالي: **${cfg.usdRate}**
-أرسل السعر الجديد الآن:`, parse_mode: "Markdown" });
+          await sendTg("sendMessage", { chat_id: chatId, text: `💵 سعر الدولار الحالي: **${cfg.usdRate}**\nأرسل السعر الجديد الآن:`, parse_mode: "Markdown" });
         } else if (data === "ask_name") {
           await env.STORE_KV.put(`state_${chatId}`, "wait_name");
-          await sendTg("sendMessage", { chat_id: chatId, text: `✏️ الاسم الحالي: **${cfg.name}**
-أرسل الاسم الجديد:`, parse_mode: "Markdown" });
+          await sendTg("sendMessage", { chat_id: chatId, text: `✏️ الاسم الحالي: **${cfg.name}**\nأرسل الاسم الجديد:`, parse_mode: "Markdown" });
         } else if (data === "ask_pin") {
           await env.STORE_KV.put(`state_${chatId}`, "wait_pin");
           await sendTg("sendMessage", { chat_id: chatId, text: `🔐 أرسل رمز الحماية (PIN) الجديد:` });
@@ -567,10 +538,7 @@ ${message}
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
-            text: `📢 **الشريط الإخباري المتحرك**
-الحالة: ${cfg.ticker.enabled ? "مفعل ✅" : "متوقف ❌"}
-النص الحالي:
-_${cfg.ticker.text}_`,
+            text: `📢 **الشريط الإخباري المتحرك**\nالحالة: ${cfg.ticker.enabled ? "مفعل ✅" : "متوقف ❌"}\nالنص الحالي:\n_${cfg.ticker.text}_`,
             parse_mode: "Markdown",
             reply_markup: {
               inline_keyboard: [
@@ -586,10 +554,7 @@ _${cfg.ticker.text}_`,
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
-            text: `📢 **الشريط الإخباري المتحرك**
-الحالة: ${cfg.ticker.enabled ? "مفعل ✅" : "متوقف ❌"}
-النص الحالي:
-_${cfg.ticker.text}_`,
+            text: `📢 **الشريط الإخباري المتحرك**\nالحالة: ${cfg.ticker.enabled ? "مفعل ✅" : "متوقف ❌"}\nالنص الحالي:\n_${cfg.ticker.text}_`,
             parse_mode: "Markdown",
             reply_markup: {
               inline_keyboard: [
@@ -602,15 +567,11 @@ _${cfg.ticker.text}_`,
         } else if (data === "ask_ticker_text") {
           await env.STORE_KV.put(`state_${chatId}`, "wait_ticker_text");
           await sendTg("sendMessage", { chat_id: chatId, text: "📢 أرسل النص الجديد للشريط المتحرك:" });
-        }
-        // --- إدارة عجلة الحظ ---
-        else if (data === "menu_wheel") {
+        } else if (data === "menu_wheel") {
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
-            text: `🎡 **إدارة عجلة الحظ**
-الحالة: ${cfg.wheel.enabled ? "مفعلة ✅" : "متوقفة ❌"}
-اضغط على أي جائزة لتعديلها أو احذفها:`,
+            text: `🎡 **إدارة عجلة الحظ**\nالحالة: ${cfg.wheel.enabled ? "مفعلة ✅" : "متوقفة ❌"}\nاضغط على أي جائزة لتعديلها أو احذفها:`,
             parse_mode: "Markdown",
             reply_markup: wheelMenuKeyboard(cfg)
           });
@@ -633,31 +594,21 @@ _${cfg.ticker.text}_`,
           await env.STORE_KV.put(`state_${chatId}`, `wait_wedit:${idx}`);
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: "✏️ أرسل تعديل الجائزة بالصيغة:
-`الاسم | نسبة الظهور | نسبة الخصم %`
-مثال:
-`خصم 10% | 20 | 10`
-*(لو كتبت حظ أوفر مش هيطلع بروموكود)*",
+            text: "✏️ أرسل تعديل الجائزة بالصيغة:\n`الاسم | نسبة الظهور | نسبة الخصم %`\nمثال:\n`خصم 10% | 20 | 10`\n*(لو كتبت حظ أوفر مش هيطلع بروموكود)*",
             parse_mode: "Markdown"
           });
         } else if (data === "wadd") {
           await env.STORE_KV.put(`state_${chatId}`, "wait_wadd");
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: "➕ أرسل الجائزة الجديدة بالصيغة:
-`الاسم | نسبة الظهور | نسبة الخصم %`
-مثال:
-`خصم 15% | 15 | 15`",
+            text: "➕ أرسل الجائزة الجديدة بالصيغة:\n`الاسم | نسبة الظهور | نسبة الخصم %`\nمثال:\n`خصم 15% | 15 | 15`",
             parse_mode: "Markdown"
           });
-        }
-        // --- إدارة البروموكود ---
-        else if (data === "menu_promos") {
+        } else if (data === "menu_promos") {
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
-            text: "🎟️ **إدارة أكواد الخصم (Promo Codes)**
-اضغط على أي كود لتغيير حالته بين (🟢 متاح) و (🔴 مستخدم):",
+            text: "🎟️ **إدارة أكواد الخصم (Promo Codes)**\nاضغط على أي كود لتغيير حالته بين (🟢 متاح) و (🔴 مستخدم):",
             parse_mode: "Markdown",
             reply_markup: promosMenuKeyboard(cfg)
           });
@@ -682,22 +633,14 @@ _${cfg.ticker.text}_`,
           await env.STORE_KV.put(`state_${chatId}`, "wait_padd");
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: "➕ أرسل البروموكود الجديد بالصيغة:
-`الكود | وصف الجائزة | نسبة الخصم %`
-مثال:
-`VIP20 | خصم 20% خاص | 20`",
+            text: "➕ أرسل البروموكود الجديد بالصيغة:\n`الكود | وصف الجائزة | نسبة الخصم %`\nمثال:\n`VIP20 | خصم 20% خاص | 20`",
             parse_mode: "Markdown"
           });
-        }
-        // --- المسابقات ---
-        else if (data === "menu_contest") {
+        } else if (data === "menu_contest") {
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
-            text: `🏆 **المسابقة**
-الحالة: ${cfg.contest.enabled ? "مفعلة ✅" : "متوقفة ❌"}
-العنوان: ${cfg.contest.title}
-التفاصيل: ${cfg.contest.desc}`,
+            text: `🏆 **المسابقة**\nالحالة: ${cfg.contest.enabled ? "مفعلة ✅" : "متوقفة ❌"}\nالعنوان: ${cfg.contest.title}\nالتفاصيل: ${cfg.contest.desc}`,
             parse_mode: "Markdown",
             reply_markup: {
               inline_keyboard: [
@@ -713,8 +656,7 @@ _${cfg.ticker.text}_`,
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
-            text: `🏆 **المسابقة**
-الحالة: ${cfg.contest.enabled ? "مفعلة ✅" : "متوقفة ❌"}`,
+            text: `🏆 **المسابقة**\nالحالة: ${cfg.contest.enabled ? "مفعلة ✅" : "متوقفة ❌"}`,
             parse_mode: "Markdown",
             reply_markup: {
               inline_keyboard: [
@@ -726,17 +668,12 @@ _${cfg.ticker.text}_`,
           });
         } else if (data === "ask_contest_text") {
           await env.STORE_KV.put(`state_${chatId}`, "wait_contest_text");
-          await sendTg("sendMessage", { chat_id: chatId, text: "🏆 أرسل عنوان المسابقة وتفاصيلها مفصولين بعلامة | 
-مثال:
-مسابقة الجمعة | اشحن 660 شدة واكسب 60 مجاناً" });
-        }
-        // --- إدارة الألعاب والكاتيجوري والأسعار ---
-        else if (data === "menu_games") {
+          await sendTg("sendMessage", { chat_id: chatId, text: "🏆 أرسل عنوان المسابقة وتفاصيلها مفصولين بعلامة | \nمثال:\nمسابقة الجمعة | اشحن 660 شدة واكسب 60 مجاناً" });
+        } else if (data === "menu_games") {
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
-            text: "🎮 **إدارة الألعاب والأسعار**
-اختر اللعبة لتعديلها أو أضف لعبة جديدة بالكامل:",
+            text: "🎮 **إدارة الألعاب والأسعار**\nاختر اللعبة لتعديلها أو أضف لعبة جديدة بالكامل:",
             parse_mode: "Markdown",
             reply_markup: gamesMenuKeyboard(cfg)
           });
@@ -744,9 +681,7 @@ _${cfg.ticker.text}_`,
           await env.STORE_KV.put(`state_${chatId}`, "wait_newgame");
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: "🎮 أرسل اسم اللعبة الجديدة بالعربي والإنجليزي مفصولين بـ `|`
-مثال:
-`فالورانت | Valorant`",
+            text: "🎮 أرسل اسم اللعبة الجديدة بالعربي والإنجليزي مفصولين بـ `|`\nمثال:\n`فالورانت | Valorant`",
             parse_mode: "Markdown"
           });
         } else if (data.startsWith("gview:")) {
@@ -755,8 +690,7 @@ _${cfg.ticker.text}_`,
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
-            text: `📦 **إدارة ${gTitle}**
-اضغط على أي باقة لتعديل سعرها، أو احذفها، أو أضف قسم/باقة جديدة:`,
+            text: `📦 **إدارة ${gTitle}**\nاضغط على أي باقة لتعديل سعرها، أو احذفها، أو أضف قسم/باقة جديدة:`,
             parse_mode: "Markdown",
             reply_markup: singleGameKeyboard(cfg, gKey)
           });
@@ -778,10 +712,7 @@ _${cfg.ticker.text}_`,
           await env.STORE_KV.put(`state_${chatId}`, `wait_newitem:${gKey}`);
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: "➕ أرسل الباقة الجديدة بالصيغة:
-`الاسم بالعربي | الاسم بالإنجليزي | السعر بالجنيه`
-مثال:
-`120 شدة | 120 UC | 115`",
+            text: "➕ أرسل الباقة الجديدة بالصيغة:\n`الاسم بالعربي | الاسم بالإنجليزي | السعر بالجنيه`\nمثال:\n`120 شدة | 120 UC | 115`",
             parse_mode: "Markdown"
           });
         } else if (data.startsWith("addcat:")) {
@@ -789,9 +720,7 @@ _${cfg.ticker.text}_`,
           await env.STORE_KV.put(`state_${chatId}`, `wait_newcat:${gKey}`);
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: "📂 أرسل اسم الكاتيجوري (القسم) الجديد بالعربي والإنجليزي:
-مثال:
-`عروض الشحن السريع | Fast Top-Up Offers`",
+            text: "📂 أرسل اسم الكاتيجوري (القسم) الجديد بالعربي والإنجليزي:\nمثال:\n`عروض الشحن السريع | Fast Top-Up Offers`",
             parse_mode: "Markdown"
           });
         } else if (data.startsWith("delgame:")) {
@@ -822,10 +751,7 @@ _${cfg.ticker.text}_`,
           const intruderUser = msg.from?.username ? `@${msg.from.username}` : "بدون يوزر";
           await sendTg("sendMessage", {
             chat_id: ADMIN_ID,
-            text: `⚠️ **تنبيه: شخص غريب حاول فتح البوت**
-👤 الاسم: ${intruderName} (${intruderUser})
-🆔 ID: \`${chatId}\`
-💬 كتب: ${msg.text || "ميديا"}`,
+            text: `⚠️ **تنبيه: شخص غريب حاول فتح البوت**\n👤 الاسم: ${intruderName} (${intruderUser})\n🆔 ID: \`${chatId}\`\n💬 كتب: ${msg.text || "ميديا"}`,
             parse_mode: "Markdown"
           });
           return new Response("OK");
@@ -836,8 +762,7 @@ _${cfg.ticker.text}_`,
           await env.STORE_KV.delete(`state_${chatId}`);
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: "⚙️ **لوحة تحكم متجر Tahan Store**
-اختر ما تريد تعديله:",
+            text: "⚙️ **لوحة تحكم متجر Tahan Store**\nاختر ما تريد تعديله:",
             parse_mode: "Markdown",
             reply_markup: mainAdminKeyboard(cfg)
           });
@@ -996,7 +921,6 @@ _${cfg.ticker.text}_`,
       return new Response("OK");
     }
 
-    // 7. تقديم ملفات الموقع العادية
     return env.ASSETS.fetch(request);
   }
 };
