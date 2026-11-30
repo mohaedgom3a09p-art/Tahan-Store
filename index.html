@@ -4,12 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hassan El-Tahan | Portfolio & Gaming Store</title>
-    <!-- خط Cairo المميز -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- أيقونات FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -61,7 +59,7 @@
         }
 
         @media (pointer: fine) {
-            body, button, a, input, [onclick] {
+            body, button, a, input, textarea, [onclick] {
                 cursor: none !important;
             }
         }
@@ -76,13 +74,45 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 40px 15px;
+            padding: 54px 15px 40px;
             position: relative;
             overflow-x: hidden;
             transition: background-color 0.3s ease;
         }
 
-        /* مؤشر النيون المخصص للكمبيوتر (خفيف بدون حلقات لا نهائية) */
+        /* ---------- شريط الأخبار المتحرك ---------- */
+        .news-ticker-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 36px;
+            background: linear-gradient(90deg, #090d24, #151b3b, #090d24);
+            border-bottom: 1.5px solid var(--accent-primary);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+            z-index: 900;
+            display: none;
+            align-items: center;
+            overflow: hidden;
+            direction: ltr;
+        }
+        .news-ticker-bar.active { display: flex; }
+        .ticker-track {
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: tickerScroll 18s linear infinite;
+            font-size: 13.5px;
+            font-weight: 800;
+            color: #facc15;
+            text-shadow: 0 0 8px rgba(250, 204, 21, 0.45);
+        }
+        @keyframes tickerScroll {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* مؤشر النيون المخصص للكمبيوتر */
         #customCursorDot, #customCursorRing {
             position: fixed;
             top: 0;
@@ -93,34 +123,27 @@
             transform: translate(-50%, -50%);
             will-change: transform;
         }
-
         #customCursorDot {
             width: 7px;
             height: 7px;
             background-color: var(--accent-primary);
             box-shadow: 0 0 8px var(--accent-primary);
         }
-
         #customCursorRing {
             width: 38px;
             height: 38px;
             background: radial-gradient(circle, var(--glow-color-2), transparent 70%);
             transition: width 0.15s ease-out, height 0.15s ease-out, transform 0.08s ease-out;
         }
-
         #customCursorRing.hovered {
             width: 64px;
             height: 64px;
             background: radial-gradient(circle, var(--glow-color-1), transparent 70%);
         }
-
         @media (pointer: coarse) {
-            #customCursorDot, #customCursorRing {
-                display: none !important;
-            }
+            #customCursorDot, #customCursorRing { display: none !important; }
         }
 
-        /* إضاءة خلفية ثابتة وخفيفة بدون Blur ثقيل أو أنيميشن مستمر */
         .aurora-container {
             position: fixed;
             inset: 0;
@@ -128,28 +151,9 @@
             overflow: hidden;
             z-index: 1;
         }
-
-        .aurora-blob {
-            position: absolute;
-            border-radius: 50%;
-            opacity: 0.45;
-        }
-
-        .aurora-1 {
-            width: 500px;
-            height: 500px;
-            top: -10%;
-            left: 10%;
-            background: radial-gradient(circle, var(--glow-color-1) 0%, transparent 70%);
-        }
-
-        .aurora-2 {
-            width: 520px;
-            height: 520px;
-            bottom: -15%;
-            right: 10%;
-            background: radial-gradient(circle, var(--glow-color-2) 0%, transparent 70%);
-        }
+        .aurora-blob { position: absolute; border-radius: 50%; opacity: 0.45; }
+        .aurora-1 { width: 500px; height: 500px; top: -10%; left: 10%; background: radial-gradient(circle, var(--glow-color-1) 0%, transparent 70%); }
+        .aurora-2 { width: 520px; height: 520px; bottom: -15%; right: 10%; background: radial-gradient(circle, var(--glow-color-2) 0%, transparent 70%); }
 
         /* ---------- الكارت الرئيسي ---------- */
         .outer-card-wrapper {
@@ -163,7 +167,6 @@
             box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.8);
             animation: cardReveal 0.65s ease-out 1.25s both;
         }
-
         @keyframes cardReveal {
             from { opacity: 0; transform: translateY(25px) scale(0.97); }
             to   { opacity: 1; transform: translateY(0) scale(1); }
@@ -181,7 +184,6 @@
             padding: 48px 24px 32px;
             text-align: center;
         }
-
         .profile-card::after {
             content: "";
             position: absolute;
@@ -203,11 +205,7 @@
             gap: 6px;
             z-index: 10;
         }
-
-        html[dir="ltr"] .top-action-bar {
-            left: auto;
-            right: 18px;
-        }
+        html[dir="ltr"] .top-action-bar { left: auto; right: 18px; }
 
         .top-control-btn {
             display: inline-flex;
@@ -223,12 +221,7 @@
             user-select: none;
             transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
         }
-
-        .top-control-btn:hover {
-            background: rgba(255, 255, 255, 0.16);
-            border-color: var(--accent-primary);
-            transform: scale(1.05);
-        }
+        .top-control-btn:hover { background: rgba(255, 255, 255, 0.16); border-color: var(--accent-primary); transform: scale(1.05); }
 
         .special-letter-badge {
             position: absolute;
@@ -247,15 +240,8 @@
             letter-spacing: 0.5px;
             user-select: none;
         }
-
-        html[dir="ltr"] .special-letter-badge {
-            right: auto;
-            left: 20px;
-        }
-
-        .special-letter-badge i {
-            font-size: 10px;
-        }
+        html[dir="ltr"] .special-letter-badge { right: auto; left: 20px; }
+        .special-letter-badge i { font-size: 10px; }
 
         /* ---------- الصورة الشخصية ---------- */
         .avatar-container {
@@ -272,28 +258,9 @@
             overflow: hidden;
             box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), 0 0 0 6px rgba(255, 255, 255, 0.04);
         }
-
-        .avatar-image-wrapper {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            overflow: hidden;
-            background: #0f172a;
-            z-index: 2;
-        }
-
-        .avatar-image-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 25%;
-            transition: transform 0.3s ease;
-        }
-
-        .avatar-container:hover .avatar-image-wrapper img {
-            transform: scale(1.08);
-        }
+        .avatar-image-wrapper { position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: #0f172a; z-index: 2; }
+        .avatar-image-wrapper img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; transition: transform 0.3s ease; }
+        .avatar-container:hover .avatar-image-wrapper img { transform: scale(1.08); }
 
         .status-badge {
             display: inline-flex;
@@ -307,19 +274,8 @@
             font-weight: 700;
             margin-bottom: 14px;
             user-select: none;
-            transition: transform 0.2s ease, border-color 0.2s ease;
         }
-
-        .status-badge:hover {
-            transform: scale(1.03);
-            border-color: rgba(255, 255, 255, 0.28);
-        }
-
-        .status-circle {
-            width: 8.5px;
-            height: 8.5px;
-            border-radius: 50%;
-        }
+        .status-circle { width: 8.5px; height: 8.5px; border-radius: 50%; }
 
         h1.user-name {
             font-size: 31px;
@@ -332,35 +288,24 @@
             -webkit-text-fill-color: transparent;
         }
 
-        .roles-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 7px;
-            margin-bottom: 18px;
-        }
+        .roles-container { display: flex; flex-direction: column; align-items: center; gap: 7px; margin-bottom: 18px; }
+        .role-badge { display: inline-flex; align-items: center; gap: 7px; padding: 5px 16px; border-radius: 20px; font-size: 12.5px; font-weight: 700; }
+        .badge-trusted { background: linear-gradient(135deg, rgba(34,211,238,.2), rgba(34,211,238,.08)); border: 1px solid rgba(6, 182, 212, 0.35); color: #22d3ee; }
+        .badge-developer { background: linear-gradient(135deg, rgba(129,140,248,.22), rgba(129,140,248,.08)); border: 1px solid rgba(99, 102, 241, 0.35); color: #818cf8; }
 
-        .role-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 5px 16px;
-            border-radius: 20px;
-            font-size: 12.5px;
-            font-weight: 700;
+        /* ---------- بانر المسابقات ---------- */
+        .contest-banner {
+            display: none;
+            background: linear-gradient(135deg, rgba(236, 72, 153, 0.22), rgba(139, 92, 246, 0.22));
+            border: 1.5px solid var(--accent-highlight);
+            border-radius: 24px;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            text-align: center;
         }
-
-        .badge-trusted {
-            background: linear-gradient(135deg, rgba(34,211,238,.2), rgba(34,211,238,.08));
-            border: 1px solid rgba(6, 182, 212, 0.35);
-            color: #22d3ee;
-        }
-
-        .badge-developer {
-            background: linear-gradient(135deg, rgba(129,140,248,.22), rgba(129,140,248,.08));
-            border: 1px solid rgba(99, 102, 241, 0.35);
-            color: #818cf8;
-        }
+        .contest-banner.active { display: block; }
+        .contest-title { font-size: 14px; font-weight: 900; color: #facc15; margin-bottom: 3px; }
+        .contest-desc { font-size: 12px; color: #f1f5f9; font-weight: 600; }
 
         /* ---------- الأزرار الرئيسية ---------- */
         .pricing-highlight-btn,
@@ -375,106 +320,25 @@
             text-decoration: none;
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
+        .pricing-highlight-btn { background: linear-gradient(135deg, rgba(250,204,21,.22), rgba(251,146,60,.12)); border: 1.5px solid rgba(234, 179, 8, 0.45); margin-bottom: 10px; }
+        .pricing-highlight-btn:hover { transform: translateY(-3px); border-color: #facc15; }
+        .pricing-icon-box { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #eab308, #f97316); display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; flex-shrink: 0; }
 
-        .pricing-highlight-btn {
-            background: linear-gradient(135deg, rgba(250,204,21,.22), rgba(251,146,60,.12));
-            border: 1.5px solid rgba(234, 179, 8, 0.45);
-            margin-bottom: 10px;
-        }
+        .guarantee-btn { background: linear-gradient(135deg, rgba(52,211,153,.2), rgba(34,211,238,.12)); border: 1.5px solid rgba(16, 185, 129, 0.4); margin-bottom: 10px; }
+        .guarantee-btn:hover { transform: translateY(-3px); border-color: #34d399; }
+        .guarantee-icon-box { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #06b6d4); display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; flex-shrink: 0; }
 
-        .pricing-highlight-btn:hover {
-            transform: translateY(-3px);
-            border-color: #facc15;
-        }
-
-        .pricing-icon-box {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #eab308, #f97316);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            color: #fff;
-            flex-shrink: 0;
-        }
-
-        .guarantee-btn {
-            background: linear-gradient(135deg, rgba(52,211,153,.2), rgba(34,211,238,.12));
-            border: 1.5px solid rgba(16, 185, 129, 0.4);
-            margin-bottom: 10px;
-        }
-
-        .guarantee-btn:hover {
-            transform: translateY(-3px);
-            border-color: #34d399;
-        }
-
-        .guarantee-icon-box {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #10b981, #06b6d4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            color: #fff;
-            flex-shrink: 0;
-        }
-
-        .payment-highlight-btn {
-            background: linear-gradient(135deg, rgba(129,140,248,.24), rgba(244,114,182,.12));
-            border: 1.5px solid rgba(99, 102, 241, 0.35);
-            margin-bottom: 14px;
-        }
-
-        .payment-highlight-btn:hover {
-            transform: translateY(-3px);
-            border-color: #ec4899;
-        }
-
-        .btn-left-content {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-align: inherit;
-        }
-
-        .payment-icon-box {
-            width: 46px;
-            height: 46px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #6366f1, #ec4899);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 17px;
-            color: #fff;
-            flex-shrink: 0;
-        }
+        .payment-highlight-btn { background: linear-gradient(135deg, rgba(129,140,248,.24), rgba(244,114,182,.12)); border: 1.5px solid rgba(99, 102, 241, 0.35); margin-bottom: 14px; }
+        .payment-highlight-btn:hover { transform: translateY(-3px); border-color: #ec4899; }
+        .btn-left-content { display: flex; align-items: center; gap: 12px; text-align: inherit; }
+        .payment-icon-box { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, #6366f1, #ec4899); display: flex; align-items: center; justify-content: center; font-size: 17px; color: #fff; flex-shrink: 0; }
 
         .pricing-highlight-btn > i,
         .guarantee-btn > i,
-        .payment-highlight-btn > i {
-            width: 30px;
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.12);
-            flex-shrink: 0;
-        }
+        .payment-highlight-btn > i { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, 0.12); flex-shrink: 0; }
 
-        /* ---------- السوشيال ---------- */
-        .links-wrapper {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
+        /* ---------- السوشيال والدعم ---------- */
+        .links-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .social-button {
             display: flex;
             flex-direction: column;
@@ -490,50 +354,16 @@
             min-width: 0;
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
-
-        .social-button:hover {
-            transform: translateY(-4px);
-        }
-
-        .btn-content-right {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .icon-square {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            transition: transform 0.2s ease;
-        }
-
-        .social-button:hover .icon-square {
-            transform: scale(1.1);
-        }
-
-        .btn-label {
-            font-weight: 700;
-            font-size: 12.5px;
-            line-height: 1.5;
-        }
-
+        .social-button:hover { transform: translateY(-4px); }
+        .btn-content-right { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .icon-square { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; transition: transform 0.2s ease; }
+        .social-button:hover .icon-square { transform: scale(1.1); }
+        .btn-label { font-weight: 700; font-size: 12.5px; line-height: 1.5; }
         .social-button .arrow-icon { display: none; }
 
-        .links-wrapper > .social-button:last-child {
-            grid-column: 1 / -1;
-            flex-direction: row;
-            padding: 12px 16px;
-        }
-        .links-wrapper > .social-button:last-child .btn-content-right {
-            flex-direction: row;
-            gap: 14px;
-        }
+        .btn-support .icon-square { background: rgba(168, 85, 247, 0.18); color: #c084fc; }
+        .social-button.btn-support { background: linear-gradient(160deg, rgba(168,85,247,.22), rgba(255,255,255,.03)); border-color: rgba(168,85,247,.4); }
+        .btn-support:hover { border-color: #c084fc; }
 
         .btn-whatsapp .icon-square { background: rgba(37, 211, 102, 0.15); color: #25d366; }
         .social-button.btn-whatsapp { background: linear-gradient(160deg, rgba(37,211,102,.18), rgba(255,255,255,.03)); border-color: rgba(37,211,102,.35); }
@@ -570,522 +400,129 @@
             color: #94a3b8;
             user-select: none;
         }
-
-        .visitor-counter-badge {
-            background: linear-gradient(135deg, var(--glow-color-1), var(--glow-color-2));
-            padding: 3px 10px;
-            border-radius: 999px;
-            font-weight: 900;
-            color: #fff;
-            letter-spacing: 1px;
-            font-family: monospace;
-        }
+        .visitor-counter-badge { background: linear-gradient(135deg, var(--glow-color-1), var(--glow-color-2)); padding: 3px 10px; border-radius: 999px; font-weight: 900; color: #fff; letter-spacing: 1px; font-family: monospace; }
 
         /* زر السلة العائم */
         .floating-cart-trigger {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 80;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            position: fixed; bottom: 24px; right: 24px; z-index: 80;
+            display: flex; align-items: center; gap: 10px;
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            color: #0b1120;
-            padding: 12px 20px;
-            border-radius: 9999px;
-            font-weight: 800;
-            font-size: 14px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
-            user-select: none;
-            transition: transform 0.2s ease;
+            color: #0b1120; padding: 12px 20px; border-radius: 9999px;
+            font-weight: 800; font-size: 14px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+            user-select: none; transition: transform 0.2s ease;
         }
+        html[dir="ltr"] .floating-cart-trigger { right: auto; left: 24px; }
+        .floating-cart-trigger:hover { transform: scale(1.05) translateY(-2px); }
 
-        html[dir="ltr"] .floating-cart-trigger {
-            right: auto;
-            left: 24px;
+        /* زر عجلة الحظ العائم */
+        .floating-wheel-trigger {
+            position: fixed; bottom: 24px; left: 24px; z-index: 80;
+            display: none; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, #facc15, #f97316);
+            color: #0b1120; padding: 12px 18px; border-radius: 9999px;
+            font-weight: 900; font-size: 13.5px; box-shadow: 0 10px 25px rgba(249, 115, 22, 0.45);
+            user-select: none; transition: transform 0.2s ease;
         }
+        .floating-wheel-trigger.active { display: flex; }
+        html[dir="ltr"] .floating-wheel-trigger { left: auto; right: 24px; }
+        .floating-wheel-trigger:hover { transform: scale(1.06) translateY(-2px); }
 
-        .floating-cart-trigger:hover {
-            transform: scale(1.05) translateY(-2px);
-        }
+        .cart-badge-count { background: #ef4444; color: #ffffff; font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 10px; border: 1.5px solid #ffffff; }
 
-        .cart-badge-count {
-            background: #ef4444;
-            color: #ffffff;
-            font-size: 11px;
-            font-weight: 900;
-            padding: 2px 7px;
-            border-radius: 10px;
-            border: 1.5px solid #ffffff;
-        }
-
-        /* تنسيقات المودالات بدون backdrop-filter الثقيل */
+        /* تنسيقات المودالات */
         .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(4, 6, 18, 0.88);
-            z-index: 500;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 15px;
-            opacity: 0;
-            pointer-events: none;
-            visibility: hidden;
-            transition: opacity 0.2s ease, visibility 0.2s ease;
+            position: fixed; inset: 0; background: rgba(4, 6, 18, 0.88); z-index: 500;
+            display: flex; align-items: center; justify-content: center; padding: 15px;
+            opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.2s ease, visibility 0.2s ease;
         }
-
-        .modal-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-            visibility: visible;
-        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; visibility: visible; }
 
         .modal-card {
-            background: #0d1128;
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            border-radius: 34px;
-            max-width: 480px;
-            width: 100%;
-            padding: 24px 20px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
-            transform: scale(0.96);
-            transition: transform 0.2s ease;
-            max-height: 85vh;
-            display: flex;
-            flex-direction: column;
+            background: #0d1128; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 34px;
+            max-width: 480px; width: 100%; padding: 24px 20px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+            transform: scale(0.96); transition: transform 0.2s ease; max-height: 85vh; display: flex; flex-direction: column;
         }
+        .modal-overlay.active .modal-card { transform: scale(1); }
 
-        .modal-overlay.active .modal-card {
-            transform: scale(1);
-        }
+        .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); flex-shrink: 0; }
+        .modal-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 10px; color: #f8fafc; }
 
-        .modal-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            flex-shrink: 0;
-        }
+        .close-modal-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); color: #94a3b8; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .close-modal-btn:hover { color: #fff; background: rgba(239, 68, 68, 0.25); border-color: #ef4444; }
 
-        .modal-title {
-            font-size: 18px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #f8fafc;
-        }
-
-        .close-modal-btn {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #94a3b8;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .close-modal-btn:hover {
-            color: #fff;
-            background: rgba(239, 68, 68, 0.25);
-            border-color: #ef4444;
-        }
-
-        .tabs-header {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 12px;
-            margin-bottom: 14px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            scrollbar-width: none;
-            flex-shrink: 0;
-        }
-        .tabs-header::-webkit-scrollbar { display: none; }
-
-        .tab-btn {
-            padding: 7px 18px;
-            border-radius: 999px;
-            font-size: 13px;
-            font-weight: 700;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: #94a3b8;
-            white-space: nowrap;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-
-        .tab-btn:hover { color: #fff; border-color: var(--accent-primary); }
-        .tab-btn.active {
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            border-color: transparent;
-            color: #0b1120;
-            font-weight: 900;
-        }
-
-        .pricing-scroll-area {
-            overflow-y: auto;
-            padding-right: 4px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .section-header-pill {
-            font-size: 13px;
-            font-weight: 800;
-            color: var(--accent-primary);
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid var(--glow-color-1);
-            padding: 6px 14px;
-            border-radius: 999px;
-            margin: 6px 0 2px;
-            text-align: inherit;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .price-row-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 14px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 22px;
+        /* حقول نموذج الدعم الفني */
+        .support-form { display: flex; flex-direction: column; gap: 12px; text-align: inherit; }
+        .support-input {
+            width: 100%; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px; padding: 12px 14px; color: #fff; font-size: 14px; outline: none;
             transition: border-color 0.2s ease;
         }
-
-        .price-row-item:hover {
-            border-color: var(--accent-primary);
-        }
-
-        .item-name {
-            font-weight: 700;
-            font-size: 14px;
-            color: #f1f5f9;
-        }
-
-        .item-price-tag {
-            font-size: 13px;
-            font-weight: 800;
-            color: #fff;
-            background: linear-gradient(135deg, var(--glow-color-1), var(--glow-color-2));
-            padding: 4px 12px;
-            border-radius: 999px;
-            white-space: nowrap;
-        }
-
-        .add-to-cart-btn {
+        .support-input:focus { border-color: var(--accent-primary); }
+        .support-submit-btn {
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            border: none;
-            color: #0b1120;
-            padding: 5px 14px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 800;
-            transition: transform 0.15s ease;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+            color: #0b1120; padding: 13px; border-radius: 999px; font-weight: 900; font-size: 15px;
+            display: flex; align-items: center; justify-content: center; gap: 8px; border: none;
         }
 
-        .add-to-cart-btn:hover {
-            transform: scale(1.05);
-        }
+        .tabs-header { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); scrollbar-width: none; flex-shrink: 0; }
+        .tabs-header::-webkit-scrollbar { display: none; }
+        .tab-btn { padding: 7px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #94a3b8; white-space: nowrap; }
+        .tab-btn.active { background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); border-color: transparent; color: #0b1120; font-weight: 900; }
+
+        .pricing-scroll-area { overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 10px; }
+        .section-header-pill { font-size: 13px; font-weight: 800; color: var(--accent-primary); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glow-color-1); padding: 6px 14px; border-radius: 999px; margin: 6px 0 2px; display: flex; align-items: center; gap: 6px; }
+        .price-row-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; }
+        .item-name { font-weight: 700; font-size: 14px; color: #f1f5f9; }
+        .item-price-tag { font-size: 13px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--glow-color-1), var(--glow-color-2)); padding: 4px 12px; border-radius: 999px; white-space: nowrap; }
+        .add-to-cart-btn { background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); border: none; color: #0b1120; padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 5px; }
+
+        /* عجلة الحظ */
+        .wheel-box { position: relative; width: 260px; height: 260px; margin: 10px auto 16px; }
+        .wheel-pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 24px solid #facc15; z-index: 10; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6)); }
+        #wheelCanvas { width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--accent-primary); box-shadow: 0 0 25px var(--glow-color-1); transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99); }
 
         /* درج سلة المشتريات */
-        .cart-drawer-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(4, 6, 18, 0.85);
-            z-index: 600;
-            opacity: 0;
-            pointer-events: none;
-            visibility: hidden;
-            transition: opacity 0.25s ease, visibility 0.25s ease;
-        }
+        .cart-drawer-overlay { position: fixed; inset: 0; background: rgba(4, 6, 18, 0.85); z-index: 600; opacity: 0; pointer-events: none; visibility: hidden; transition: opacity 0.25s ease; }
+        .cart-drawer-overlay.active { opacity: 1; pointer-events: auto; visibility: visible; }
+        .cart-drawer { position: fixed; top: 0; bottom: 0; right: 0; width: 100%; max-width: 420px; background: #0b1124; border-left: 1px solid rgba(255, 255, 255, 0.15); border-radius: 34px 0 0 34px; z-index: 601; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.28s ease-out; padding: 24px 20px; }
+        html[dir="ltr"] .cart-drawer { right: auto; left: 0; border-left: none; border-right: 1px solid rgba(255, 255, 255, 0.15); border-radius: 0 34px 34px 0; transform: translateX(-100%); }
+        .cart-drawer-overlay.active .cart-drawer { transform: translateX(0); }
+        .cart-items-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding-right: 4px; margin: 16px 0; }
+        .cart-item-card { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 24px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; }
+        .cart-qty-ctrl { display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.07); padding: 4px 10px; border-radius: 999px; }
+        .qty-btn { color: #94a3b8; font-size: 14px; font-weight: 900; padding: 0 4px; }
+        .cart-total-box { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 26px; padding: 16px; margin-bottom: 16px; }
+        .whatsapp-checkout-btn { background: #22c55e; color: #ffffff; padding: 14px; border-radius: 999px; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
 
-        .cart-drawer-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
-            visibility: visible;
-        }
+        .payment-methods-list { display: flex; flex-direction: column; gap: 13px; }
+        .method-item { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 24px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
+        .method-info { display: flex; align-items: center; gap: 13px; text-align: inherit; }
+        .brand-logo-box { width: 44px; height: 44px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .brand-logo-box svg { width: 25px; height: 25px; }
+        .method-name { font-size: 13.5px; font-weight: 700; color: #cbd5e1; }
+        .method-value { font-size: 15px; font-weight: 900; color: #ffffff; letter-spacing: 0.6px; direction: ltr; }
+        .copy-btn { background: rgba(99, 102, 241, 0.18); border: 1px solid rgba(99, 102, 241, 0.35); color: #818cf8; padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
 
-        .cart-drawer {
-            position: fixed;
-            top: 0;
-            bottom: 0;
-            right: 0;
-            width: 100%;
-            max-width: 420px;
-            background: #0b1124;
-            border-left: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 34px 0 0 34px;
-            z-index: 601;
-            display: flex;
-            flex-direction: column;
-            transform: translateX(100%);
-            transition: transform 0.28s ease-out;
-            padding: 24px 20px;
-        }
-
-        html[dir="ltr"] .cart-drawer {
-            right: auto;
-            left: 0;
-            border-left: none;
-            border-right: 1px solid rgba(255, 255, 255, 0.15);
-            border-radius: 0 34px 34px 0;
-            transform: translateX(-100%);
-        }
-
-        .cart-drawer-overlay.active .cart-drawer {
-            transform: translateX(0);
-        }
-
-        .cart-items-scroll {
-            flex: 1;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            padding-right: 4px;
-            margin: 16px 0;
-        }
-
-        .cart-item-card {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 24px;
-            padding: 12px 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .cart-qty-ctrl {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 255, 255, 0.07);
-            padding: 4px 10px;
-            border-radius: 999px;
-        }
-
-        .qty-btn {
-            color: #94a3b8;
-            font-size: 14px;
-            font-weight: 900;
-            padding: 0 4px;
-        }
-
-        .qty-btn:hover { color: #fff; }
-
-        .cart-total-box {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 26px;
-            padding: 16px;
-            margin-bottom: 16px;
-        }
-
-        .whatsapp-checkout-btn {
-            background: #22c55e;
-            color: #ffffff;
-            padding: 14px;
-            border-radius: 999px;
-            font-weight: 800;
-            font-size: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: background-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .whatsapp-checkout-btn:hover {
-            background: #16a34a;
-            transform: scale(1.02);
-        }
-
-        .payment-methods-list {
-            display: flex;
-            flex-direction: column;
-            gap: 13px;
-        }
-
-        .method-item {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            border-radius: 24px;
-            padding: 12px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .method-info {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-            text-align: inherit;
-        }
-
-        .brand-logo-box {
-            width: 44px;
-            height: 44px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .brand-logo-box svg {
-            width: 25px;
-            height: 25px;
-        }
-
-        .method-name {
-            font-size: 13.5px;
-            font-weight: 700;
-            color: #cbd5e1;
-        }
-
-        .method-value {
-            font-size: 15px;
-            font-weight: 900;
-            color: #ffffff;
-            letter-spacing: 0.6px;
-            direction: ltr;
-        }
-
-        .copy-btn {
-            background: rgba(99, 102, 241, 0.18);
-            border: 1px solid rgba(99, 102, 241, 0.35);
-            color: #818cf8;
-            padding: 7px 13px;
-            border-radius: 999px;
-            font-size: 12.5px;
-            font-weight: 700;
-            transition: background-color 0.2s ease, color 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        .copy-btn:hover {
-            background: #6366f1;
-            color: #fff;
-        }
-
-        /* نافذة المشاركة ورمز الـ QR */
-        .qr-wrapper {
-            background: #ffffff;
-            padding: 12px;
-            border-radius: 30px;
-            width: 170px;
-            height: 170px;
-            margin: 10px auto 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .qr-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-            border-radius: 8px;
-        }
-
-        .share-link-input-box {
-            display: flex;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 999px;
-            padding: 4px 6px 4px 12px;
-            margin-bottom: 14px;
-        }
-
-        .share-link-input-box input {
-            background: transparent;
-            border: none;
-            outline: none;
-            color: #94a3b8;
-            font-size: 13px;
-            font-family: monospace;
-            width: 100%;
-            direction: ltr;
-        }
-
-        .share-social-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-        }
-
-        .share-social-btn {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 10px 8px;
-            border-radius: 22px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.09);
-            color: #fff;
-            font-size: 12px;
-            font-weight: 700;
-            transition: border-color 0.2s ease;
-        }
-
-        .share-social-btn:hover {
-            border-color: var(--accent-primary);
-        }
+        .qr-wrapper { background: #ffffff; padding: 12px; border-radius: 30px; width: 170px; height: 170px; margin: 10px auto 16px; display: flex; align-items: center; justify-content: center; }
+        .qr-wrapper img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+        .share-link-input-box { display: flex; align-items: center; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 4px 6px 4px 12px; margin-bottom: 14px; }
+        .share-link-input-box input { background: transparent; border: none; outline: none; color: #94a3b8; font-size: 13px; font-family: monospace; width: 100%; direction: ltr; }
+        .share-social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .share-social-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px; border-radius: 22px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09); color: #fff; font-size: 12px; font-weight: 700; }
 
         #toastNotice {
-            position: fixed;
-            bottom: 25px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: rgba(16, 185, 129, 0.96);
-            color: #fff;
-            padding: 10px 22px;
-            border-radius: 30px;
-            font-weight: 700;
-            font-size: 14px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            z-index: 10000;
-            opacity: 0;
-            transition: transform 0.25s ease, opacity 0.25s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            pointer-events: none;
+            position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%) translateY(100px);
+            background: rgba(16, 185, 129, 0.96); color: #fff; padding: 10px 22px; border-radius: 30px;
+            font-weight: 700; font-size: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            z-index: 10000; opacity: 0; transition: transform 0.25s ease, opacity 0.25s ease;
+            display: flex; align-items: center; gap: 8px; pointer-events: none;
         }
+        #toastNotice.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-        #toastNotice.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
-
-        /* ---------- تصميم سطح المكتب بالعرض (Landscape) ---------- */
+        /* ---------- تصميم سطح المكتب بالعرض ---------- */
         @media (min-width: 1000px) {
-            body { padding: 30px 24px; }
+            body { padding: 50px 24px 30px; }
             .outer-card-wrapper { max-width: 1120px; }
-
             .profile-card {
                 display: grid;
                 grid-template-columns: 290px repeat(3, minmax(0, 1fr));
@@ -1094,74 +531,42 @@
                 align-items: center;
                 padding: 60px 38px 34px;
             }
-
             .profile-card > .avatar-container { grid-column: 1; grid-row: 1; justify-self: center; margin: 0; }
             .profile-card > .status-badge     { grid-column: 1; grid-row: 2; justify-self: center; margin: 0; }
             .profile-card > h1.user-name      { grid-column: 1; grid-row: 3; justify-self: center; margin: 0; }
             .profile-card > .roles-container  { grid-column: 1; grid-row: 4; margin: 0; }
             .profile-card > .visitor-counter-box { grid-column: 1; grid-row: 5; justify-self: center; margin: 0; }
 
+            .contest-banner { grid-column: 2 / span 3; margin-bottom: 0; }
+
             .pricing-highlight-btn,
             .guarantee-btn,
             .payment-highlight-btn {
-                margin: 0;
-                align-self: stretch;
-                flex-direction: column;
-                align-items: stretch;
-                justify-content: space-between;
-                padding: 24px 20px 16px;
-                text-align: start;
+                margin: 0; align-self: stretch; flex-direction: column;
+                align-items: stretch; justify-content: space-between; padding: 24px 20px 16px; text-align: start;
             }
-            .pricing-highlight-btn { grid-column: 2; grid-row: 1 / span 3; }
-            .guarantee-btn         { grid-column: 3; grid-row: 1 / span 3; }
-            .payment-highlight-btn { grid-column: 4; grid-row: 1 / span 3; }
+            .pricing-highlight-btn { grid-column: 2; grid-row: 2 / span 2; }
+            .guarantee-btn         { grid-column: 3; grid-row: 2 / span 2; }
+            .payment-highlight-btn { grid-column: 4; grid-row: 2 / span 2; }
 
             .pricing-highlight-btn .btn-left-content,
             .guarantee-btn .btn-left-content,
-            .payment-highlight-btn .btn-left-content {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 16px;
-            }
-            .pricing-highlight-btn .btn-left-content > div:last-child > div:first-child,
-            .guarantee-btn .btn-left-content > div:last-child > div:first-child,
-            .payment-highlight-btn .btn-left-content > div:last-child > div:first-child { font-size: 18px !important; line-height: 1.5; margin-bottom: 4px; }
-            .pricing-highlight-btn .btn-left-content > div:last-child > div:last-child,
-            .guarantee-btn .btn-left-content > div:last-child > div:last-child,
-            .payment-highlight-btn .btn-left-content > div:last-child > div:last-child { font-size: 12.5px !important; line-height: 1.7; }
+            .payment-highlight-btn .btn-left-content { flex-direction: column; align-items: flex-start; gap: 16px; }
             .pricing-icon-box,
             .guarantee-icon-box,
-            .payment-icon-box { width: 68px; height: 68px; font-size: 28px; }
+            .payment-icon-box { width: 64px; height: 64px; font-size: 26px; }
             .pricing-highlight-btn > i,
             .guarantee-btn > i,
-            .payment-highlight-btn > i { align-self: flex-end; margin-top: 14px; }
+            .payment-highlight-btn > i { align-self: flex-end; margin-top: 10px; }
 
             .links-wrapper {
                 grid-column: 2 / span 3;
                 grid-row: 4 / span 2;
-                grid-template-columns: repeat(5, minmax(0, 1fr));
+                grid-template-columns: repeat(6, minmax(0, 1fr));
                 align-self: stretch;
-                gap: 12px;
-            }
-            .links-wrapper > .social-button:last-child {
-                grid-column: auto;
-                flex-direction: column;
-                padding: 16px 8px 14px;
-            }
-            .links-wrapper > .social-button:last-child .btn-content-right {
-                flex-direction: column;
                 gap: 10px;
             }
-            .social-button .btn-label { font-size: 12px; }
-        }
-
-        @media (min-width: 1000px) and (max-width: 1180px) {
-            .profile-card {
-                grid-template-columns: 260px repeat(3, minmax(0, 1fr));
-                column-gap: 18px;
-                padding: 60px 26px 30px;
-            }
-            .social-button .btn-label { font-size: 11px; }
+            .social-button .btn-label { font-size: 11.5px; }
         }
 
         @media (max-width: 768px) {
@@ -1170,130 +575,49 @@
             .links-wrapper { gap: 10px; }
         }
 
-        /* ---------- شاشة الافتتاح الخفيفة والسريعة (1.6 ثانية فقط) ---------- */
-        #introScreen {
-            position: fixed;
-            inset: 0;
-            z-index: 100000;
-            pointer-events: none;
-            overflow: hidden;
-            animation: introHide 0.01s linear 1.7s forwards;
-        }
+        /* ---------- شاشة الافتتاح السريعة ---------- */
+        #introScreen { position: fixed; inset: 0; z-index: 100000; pointer-events: none; overflow: hidden; animation: introHide 0.01s linear 1.5s forwards; }
         @keyframes introHide { to { visibility: hidden; } }
-
         #introScreen::before,
-        #introScreen::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 50.3%;
-            background: var(--bg-space);
-        }
-        #introScreen::before { left: 0;  animation: curtainL 0.55s ease-in-out 1.15s forwards; }
-        #introScreen::after  { right: 0; animation: curtainR 0.55s ease-in-out 1.15s forwards; }
+        #introScreen::after { content: ""; position: absolute; top: 0; bottom: 0; width: 50.3%; background: var(--bg-space); }
+        #introScreen::before { left: 0;  animation: curtainL 0.5s ease-in-out 1s forwards; }
+        #introScreen::after  { right: 0; animation: curtainR 0.5s ease-in-out 1s forwards; }
         @keyframes curtainL { to { transform: translateX(-102%); } }
         @keyframes curtainR { to { transform: translateX(102%); } }
-
-        .intro-stage {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2;
-            animation: introOut 0.3s ease-in 0.95s forwards;
-        }
+        .intro-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2; animation: introOut 0.25s ease-in 0.85s forwards; }
         @keyframes introOut { to { opacity: 0; } }
-
-        .intro-core {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 14px;
-            padding: 0 20px;
-            direction: ltr;
-        }
-
-        .intro-logo {
-            position: relative;
-            width: 82px;
-            height: 82px;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            border: 2px solid var(--accent-primary);
-            background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.15), rgba(255,255,255,.03));
-        }
-
-        .intro-logo b {
-            font-size: 38px;
-            font-weight: 700;
-            background: linear-gradient(135deg, #fff, var(--accent-primary) 60%, var(--accent-highlight));
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .intro-name {
-            font-size: clamp(26px, 7vw, 48px);
-            font-weight: 700;
-            color: #fff;
-            letter-spacing: 0.03em;
-        }
-
-        .intro-sub {
-            font-size: 12px;
-            font-weight: 500;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--accent-primary);
-        }
-
-        .intro-bar {
-            width: min(260px, 60vw);
-            height: 4px;
-            margin-top: 6px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.12);
-            overflow: hidden;
-        }
-        .intro-bar b {
-            display: block;
-            height: 100%;
-            width: 0;
-            border-radius: inherit;
-            background: linear-gradient(90deg, var(--accent-primary), var(--accent-highlight));
-            animation: barFill 0.9s ease-out 0.1s forwards;
-        }
+        .intro-core { position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 0 20px; direction: ltr; }
+        .intro-logo { position: relative; width: 82px; height: 82px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--accent-primary); background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.15), rgba(255,255,255,.03)); }
+        .intro-logo b { font-size: 38px; font-weight: 700; background: linear-gradient(135deg, #fff, var(--accent-primary) 60%, var(--accent-highlight)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .intro-name { font-size: clamp(26px, 7vw, 48px); font-weight: 700; color: #fff; letter-spacing: 0.03em; }
+        .intro-sub { font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-primary); }
+        .intro-bar { width: min(260px, 60vw); height: 4px; margin-top: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); overflow: hidden; }
+        .intro-bar b { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent-primary), var(--accent-highlight)); animation: barFill 0.8s ease-out 0.1s forwards; }
         @keyframes barFill { to { width: 100%; } }
-
-        @media (prefers-reduced-motion: reduce) {
-            #introScreen { display: none; }
-            *, *::before, *::after { animation: none !important; transition: none !important; }
-        }
     </style>
 </head>
 <body>
+
+    <!-- شريط الأخبار المتحرك -->
+    <div class="news-ticker-bar" id="newsTickerBar">
+        <div class="ticker-track" id="newsTickerText"></div>
+    </div>
 
     <!-- شاشة الافتتاح السريعة -->
     <div id="introScreen" aria-hidden="true">
         <div class="intro-stage">
             <div class="intro-core">
                 <div class="intro-logo"><b>H</b></div>
-                <div class="intro-name">Hassan El-Tahan</div>
+                <div class="intro-name" id="introUserName">Hassan El-Tahan</div>
                 <div class="intro-sub">Trusted Online Games &nbsp;•&nbsp; Web Developer</div>
                 <div class="intro-bar"><b></b></div>
             </div>
         </div>
     </div>
 
-    <!-- مؤشر الجيمينج المخصص للكمبيوتر -->
     <div id="customCursorDot"></div>
     <div id="customCursorRing"></div>
 
-    <!-- إضاءة خلفية ثابتة -->
     <div class="aurora-container">
         <div class="aurora-blob aurora-1"></div>
         <div class="aurora-blob aurora-2"></div>
@@ -1306,10 +630,16 @@
         <span class="cart-badge-count" id="cartBadgeCount">0</span>
     </div>
 
+    <!-- زر عجلة الحظ العائم -->
+    <div class="floating-wheel-trigger" id="wheelTriggerBtn" onclick="openWheelModal()">
+        <i class="fa-solid fa-dharmachakra fa-spin" style="animation-duration: 6s;"></i>
+        <span data-i18n="wheel_btn">عجلة الحظ</span>
+    </div>
+
     <div class="outer-card-wrapper">
         <div class="profile-card">
 
-            <!-- شريط الأدوات العلوي مع أزرار التحكم والمشاركة -->
+            <!-- شريط الأدوات العلوي -->
             <div class="top-action-bar">
                 <button class="top-control-btn" onclick="toggleLanguage()" title="Change Language">
                     <i class="fa-solid fa-globe"></i>
@@ -1327,29 +657,28 @@
                 </button>
             </div>
 
-            <!-- بادج حرف R المضيء -->
+            <!-- بادج حرف R -->
             <div class="special-letter-badge" title="R">
                 <span>R</span>
                 <i class="fa-solid fa-heart"></i>
             </div>
 
             <!-- الصورة الشخصية -->
-            <div class="avatar-container" onclick="requestPhotoChange()" title="تعديل الصورة الشخصية (يتطلب رمز PIN)">
+            <div class="avatar-container">
                 <div class="avatar-image-wrapper">
                     <img id="avatarPreview" src="me.jpeg" onerror="tryNextFormat(this)" alt="Hassan El-Tahan">
                 </div>
             </div>
-            <input type="file" id="hiddenPhotoInput" accept="image/*" style="display: none;">
 
-            <!-- شارة الحالة أونلاين / أوفلاين -->
-            <div class="status-badge" id="statusBtn" onclick="requestAdminToggle()" title="انقر لتعديل الحالة (يتطلب رمز PIN)">
+            <!-- شارة الحالة -->
+            <div class="status-badge" id="statusBtn">
                 <span class="status-circle" id="statusCircle"></span>
                 <span id="statusText">متاح للتواصل أونلاين</span>
             </div>
 
-            <h1 class="user-name">Hassan El-Tahan</h1>
+            <h1 class="user-name" id="mainUserName">Hassan El-Tahan</h1>
 
-            <!-- التخصصات المعتمدة -->
+            <!-- التخصصات -->
             <div class="roles-container">
                 <span class="role-badge badge-trusted">
                     <i class="fa-solid fa-gamepad"></i>
@@ -1361,12 +690,16 @@
                 </span>
             </div>
 
+            <!-- بانر المسابقة -->
+            <div class="contest-banner" id="contestBanner">
+                <div class="contest-title" id="contestTitle"></div>
+                <div class="contest-desc" id="contestDesc"></div>
+            </div>
+
             <!-- زر أسعار شحن الألعاب -->
             <div class="pricing-highlight-btn" onclick="openPricingModal()">
                 <div class="btn-left-content">
-                    <div class="pricing-icon-box">
-                        <i class="fa-solid fa-fire"></i>
-                    </div>
+                    <div class="pricing-icon-box"><i class="fa-solid fa-fire"></i></div>
                     <div>
                         <div style="font-weight: 800; font-size: 14.5px;" data-i18n="pricing_btn_title">قائمة أسعار الألعاب والشحن</div>
                         <div style="font-size: 11.5px; color: #fde047;" data-i18n="pricing_btn_sub">ببجي، فري فاير، تيك توك، بيس، روبوكس</div>
@@ -1375,12 +708,10 @@
                 <i class="fa-solid fa-chevron-left arrow-icon" style="font-size: 13px; color: #fde047;"></i>
             </div>
 
-            <!-- زر بوست الضمان على فيسبوك -->
+            <!-- زر بوست الضمان -->
             <a href="https://www.facebook.com/share/p/1Bux4VMS79/?mibextid=wwXIfr" target="_blank" class="guarantee-btn">
                 <div class="btn-left-content">
-                    <div class="guarantee-icon-box">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </div>
+                    <div class="guarantee-icon-box"><i class="fa-solid fa-shield-halved"></i></div>
                     <div>
                         <div style="font-weight: 800; font-size: 14.5px;" data-i18n="guarantee_btn_title">بوست الضمان وآراء العملاء</div>
                         <div style="font-size: 11.5px; color: #a7f3d0;" data-i18n="guarantee_btn_sub">اضغط هنا لمشاهدة إثباتات الثقة على فيسبوك</div>
@@ -1389,12 +720,10 @@
                 <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 13px; color: #a7f3d0;"></i>
             </a>
 
-            <!-- زر طرق الدفع والمحافظ المتاحة -->
+            <!-- زر طرق الدفع -->
             <div class="payment-highlight-btn" onclick="openPaymentModal()">
                 <div class="btn-left-content">
-                    <div class="payment-icon-box">
-                        <i class="fa-solid fa-wallet"></i>
-                    </div>
+                    <div class="payment-icon-box"><i class="fa-solid fa-wallet"></i></div>
                     <div>
                         <div style="font-weight: 800; font-size: 14.5px;" data-i18n="payment_btn_title">طرق الدفع والمحافظ المتاحة</div>
                         <div style="font-size: 11.5px; color: #cbd5e1;" data-i18n="payment_btn_sub">انستاباي، فودافون كاش، أورنج، بينانس</div>
@@ -1403,14 +732,21 @@
                 <i class="fa-solid fa-chevron-left arrow-icon" style="font-size: 13px; color: #cbd5e1;"></i>
             </div>
 
-            <!-- روابط السوشيال ميديا -->
+            <!-- روابط السوشيال ميديا والدعم الداخلي -->
             <div class="links-wrapper">
+                <!-- زرار تواصل مع الدعم جوه الموقع نفسه -->
+                <div onclick="openSupportModal()" class="social-button btn-support">
+                    <div class="btn-content-right">
+                        <div class="icon-square"><i class="fa-solid fa-headset"></i></div>
+                        <span class="btn-label" data-i18n="support_direct_label">تواصل مع الدعم</span>
+                    </div>
+                </div>
+
                 <a href="https://wa.me/201064041272" target="_blank" class="social-button btn-whatsapp">
                     <div class="btn-content-right">
                         <div class="icon-square"><i class="fa-brands fa-whatsapp"></i></div>
                         <span class="btn-label">واتساب | WhatsApp</span>
                     </div>
-                    <i class="fa-solid fa-arrow-left arrow-icon"></i>
                 </a>
 
                 <a href="https://t.me/ohas00" target="_blank" class="social-button btn-telegram">
@@ -1418,7 +754,6 @@
                         <div class="icon-square"><i class="fa-brands fa-telegram"></i></div>
                         <span class="btn-label">تيليجرام | Telegram</span>
                     </div>
-                    <i class="fa-solid fa-arrow-left arrow-icon"></i>
                 </a>
 
                 <a href="https://www.tiktok.com/@ta..777?_r=1&_t=ZS-99tUN77EsYW" target="_blank" class="social-button btn-tiktok">
@@ -1426,7 +761,6 @@
                         <div class="icon-square"><i class="fa-brands fa-tiktok"></i></div>
                         <span class="btn-label">تيك توك | TikTok</span>
                     </div>
-                    <i class="fa-solid fa-arrow-left arrow-icon"></i>
                 </a>
 
                 <a href="https://instagram.com/hassan_eltahan7" target="_blank" class="social-button btn-instagram">
@@ -1434,7 +768,6 @@
                         <div class="icon-square"><i class="fa-brands fa-instagram"></i></div>
                         <span class="btn-label">إنستجرام | Instagram</span>
                     </div>
-                    <i class="fa-solid fa-arrow-left arrow-icon"></i>
                 </a>
 
                 <a href="https://facebook.com/tahanh700" target="_blank" class="social-button btn-facebook">
@@ -1442,11 +775,10 @@
                         <div class="icon-square"><i class="fa-brands fa-facebook-f"></i></div>
                         <span class="btn-label">فيسبوك | Facebook</span>
                     </div>
-                    <i class="fa-solid fa-arrow-left arrow-icon"></i>
                 </a>
             </div>
 
-            <!-- عداد الزوار الحي -->
+            <!-- عداد الزوار -->
             <div class="visitor-counter-box">
                 <i class="fa-solid fa-eye" style="color: var(--accent-primary);"></i>
                 <span data-i18n="visitors_label">عدد الزوار:</span>
@@ -1456,8 +788,62 @@
         </div>
     </div>
 
+    <!-- نافذة الدعم الفني داخل الموقع -->
+    <div class="modal-overlay" id="supportModal" onclick="if(event.target.id==='supportModal') closeSupportModal()">
+        <div class="modal-card" style="max-width: 420px;">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-headset" style="color: #c084fc;"></i>
+                    <span data-i18n="support_modal_title">تواصل مع الدعم الفني</span>
+                </div>
+                <div class="close-modal-btn" onclick="closeSupportModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            </div>
+
+            <div class="text-xs text-slate-400 mb-3" data-i18n="support_modal_sub">اكتب بياناتك واستفسارك وهنتواصل معاك فوراً</div>
+
+            <form class="support-form" onsubmit="submitSupportForm(event)">
+                <input type="text" id="supName" class="support-input" placeholder="الاسم بالكامل" data-i18n-ph="ph_name" required>
+                <input type="tel" id="supPhone" class="support-input" placeholder="رقم الهاتف أو الواتساب للتواصل (مثال: 010xxxxxxxx)" data-i18n-ph="ph_phone" required>
+                <textarea id="supMsg" rows="4" class="support-input" placeholder="اكتب استفسارك أو تفاصيل طلبك هنا..." data-i18n-ph="ph_msg" required></textarea>
+                <button type="submit" id="supSubmitBtn" class="support-submit-btn">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span data-i18n="send_support_btn">إرسال الاستفسار</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة عجلة الحظ -->
+    <div class="modal-overlay" id="wheelModal" onclick="if(event.target.id==='wheelModal') closeWheelModal()">
+        <div class="modal-card" style="max-width: 400px; text-align: center;">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-dharmachakra" style="color: #facc15;"></i>
+                    <span data-i18n="wheel_modal_title">عجلة الحظ اليومية</span>
+                </div>
+                <div class="close-modal-btn" onclick="closeWheelModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </div>
+            </div>
+
+            <div class="wheel-box">
+                <div class="wheel-pointer"></div>
+                <canvas id="wheelCanvas" width="300" height="300"></canvas>
+            </div>
+
+            <div id="wheelResultText" class="text-sm font-black text-amber-300 mb-3 min-h-[22px]"></div>
+
+            <button id="spinWheelBtn" onclick="spinWheel()" class="whatsapp-checkout-btn" style="background: linear-gradient(135deg, #facc15, #f97316); color: #0b1120; width: 100%;">
+                <i class="fa-solid fa-play"></i>
+                <span data-i18n="spin_now">لف العجلة الآن!</span>
+            </button>
+        </div>
+    </div>
+
     <!-- نافذة المشاركة ورمز QR -->
-    <div class="modal-overlay" id="shareModal" onclick="closeShareOnOverlay(event)">
+    <div class="modal-overlay" id="shareModal" onclick="if(event.target.id==='shareModal') closeShareModal()">
         <div class="modal-card" style="max-width: 400px; text-align: center;">
             <div class="modal-header">
                 <div class="modal-title">
@@ -1470,10 +856,7 @@
             </div>
 
             <div class="text-xs text-slate-400 mb-2" data-i18n="share_modal_sub">امسح الكود بكاميرا الموبايل لفتح الموقع فوراً</div>
-            
-            <div class="qr-wrapper">
-                <img id="qrCodeImg" src="" alt="Store QR Code">
-            </div>
+            <div class="qr-wrapper"><img id="qrCodeImg" src="" alt="Store QR Code"></div>
 
             <div class="share-link-input-box">
                 <input type="text" id="shareUrlInput" readonly>
@@ -1484,33 +867,22 @@
             </div>
 
             <div class="share-social-grid">
-                <button class="share-social-btn" onclick="shareToWhatsApp()">
-                    <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
-                    <span>واتساب</span>
-                </button>
-                <button class="share-social-btn" onclick="shareToTelegram()">
-                    <i class="fa-brands fa-telegram text-lg text-sky-400"></i>
-                    <span>تيليجرام</span>
-                </button>
-                <button class="share-social-btn" onclick="shareNative()">
-                    <i class="fa-solid fa-share-from-square text-lg text-pink-400"></i>
-                    <span data-i18n="share_more">المزيد</span>
-                </button>
+                <button class="share-social-btn" onclick="shareToWhatsApp()"><i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i><span>واتساب</span></button>
+                <button class="share-social-btn" onclick="shareToTelegram()"><i class="fa-brands fa-telegram text-lg text-sky-400"></i><span>تيليجرام</span></button>
+                <button class="share-social-btn" onclick="shareNative()"><i class="fa-solid fa-share-from-square text-lg text-pink-400"></i><span data-i18n="share_more">المزيد</span></button>
             </div>
         </div>
     </div>
 
-    <!-- نافذة الأسعار (Modal) -->
-    <div class="modal-overlay" id="pricingModal" onclick="closePricingOnOverlay(event)">
+    <!-- نافذة الأسعار -->
+    <div class="modal-overlay" id="pricingModal" onclick="if(event.target.id==='pricingModal') closePricingModal()">
         <div class="modal-card">
             <div class="modal-header">
                 <div class="modal-title">
                     <i class="fa-solid fa-gamepad" style="color: #facc15;"></i>
                     <span data-i18n="pricing_modal_title">أسعار شحن الألعاب</span>
                 </div>
-                <div class="close-modal-btn" onclick="closePricingModal()">
-                    <i class="fa-solid fa-xmark"></i>
-                </div>
+                <div class="close-modal-btn" onclick="closePricingModal()"><i class="fa-solid fa-xmark"></i></div>
             </div>
 
             <div class="tabs-header">
@@ -1525,17 +897,15 @@
         </div>
     </div>
 
-    <!-- درج سلة المشتريات (Drawer) -->
-    <div class="cart-drawer-overlay" id="cartDrawerOverlay" onclick="closeCartOnOverlay(event)">
+    <!-- درج سلة المشتريات -->
+    <div class="cart-drawer-overlay" id="cartDrawerOverlay" onclick="if(event.target.id==='cartDrawerOverlay') closeCartDrawer()">
         <div class="cart-drawer">
             <div class="modal-header">
                 <div class="modal-title">
                     <i class="fa-solid fa-cart-shopping" style="color: var(--accent-primary);"></i>
                     <span data-i18n="cart_drawer_title">سلة المشتريات</span>
                 </div>
-                <div class="close-modal-btn" onclick="closeCartDrawer()">
-                    <i class="fa-solid fa-xmark"></i>
-                </div>
+                <div class="close-modal-btn" onclick="closeCartDrawer()"><i class="fa-solid fa-xmark"></i></div>
             </div>
 
             <div class="cart-items-scroll" id="cartItemsList"></div>
@@ -1558,100 +928,78 @@
         </div>
     </div>
 
-    <!-- نافذة طرق الدفع والمحافظ -->
-    <div class="modal-overlay" id="paymentModal" onclick="closePaymentOnOverlay(event)">
+    <!-- نافذة طرق الدفع -->
+    <div class="modal-overlay" id="paymentModal" onclick="if(event.target.id==='paymentModal') closePaymentModal()">
         <div class="modal-card">
             <div class="modal-header">
                 <div class="modal-title">
                     <i class="fa-solid fa-wallet" style="color: #6366f1;"></i>
                     <span data-i18n="payment_modal_title">طرق الدفع والشحن المعتمدة</span>
                 </div>
-                <div class="close-modal-btn" onclick="closePaymentModal()">
-                    <i class="fa-solid fa-xmark"></i>
-                </div>
+                <div class="close-modal-btn" onclick="closePaymentModal()"><i class="fa-solid fa-xmark"></i></div>
             </div>
 
             <div class="payment-methods-list">
                 <div class="method-item">
                     <div class="method-info">
                         <div class="brand-logo-box" style="background: linear-gradient(135deg, #4c1d95, #6d28d9);">
-                            <svg viewBox="0 0 24 24" fill="none">
-                                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="#facc15" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="#facc15" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/></svg>
                         </div>
                         <div>
                             <div class="method-name" data-i18n="pay_instapay">إنستاباي (InstaPay)</div>
                             <div class="method-value">01064041272</div>
                         </div>
                     </div>
-                    <button class="copy-btn" onclick="copyToClipboard('01064041272', 'رقم إنستاباي', 'InstaPay Number')">
-                        <i class="fa-regular fa-copy"></i> <span data-i18n="copy_btn">نسخ</span>
-                    </button>
+                    <button class="copy-btn" onclick="copyToClipboard('01064041272', 'رقم إنستاباي', 'InstaPay Number')"><i class="fa-regular fa-copy"></i> <span data-i18n="copy_btn">نسخ</span></button>
                 </div>
 
                 <div class="method-item">
                     <div class="method-info">
                         <div class="brand-logo-box" style="background: #e60000;">
-                            <svg viewBox="0 0 24 24" fill="#ffffff">
-                                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.148 2.531 7.707 6.137 9.208-.088-.507-.137-1.028-.137-1.56 0-4.223 3.328-7.648 7.434-7.648.742 0 1.458.113 2.133.322C17.07 7.734 14.773 4.5 12 4.5c-4.142 0-7.5 3.358-7.5 7.5 0 2.215.961 4.204 2.49 5.584C6.388 16.326 6 14.73 6 13c0-3.314 2.686-6 6-6s6 2.686 6 6c0 1.05-.27 2.036-.745 2.894A9.972 9.972 0 0022 12c0-5.523-4.477-10-10-10z"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.148 2.531 7.707 6.137 9.208-.088-.507-.137-1.028-.137-1.56 0-4.223 3.328-7.648 7.434-7.648.742 0 1.458.113 2.133.322C17.07 7.734 14.773 4.5 12 4.5c-4.142 0-7.5 3.358-7.5 7.5 0 2.215.961 4.204 2.49 5.584C6.388 16.326 6 14.73 6 13c0-3.314 2.686-6 6-6s6 2.686 6 6c0 1.05-.27 2.036-.745 2.894A9.972 9.972 0 0022 12c0-5.523-4.477-10-10-10z"/></svg>
                         </div>
                         <div>
                             <div class="method-name" data-i18n="pay_vodafone">فودافون كاش (Vodafone)</div>
                             <div class="method-value">01064041272</div>
                         </div>
                     </div>
-                    <button class="copy-btn" onclick="copyToClipboard('01064041272', 'رقم فودافون كاش', 'Vodafone Cash Number')">
-                        <i class="fa-regular fa-copy"></i> <span data-i18n="copy_btn">نسخ</span>
-                    </button>
+                    <button class="copy-btn" onclick="copyToClipboard('01064041272', 'رقم فودافون كاش', 'Vodafone Cash Number')"><i class="fa-regular fa-copy"></i> <span data-i18n="copy_btn">نسخ</span></button>
                 </div>
 
                 <div class="method-item">
                     <div class="method-info">
                         <div class="brand-logo-box" style="background: #ff7900;">
-                            <svg viewBox="0 0 24 24" fill="none">
-                                <rect x="3" y="3" width="18" height="18" rx="4" fill="#ff7900"/>
-                                <rect x="5.5" y="14" width="13" height="4.5" fill="#ffffff" rx="1"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" fill="#ff7900"/><rect x="5.5" y="14" width="13" height="4.5" fill="#ffffff" rx="1"/></svg>
                         </div>
                         <div>
                             <div class="method-name" data-i18n="pay_orange">أورنج كاش (Orange)</div>
                             <div class="method-value">01277374145</div>
                         </div>
                     </div>
-                    <button class="copy-btn" onclick="copyToClipboard('01277374145', 'رقم أورنج كاش', 'Orange Cash Number')">
-                        <i class="fa-regular fa-copy"></i> <span data-i18n="copy_btn">نسخ</span>
-                    </button>
+                    <button class="copy-btn" onclick="copyToClipboard('01277374145', 'رقم أورنج كاش', 'Orange Cash Number')"><i class="fa-regular fa-copy"></i> <span data-i18n="copy_btn">نسخ</span></button>
                 </div>
 
                 <div class="method-item">
                     <div class="method-info">
                         <div class="brand-logo-box" style="background: #181a20; border: 1px solid rgba(243, 186, 47, 0.4);">
-                            <svg viewBox="0 0 24 24" fill="#f3ba2f">
-                                <path d="M12 2l3.4 3.4-3.4 3.4-3.4-3.4L12 2zm6.6 6.6L22 12l-3.4 3.4-3.4-3.4 3.4-3.4zm-13.2 0L8.8 12l-3.4 3.4L2 12l3.4-3.4zm6.6 6.6l3.4 3.4-3.4 3.4-3.4-3.4 3.4-3.4zm0-4.6l2.3-2.3 2.3 2.3-2.3 2.3-2.3-2.3z"/>
-                            </svg>
+                            <svg viewBox="0 0 24 24" fill="#f3ba2f"><path d="M12 2l3.4 3.4-3.4 3.4-3.4-3.4L12 2zm6.6 6.6L22 12l-3.4 3.4-3.4-3.4 3.4-3.4zm-13.2 0L8.8 12l-3.4 3.4L2 12l3.4-3.4zm6.6 6.6l3.4 3.4-3.4 3.4-3.4-3.4 3.4-3.4zm0-4.6l2.3-2.3 2.3 2.3-2.3 2.3-2.3-2.3z"/></svg>
                         </div>
                         <div>
                             <div class="method-name" data-i18n="pay_binance">منصة بينانس (Binance ID)</div>
                             <div class="method-value">1131356421</div>
                         </div>
                     </div>
-                    <button class="copy-btn" onclick="copyToClipboard('1131356421', 'معرّف بينانس ID', 'Binance ID')">
-                        <i class="fa-regular fa-copy"></i> <span data-i18n="copy_btn">نسخ</span>
-                    </button>
+                    <button class="copy-btn" onclick="copyToClipboard('1131356421', 'معرّف بينانس ID', 'Binance ID')"><i class="fa-regular fa-copy"></i> <span data-i18n="copy_btn">نسخ</span></button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- إشعار الـ Toast السريع -->
-    <div id="toastNotice">
-        <i class="fa-solid fa-check-circle"></i>
-        <span id="toastMsg">تم النسخ بنجاح!</span>
-    </div>
+    <div id="toastNotice"><i class="fa-solid fa-check-circle"></i><span id="toastMsg">تم النسخ بنجاح!</span></div>
 
     <script>
-        // إعداد مؤشر الماوس المخصص للكمبيوتر بدون استهلاك مستمر في الخلفية
+        const ORDERS_WHATSAPP_NUMBER = "201214131679";
+
         const cursorDot = document.getElementById('customCursorDot');
         const cursorRing = document.getElementById('customCursorRing');
         const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
@@ -1666,7 +1014,7 @@
 
         function refreshCursorHoverTargets() {
             if (isTouchDevice) return;
-            document.querySelectorAll('button, a, .tab-btn, .social-button, .pricing-highlight-btn, .guarantee-btn, .payment-highlight-btn, .avatar-container, .status-badge, .floating-cart-trigger').forEach(el => {
+            document.querySelectorAll('button, a, input, textarea, .tab-btn, .social-button, .pricing-highlight-btn, .guarantee-btn, .payment-highlight-btn, .floating-cart-trigger, .floating-wheel-trigger').forEach(el => {
                 if (!el.dataset.cursorBound) {
                     el.dataset.cursorBound = "1";
                     el.addEventListener('mouseenter', () => cursorRing.classList.add('hovered'));
@@ -1676,65 +1024,44 @@
         }
         refreshCursorHoverTargets();
 
-        // محرك المؤثرات الصوتية (Web Audio API)
         let audioCtx = null;
         let isSoundEnabled = localStorage.getItem('tahan_sound_fx') !== 'disabled';
-
         function initAudio() {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
         }
-
         function playCyberClick() {
             if (!isSoundEnabled) return;
             try {
                 initAudio();
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
+                const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(580, audioCtx.currentTime);
                 osc.frequency.exponentialRampToValueAtTime(840, audioCtx.currentTime + 0.06);
                 gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start();
-                osc.stop(audioCtx.currentTime + 0.06);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(); osc.stop(audioCtx.currentTime + 0.06);
             } catch(e) {}
         }
-
         function playSuccessSound() {
             if (!isSoundEnabled) return;
             try {
                 initAudio();
                 const now = audioCtx.currentTime;
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
+                const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
                 osc.type = 'triangle';
                 osc.frequency.setValueAtTime(520, now);
                 osc.frequency.exponentialRampToValueAtTime(1040, now + 0.12);
                 gain.gain.setValueAtTime(0.1, now);
                 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-                osc.connect(gain);
-                gain.connect(audioCtx.destination);
-                osc.start(now);
-                osc.stop(now + 0.12);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(now); osc.stop(now + 0.12);
             } catch(e) {}
         }
-
         function updateSoundUI() {
-            const icon = document.getElementById('soundIcon');
-            if (isSoundEnabled) {
-                icon.className = 'fa-solid fa-volume-high';
-            } else {
-                icon.className = 'fa-solid fa-volume-xmark text-red-400';
-            }
+            document.getElementById('soundIcon').className = isSoundEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-red-400';
         }
-
         function toggleSound() {
             isSoundEnabled = !isSoundEnabled;
             localStorage.setItem('tahan_sound_fx', isSoundEnabled ? 'enabled' : 'disabled');
@@ -1743,25 +1070,18 @@
         }
         updateSoundUI();
 
-        const USD_FIXED_RATE = 50.0;
-        const ORDERS_WHATSAPP_NUMBER = "201214131679";
-        const ADMIN_PIN = "1234";
-
         const themesList = ['cyber', 'matrix', 'crimson', 'gold'];
         const themeDisplayNames = { cyber: 'Aurora', matrix: 'Ocean', crimson: 'Sunset', gold: 'Royal' };
         let currentTheme = localStorage.getItem('tahan_theme') || 'cyber';
-
         function applyTheme(themeKey) {
             currentTheme = themeKey;
             document.documentElement.setAttribute('data-theme', themeKey);
             localStorage.setItem('tahan_theme', themeKey);
             document.getElementById('themeBtnText').innerText = themeDisplayNames[themeKey];
         }
-
         function cycleTheme() {
             playCyberClick();
-            const nextIdx = (themesList.indexOf(currentTheme) + 1) % themesList.length;
-            applyTheme(themesList[nextIdx]);
+            applyTheme(themesList[(themesList.indexOf(currentTheme) + 1) % themesList.length]);
         }
         applyTheme(currentTheme);
 
@@ -1777,6 +1097,13 @@
                 guarantee_btn_sub: 'اضغط هنا لمشاهدة إثباتات الثقة على فيسبوك',
                 payment_btn_title: 'طرق الدفع والمحافظ المتاحة',
                 payment_btn_sub: 'انستاباي، فودافون كاش، أورنج، بينانس',
+                support_direct_label: 'تواصل مع الدعم',
+                support_modal_title: 'تواصل مع الدعم الفني',
+                support_modal_sub: 'اكتب بياناتك واستفسارك وهنتواصل معاك فوراً',
+                ph_name: 'الاسم بالكامل',
+                ph_phone: 'رقم الهاتف أو الواتساب للتواصل (مثال: 010xxxxxxxx)',
+                ph_msg: 'اكتب استفسارك أو تفاصيل طلبك هنا...',
+                send_support_btn: 'إرسال الاستفسار',
                 pricing_modal_title: 'أسعار شحن الألعاب',
                 tab_pubg: 'ببجي (PUBG)',
                 tab_freefire: 'فري فاير (Free Fire)',
@@ -1789,8 +1116,10 @@
                 pay_orange: 'أورنج كاش (Orange)',
                 pay_binance: 'منصة بينانس (Binance ID)',
                 copy_btn: 'نسخ',
-                add_to_cart: 'إضافة +',
                 cart_title: 'السلة',
+                wheel_btn: 'عجلة الحظ',
+                wheel_modal_title: 'عجلة الحظ اليومية',
+                spin_now: 'لف العجلة الآن!',
                 cart_drawer_title: 'سلة المشتريات',
                 cart_total_egp: 'المجموع بالجنيه:',
                 cart_total_usd: 'المجموع بالدولار:',
@@ -1811,6 +1140,13 @@
                 guarantee_btn_sub: 'Click to view customer feedback on Facebook',
                 payment_btn_title: 'Accepted Payment Methods',
                 payment_btn_sub: 'InstaPay, Vodafone Cash, Orange, Binance',
+                support_direct_label: 'Contact Support',
+                support_modal_title: 'Contact Support',
+                support_modal_sub: 'Enter your details and inquiry and we will contact you soon',
+                ph_name: 'Full Name',
+                ph_phone: 'Phone or WhatsApp Number',
+                ph_msg: 'Write your inquiry or order details here...',
+                send_support_btn: 'Send Inquiry',
                 pricing_modal_title: 'Game Top-Up Prices',
                 tab_pubg: 'PUBG Mobile',
                 tab_freefire: 'Free Fire',
@@ -1823,8 +1159,10 @@
                 pay_orange: 'Orange Cash',
                 pay_binance: 'Binance (Pay ID)',
                 copy_btn: 'Copy',
-                add_to_cart: 'Add +',
                 cart_title: 'Cart',
+                wheel_btn: 'Spin Wheel',
+                wheel_modal_title: 'Daily Lucky Wheel',
+                spin_now: 'Spin Now!',
                 cart_drawer_title: 'Shopping Cart',
                 cart_total_egp: 'Total EGP:',
                 cart_total_usd: 'Total USD:',
@@ -1837,6 +1175,46 @@
             }
         };
 
+        let USD_FIXED_RATE = 50.0;
+        let isOnline = true;
+        let wheelConfig = { enabled: false, cooldownHours: 24, prizes: [] };
+        let gamesData = { pubg: [], freefire: [], tiktok: [], efootball: [], roblox: [] };
+
+        async function loadLiveConfigFromBot() {
+            try {
+                const res = await fetch('/api/config?t=' + Date.now());
+                if (!res.ok) return;
+                const cfg = await res.json();
+
+                if (cfg.name) {
+                    document.getElementById('mainUserName').innerText = cfg.name;
+                    document.getElementById('introUserName').innerText = cfg.name;
+                }
+                if (cfg.avatar) document.getElementById('avatarPreview').src = cfg.avatar;
+                if (typeof cfg.isOnline === 'boolean') {
+                    isOnline = cfg.isOnline;
+                    updateStatusUI();
+                }
+                if (cfg.usdRate) USD_FIXED_RATE = parseFloat(cfg.usdRate) || 50.0;
+                if (cfg.games) gamesData = cfg.games;
+                if (cfg.ticker && cfg.ticker.enabled && cfg.ticker.text) {
+                    document.getElementById('newsTickerText').innerText = cfg.ticker.text;
+                    document.getElementById('newsTickerBar').classList.add('active');
+                }
+                if (cfg.contest && cfg.contest.enabled) {
+                    document.getElementById('contestTitle').innerText = cfg.contest.title;
+                    document.getElementById('contestDesc').innerText = cfg.contest.desc;
+                    document.getElementById('contestBanner').classList.add('active');
+                }
+                if (cfg.wheel && cfg.wheel.enabled && Array.isArray(cfg.wheel.prizes) && cfg.wheel.prizes.length >= 2) {
+                    wheelConfig = cfg.wheel;
+                    document.getElementById('wheelTriggerBtn').classList.add('active');
+                    drawWheel();
+                }
+                renderCartItems();
+            } catch (e) {}
+        }
+
         function setLanguage(lang) {
             currentLang = lang;
             document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
@@ -1848,132 +1226,87 @@
                 const key = el.getAttribute('data-i18n');
                 if (i18nTranslations[lang][key]) el.innerText = i18nTranslations[lang][key];
             });
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const key = el.getAttribute('data-i18n-ph');
+                if (i18nTranslations[lang][key]) el.placeholder = i18nTranslations[lang][key];
+            });
 
             document.querySelectorAll('.arrow-icon').forEach(icon => {
                 if (lang === 'ar') {
                     if (icon.classList.contains('fa-chevron-right')) icon.classList.replace('fa-chevron-right', 'fa-chevron-left');
-                    if (icon.classList.contains('fa-arrow-right')) icon.classList.replace('fa-arrow-right', 'fa-arrow-left');
                 } else {
                     if (icon.classList.contains('fa-chevron-left')) icon.classList.replace('fa-chevron-left', 'fa-chevron-right');
-                    if (icon.classList.contains('fa-arrow-left')) icon.classList.replace('fa-arrow-left', 'fa-arrow-right');
                 }
             });
 
             updateStatusUI();
-            if (document.getElementById('pricingModal').classList.contains('active')) {
-                renderPricingItems(currentActiveGame);
-            }
+            if (document.getElementById('pricingModal').classList.contains('active')) renderPricingItems(currentActiveGame);
             renderCartItems();
         }
 
-        function toggleLanguage() {
-            playCyberClick();
-            setLanguage(currentLang === 'ar' ? 'en' : 'ar');
+        function toggleLanguage() { playCyberClick(); setLanguage(currentLang === 'ar' ? 'en' : 'ar'); }
+
+        function updateStatusUI() {
+            const text = document.getElementById('statusText');
+            const circle = document.getElementById('statusCircle');
+            if (isOnline) {
+                text.innerText = i18nTranslations[currentLang].onlineStatus;
+                text.style.color = "#34d399";
+                circle.style.background = "#10b981";
+                circle.style.boxShadow = "0 0 8px #10b981";
+            } else {
+                text.innerText = i18nTranslations[currentLang].offlineStatus;
+                text.style.color = "#f87171";
+                circle.style.background = "#ef4444";
+                circle.style.boxShadow = "0 0 8px #ef4444";
+            }
         }
 
-        const gamesData = {
-            pubg: [
-                { type: 'header', title: 'أسعار PUBG ID', title_en: 'PUBG Mobile ID Prices' },
-                { id: 'p_35', name: '35 شدة', name_en: '35 UC', egp: 35 },
-                { id: 'p_60', name: '60 شدة', name_en: '60 UC', egp: 60 },
-                { id: 'p_325', name: '325 شدة', name_en: '325 UC', egp: 250 },
-                { id: 'p_385', name: '385 شدة', name_en: '385 UC', egp: 310 },
-                { id: 'p_660', name: '660 شدة', name_en: '660 UC', egp: 490 },
-                { id: 'p_720', name: '720 شدة', name_en: '720 UC', egp: 540 },
-                { id: 'p_1800', name: '1800 شدة', name_en: '1800 UC', egp: 1200 },
-                { id: 'p_3850', name: '3850 شدة', name_en: '3850 UC', egp: 2400 },
-                { id: 'p_8100', name: '8100 شدة', name_en: '8100 UC', egp: 4500 },
-                { id: 'p_16200', name: '16200 شدة', name_en: '16200 UC', egp: 9000 },
-                { type: 'header', title: 'أسعار PUBG QR', title_en: 'PUBG Mobile QR Prices' },
-                { id: 'pq_60', name: '60 شدة (QR)', name_en: '60 UC (QR)', egp: 60 },
-                { id: 'pq_230', name: '230 شدة (QR)', name_en: '230 UC (QR)', egp: 230 },
-                { id: 'pq_385', name: '385 شدة (QR)', name_en: '385 UC (QR)', egp: 290 },
-                { id: 'pq_650', name: '650 شدة (QR)', name_en: '650 UC (QR)', egp: 450 },
-                { id: 'pq_710', name: '710 شدة (QR)', name_en: '710 UC (QR)', egp: 500 },
-                { id: 'pq_1100', name: '1100 شدة (QR)', name_en: '1100 UC (QR)', egp: 1100 },
-                { id: 'pq_2150', name: '2150 شدة (QR)', name_en: '2150 UC (QR)', egp: 2150 },
-                { id: 'pq_4300', name: '4300 شدة (QR)', name_en: '4300 UC (QR)', egp: 4300 },
-                { id: 'pq_16200', name: '16200 شدة (QR)', name_en: '16200 UC (QR)', egp: 8500 },
-                { type: 'header', title: 'عروض الازدهار والاشتراكات', title_en: 'Subscriptions & Passes' },
-                { id: 'p_sub1', name: 'الانضمام الأول', name_en: 'First Join', egp: 60 },
-                { id: 'p_sub2', name: 'الانضمام الثاني', name_en: 'Second Join', egp: 160 },
-                { id: 'p_sub3', name: 'الانضمام الثالث', name_en: 'Third Join', egp: 255 },
-                { id: 'p_prm', name: 'برايم عادي', name_en: 'Prime', egp: 70 },
-                { id: 'p_prm_plus', name: 'برايم بلس', name_en: 'Prime Plus', egp: 480 }
-            ],
-            freefire: [
-                { type: 'header', title: 'أسعار شحن Free Fire بالأيدي (ID)', title_en: 'Free Fire ID Top-up' },
-                { id: 'ff_110', name: '110 جوهرة', name_en: '110 Diamonds', egp: 60 },
-                { id: 'ff_231', name: '231 جوهرة', name_en: '231 Diamonds', egp: 120 },
-                { id: 'ff_341', name: '341 جوهرة', name_en: '341 Diamonds', egp: 165 },
-                { id: 'ff_462', name: '462 جوهرة', name_en: '462 Diamonds', egp: 220 },
-                { id: 'ff_583', name: '583 جوهرة', name_en: '583 Diamonds', egp: 275 },
-                { id: 'ff_1045', name: '1045 جوهرة', name_en: '1045 Diamonds', egp: 470 },
-                { id: 'ff_1188', name: '1188 جوهرة', name_en: '1188 Diamonds', egp: 530 },
-                { id: 'ff_2002', name: '2002 جوهرة', name_en: '2002 Diamonds', egp: 900 },
-                { id: 'ff_3003', name: '3003 جوهرة', name_en: '3003 Diamonds', egp: 1300 },
-                { id: 'ff_4070', name: '4070 جوهرة', name_en: '4070 Diamonds', egp: 1800 },
-                { id: 'ff_5071', name: '5071 جوهرة', name_en: '5071 Diamonds', egp: 2450 },
-                { id: 'ff_10021', name: '10021 جوهرة', name_en: '10021 Diamonds', egp: 4300 },
-                { type: 'header', title: 'أسعار فري فاير (حساب)', title_en: 'Free Fire Account Login' },
-                { id: 'ff_acc_110', name: '110 جوهرة (حساب)', name_en: '110 Diamonds (Login)', egp: 60 },
-                { id: 'ff_acc_310', name: '310 جوهرة (حساب)', name_en: '310 Diamonds (Login)', egp: 145 },
-                { id: 'ff_acc_520', name: '520 جوهرة (حساب)', name_en: '520 Diamonds (Login)', egp: 210 },
-                { id: 'ff_acc_1060', name: '1060 جوهرة (حساب)', name_en: '1060 Diamonds (Login)', egp: 380 },
-                { id: 'ff_acc_2180', name: '2180 جوهرة (حساب)', name_en: '2180 Diamonds (Login)', egp: 750 },
-                { id: 'ff_acc_3240', name: '3240 جوهرة (حساب)', name_en: '3240 Diamonds (Login)', egp: 1130 },
-                { id: 'ff_acc_5600', name: '5600 جوهرة (حساب)', name_en: '5600 Diamonds (Login)', egp: 1800 },
-                { id: 'ff_acc_11200', name: '11200 جوهرة (حساب)', name_en: '11200 Diamonds (Login)', egp: 3550 },
-                { type: 'header', title: 'العضويات والعروض الخاصة', title_en: 'Memberships & Special Drops' },
-                { id: 'ff_w', name: 'العضوية الأسبوعية +100', name_en: 'Weekly Membership +100', egp: 125 },
-                { id: 'ff_m', name: 'العضوية الشهرية +500', name_en: 'Monthly Membership +500', egp: 530 },
-                { id: 'ff_w_acc', name: 'أسبوعي (حساب) +100', name_en: 'Weekly (Login) +100', egp: 85 },
-                { id: 'ff_m_acc', name: 'شهري (حساب) +500', name_en: 'Monthly (Login) +500', egp: 380 },
-                { id: 'ff_dr1', name: 'دروب 1', name_en: 'Airdrop Tier 1', egp: 50 },
-                { id: 'ff_dr2', name: 'دروب 2', name_en: 'Airdrop Tier 2', egp: 100 },
-                { id: 'ff_lvl', name: 'باقة المستوى (ID)', name_en: 'Level Up Pass (ID)', egp: 200 }
-            ],
-            tiktok: [
-                { type: 'header', title: 'أسعار عملات TikTok', title_en: 'TikTok Coins Rates' },
-                { id: 'tt_70', name: '70 عملة', name_en: '70 Coins', egp: 60 },
-                { id: 'tt_200', name: '200 عملة', name_en: '200 Coins', egp: 140 },
-                { id: 'tt_350', name: '350 عملة', name_en: '350 Coins', egp: 230 },
-                { id: 'tt_500', name: '500 عملة', name_en: '500 Coins', egp: 300 },
-                { id: 'tt_700', name: '700 عملة', name_en: '700 Coins', egp: 440 },
-                { id: 'tt_1000', name: '1000 عملة', name_en: '1000 Coins', egp: 580 },
-                { id: 'tt_2000', name: '2000 عملة', name_en: '2000 Coins', egp: 1150 },
-                { id: 'tt_3000', name: '3000 عملة', name_en: '3000 Coins', egp: 1730 },
-                { id: 'tt_5000', name: '5000 عملة', name_en: '5000 Coins', egp: 2900 }
-            ],
-            efootball: [
-                { type: 'header', title: 'أسعار كوينز eFootball', title_en: 'eFootball Coins Rates' },
-                { id: 'ef_130', name: '130 كوين', name_en: '130 Coins', egp: 70 },
-                { id: 'ef_300', name: '300 كوين', name_en: '300 Coins', egp: 150 },
-                { id: 'ef_550', name: '550 كوين', name_en: '550 Coins', egp: 250 },
-                { id: 'ef_750', name: '750 كوين', name_en: '750 Coins', egp: 340 },
-                { id: 'ef_1040', name: '1040 كوين', name_en: '1040 Coins', egp: 450 },
-                { id: 'ef_2130', name: '2130 كوين', name_en: '2130 Coins', egp: 890 },
-                { id: 'ef_3250', name: '3250 كوين', name_en: '3250 Coins', egp: 1300 },
-                { id: 'ef_5700', name: '5700 كوين', name_en: '5700 Coins', egp: 2150 },
-                { id: 'ef_12800', name: '12800 كوين', name_en: '12800 Coins', egp: 4300 }
-            ],
-            roblox: [
-                { type: 'header', title: 'أسعار روبوكس Roblox', title_en: 'Roblox Robux Rates' },
-                { id: 'rb_80', name: '80 روبوكس', name_en: '80 Robux', egp: 60 },
-                { id: 'rb_160', name: '160 روبوكس', name_en: '160 Robux', egp: 120 },
-                { id: 'rb_400', name: '400 روبوكس', name_en: '400 Robux', egp: 240 },
-                { id: 'rb_800', name: '800 روبوكس', name_en: '800 Robux', egp: 480 },
-                { id: 'rb_1600', name: '1600 روبوكس', name_en: '1600 Robux', egp: 940 },
-                { id: 'rb_2400', name: '2400 روبوكس', name_en: '2400 Robux', egp: 1420 },
-                { id: 'rb_3200', name: '3200 روبوكس', name_en: '3200 Robux', egp: 1850 }
-            ]
-        };
+        // إرسال نموذج الدعم الفني الداخلي مع إلزام رقم هاتف صحيح
+        async function submitSupportForm(e) {
+            e.preventDefault();
+            const btn = document.getElementById('supSubmitBtn');
+            const name = document.getElementById('supName').value.trim();
+            const phone = document.getElementById('supPhone').value.trim();
+            const message = document.getElementById('supMsg').value.trim();
+
+            const phoneDigits = phone.replace(/[^0-9]/g, '');
+            if (phoneDigits.length < 10) {
+                showToast(currentLang === 'ar' ? 'يرجى إدخال رقم هاتف صحيح للتواصل (11 رقم)' : 'Please enter a valid phone number');
+                return;
+            }
+            if (!name || !message) return;
+
+            btn.disabled = true;
+            btn.style.opacity = "0.6";
+
+            try {
+                const res = await fetch('/api/support', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, phone, message })
+                });
+                const data = await res.json();
+                if (data.ok) {
+                    playSuccessSound();
+                    showToast(currentLang === 'ar' ? 'تم إرسال استفسارك بنجاح! هنتواصل معاك قريباً' : 'Inquiry sent! We will contact you soon.');
+                    document.getElementById('supMsg').value = '';
+                    closeSupportModal();
+                } else {
+                    showToast(data.error || (currentLang === 'ar' ? 'حدث خطأ أثناء الإرسال' : 'Failed to send'));
+                }
+            } catch (err) {
+                showToast(currentLang === 'ar' ? 'تعذر الاتصال بالسيرفر' : 'Network error');
+            } finally {
+                btn.disabled = false;
+                btn.style.opacity = "1";
+            }
+        }
 
         const gameDisplayNames = {
             ar: { pubg: "ببجي", freefire: "فري فاير", tiktok: "تيك توك", efootball: "بيس", roblox: "روبوكس" },
             en: { pubg: "PUBG Mobile", freefire: "Free Fire", tiktok: "TikTok", efootball: "eFootball", roblox: "Roblox" }
         };
-
         let currentActiveGame = 'pubg';
 
         function renderPricingItems(gameKey) {
@@ -1994,9 +1327,7 @@
                     row.className = 'price-row-item';
                     const itemName = isEn ? (item.name_en || item.name) : item.name;
                     const usdPrice = (item.egp / USD_FIXED_RATE).toFixed(2);
-                    const priceFormatted = isEn 
-                        ? `$${usdPrice} / ${item.egp} EGP` 
-                        : `${item.egp} ج / $${usdPrice}`;
+                    const priceFormatted = isEn ? `$${usdPrice} / ${item.egp} EGP` : `${item.egp} ج / $${usdPrice}`;
                     const btnLabel = isEn ? 'Add +' : 'إضافة +';
 
                     row.innerHTML = `
@@ -2011,7 +1342,6 @@
                     fragment.appendChild(row);
                 }
             });
-
             container.innerHTML = '';
             container.appendChild(fragment);
             refreshCursorHoverTargets();
@@ -2025,68 +1355,40 @@
             renderPricingItems(gameKey);
         }
 
-        // محرك سلة المشتريات
+        // سلة المشتريات
         let cart = JSON.parse(localStorage.getItem('tahan_cart_items') || '[]');
-
-        function saveCart() {
-            localStorage.setItem('tahan_cart_items', JSON.stringify(cart));
-            updateCartBadge();
-            renderCartItems();
-        }
-
-        function updateCartBadge() {
-            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
-            document.getElementById('cartBadgeCount').innerText = totalCount;
-        }
-
+        function saveCart() { localStorage.setItem('tahan_cart_items', JSON.stringify(cart)); updateCartBadge(); renderCartItems(); }
+        function updateCartBadge() { document.getElementById('cartBadgeCount').innerText = cart.reduce((sum, item) => sum + item.qty, 0); }
         function addToCart(itemId, gameKey) {
             playSuccessSound();
-            const items = gamesData[gameKey] || [];
-            const itemObj = items.find(i => i.id === itemId);
+            const itemObj = (gamesData[gameKey] || []).find(i => i.id === itemId);
             if (!itemObj) return;
-
             const existing = cart.find(i => i.id === itemId);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({
-                    id: itemObj.id,
-                    gameKey: gameKey,
-                    name: itemObj.name,
-                    name_en: itemObj.name_en,
-                    egp: itemObj.egp,
-                    qty: 1
-                });
-            }
+            if (existing) existing.qty += 1;
+            else cart.push({ id: itemObj.id, gameKey, name: itemObj.name, name_en: itemObj.name_en, egp: itemObj.egp, qty: 1 });
             saveCart();
-            const isEn = (currentLang === 'en');
-            showToast(isEn ? `Added to cart: ${itemObj.name_en || itemObj.name}` : `تمت الإضافة للسلة: ${itemObj.name}`);
+            showToast(currentLang === 'en' ? `Added: ${itemObj.name_en || itemObj.name}` : `تمت الإضافة للسلة: ${itemObj.name}`);
         }
-
         function updateItemQty(itemId, delta) {
             playCyberClick();
             const idx = cart.findIndex(i => i.id === itemId);
             if (idx > -1) {
                 cart[idx].qty += delta;
-                if (cart[idx].qty <= 0) {
-                    cart.splice(idx, 1);
-                }
+                if (cart[idx].qty <= 0) cart.splice(idx, 1);
                 saveCart();
             }
         }
-
         function renderCartItems() {
             const container = document.getElementById('cartItemsList');
             const totalEgpDisplay = document.getElementById('cartTotalEgpDisplay');
             const totalUsdDisplay = document.getElementById('cartTotalUsdDisplay');
 
             if (cart.length === 0) {
-                container.innerHTML = `<div class="text-center text-slate-500 py-10 font-bold" data-i18n="cart_empty">${i18nTranslations[currentLang].cart_empty}</div>`;
+                container.innerHTML = `<div class="text-center text-slate-500 py-10 font-bold">${i18nTranslations[currentLang].cart_empty}</div>`;
                 totalEgpDisplay.innerText = '0 ج';
                 totalUsdDisplay.innerText = '$0.00';
                 return;
             }
-
             const fragment = document.createDocumentFragment();
             let totalEgp = 0;
             const isEn = (currentLang === 'en');
@@ -2096,7 +1398,6 @@
                 totalEgp += itemTotal;
                 const gameName = gameDisplayNames[currentLang][item.gameKey] || item.gameKey;
                 const displayName = isEn ? (item.name_en || item.name) : item.name;
-
                 const itemRow = document.createElement('div');
                 itemRow.className = 'cart-item-card';
                 itemRow.innerHTML = `
@@ -2113,165 +1414,159 @@
                 `;
                 fragment.appendChild(itemRow);
             });
-
             container.innerHTML = '';
             container.appendChild(fragment);
-
-            const totalUsd = (totalEgp / USD_FIXED_RATE).toFixed(2);
             totalEgpDisplay.innerText = `${totalEgp} ج`;
-            totalUsdDisplay.innerText = `$${totalUsd}`;
+            totalUsdDisplay.innerText = `$${(totalEgp / USD_FIXED_RATE).toFixed(2)}`;
             refreshCursorHoverTargets();
         }
 
         function checkoutViaWhatsApp() {
-            if (cart.length === 0) {
-                showToast(currentLang === 'ar' ? 'السلة فارغة، أضف باقات أولاً!' : 'Cart is empty!');
-                return;
-            }
+            if (cart.length === 0) return showToast(currentLang === 'ar' ? 'السلة فارغة!' : 'Cart is empty!');
             playSuccessSound();
-
-            let totalEgp = 0;
+            let totalEgp = 0, itemsText = "";
             const isEn = (currentLang === 'en');
-            let itemsText = "";
-
             cart.forEach((item, idx) => {
                 const itemTotal = item.egp * item.qty;
                 totalEgp += itemTotal;
                 const gameName = gameDisplayNames[currentLang][item.gameKey] || item.gameKey;
                 const displayName = isEn ? (item.name_en || item.name) : item.name;
-                itemsText += `\n${idx + 1}. [${gameName}] - ${displayName} (×${item.qty}) = ${itemTotal} ج`;
+                itemsText += `
+${idx + 1}. [${gameName}] - ${displayName} (×${item.qty}) = ${itemTotal} ج`;
             });
-
             const totalUsd = (totalEgp / USD_FIXED_RATE).toFixed(2);
-            let message = "";
+            const message = currentLang === 'ar'
+                ? `السلام عليكم، عايز أطلب الباقات دي من Tahan Store:${itemsText}
 
-            if (currentLang === 'ar') {
-                message = `السلام عليكم ورحمة الله، عايز أطلب شحن الباقات التالية من موقع Tahan Store:${itemsText}\n\n💰 الإجمالي: ${totalEgp} ج.م ($${totalUsd})\nيرجى تأكيد الاستلام للشحن الفوري.`;
-            } else {
-                message = `Hello, I would like to order the following gaming packages from Tahan Store:${itemsText}\n\n💰 Total: ${totalEgp} EGP ($${totalUsd})\nPlease confirm the order.`;
+💰 الإجمالي: ${totalEgp} ج.م ($${totalUsd})`
+                : `Hello, I want to order from Tahan Store:${itemsText}
+
+💰 Total: ${totalEgp} EGP ($${totalUsd})`;
+            window.open(`https://wa.me/${ORDERS_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // عجلة الحظ
+        let currentRotation = 0;
+        let isSpinning = false;
+        const wheelColors = ['#6366f1', '#ec4899', '#10b981', '#f59e0b', '#06b6d4', '#8b5cf6'];
+
+        function drawWheel() {
+            const canvas = document.getElementById('wheelCanvas');
+            if (!canvas || !wheelConfig.prizes.length) return;
+            const ctx = canvas.getContext('2d');
+            const prizes = wheelConfig.prizes;
+            const arc = (2 * Math.PI) / prizes.length;
+            const cx = 150, cy = 150, r = 148;
+            ctx.clearRect(0, 0, 300, 300);
+
+            prizes.forEach((p, i) => {
+                const start = i * arc - Math.PI / 2;
+                const end = start + arc;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, r, start, end);
+                ctx.fillStyle = wheelColors[i % wheelColors.length];
+                ctx.fill();
+                ctx.strokeStyle = '#0b1120';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(start + arc / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 13px Cairo, sans-serif';
+                ctx.fillText(p.label, r - 16, 5);
+                ctx.restore();
+            });
+        }
+
+        function spinWheel() {
+            if (isSpinning || !wheelConfig.prizes.length) return;
+            const lastSpin = parseInt(localStorage.getItem('tahan_last_spin') || '0');
+            const cooldownMs = (wheelConfig.cooldownHours || 24) * 3600 * 1000;
+            if (Date.now() - lastSpin < cooldownMs) {
+                showToast(currentLang === 'ar' ? 'لقد جربت حظك اليوم! عد غداً 🎁' : 'Already spun today! Come back tomorrow.');
+                return;
             }
 
-            const encodedMsg = encodeURIComponent(message);
-            const waUrl = `https://wa.me/${ORDERS_WHATSAPP_NUMBER}?text=${encodedMsg}`;
-            window.open(waUrl, '_blank');
+            isSpinning = true;
+            playCyberClick();
+            const prizes = wheelConfig.prizes;
+            const totalWeight = prizes.reduce((s, p) => s + (p.chance || 10), 0);
+            let rnd = Math.random() * totalWeight;
+            let winIdx = 0;
+            for (let i = 0; i < prizes.length; i++) {
+                rnd -= (prizes[i].chance || 10);
+                if (rnd <= 0) { winIdx = i; break; }
+            }
+
+            const sliceDeg = 360 / prizes.length;
+            const targetAngle = 360 - (winIdx * sliceDeg + sliceDeg / 2);
+            currentRotation += 1800 + targetAngle - (currentRotation % 360);
+            document.getElementById('wheelCanvas').style.transform = `rotate(${currentRotation}deg)`;
+
+            setTimeout(() => {
+                isSpinning = false;
+                localStorage.setItem('tahan_last_spin', String(Date.now()));
+                playSuccessSound();
+                const wonLabel = prizes[winIdx].label;
+                const code = 'TAHAN-' + Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('wheelResultText').innerHTML =
+                    currentLang === 'ar'
+                    ? `🎉 مبروك! كسبت: <b>${wonLabel}</b> (كود: ${code})`
+                    : `🎉 Congrats! You won: <b>${wonLabel}</b> (Code: ${code})`;
+            }, 4100);
         }
 
-        const pricingModal = document.getElementById('pricingModal');
-        function openPricingModal() {
-            playCyberClick();
-            renderPricingItems(currentActiveGame);
-            pricingModal.classList.add('active');
-        }
-        function closePricingModal() {
-            playCyberClick();
-            pricingModal.classList.remove('active');
-        }
-        function closePricingOnOverlay(e) {
-            if (e.target.id === 'pricingModal') closePricingModal();
-        }
+        function openSupportModal() { playCyberClick(); document.getElementById('supportModal').classList.add('active'); }
+        function closeSupportModal() { playCyberClick(); document.getElementById('supportModal').classList.remove('active'); }
+        function openPricingModal() { playCyberClick(); renderPricingItems(currentActiveGame); document.getElementById('pricingModal').classList.add('active'); }
+        function closePricingModal() { playCyberClick(); document.getElementById('pricingModal').classList.remove('active'); }
+        function openCartDrawer() { playCyberClick(); renderCartItems(); document.getElementById('cartDrawerOverlay').classList.add('active'); }
+        function closeCartDrawer() { playCyberClick(); document.getElementById('cartDrawerOverlay').classList.remove('active'); }
+        function openPaymentModal() { playCyberClick(); document.getElementById('paymentModal').classList.add('active'); }
+        function closePaymentModal() { playCyberClick(); document.getElementById('paymentModal').classList.remove('active'); }
+        function openWheelModal() { playCyberClick(); drawWheel(); document.getElementById('wheelModal').classList.add('active'); }
+        function closeWheelModal() { playCyberClick(); document.getElementById('wheelModal').classList.remove('active'); }
 
-        const cartDrawerOverlay = document.getElementById('cartDrawerOverlay');
-        function openCartDrawer() {
-            playCyberClick();
-            renderCartItems();
-            cartDrawerOverlay.classList.add('active');
-        }
-        function closeCartDrawer() {
-            playCyberClick();
-            cartDrawerOverlay.classList.remove('active');
-        }
-        function closeCartOnOverlay(e) {
-            if (e.target.id === 'cartDrawerOverlay') closeCartDrawer();
-        }
-
-        const paymentModal = document.getElementById('paymentModal');
-        function openPaymentModal() {
-            playCyberClick();
-            paymentModal.classList.add('active');
-        }
-        function closePaymentModal() {
-            playCyberClick();
-            paymentModal.classList.remove('active');
-        }
-        function closePaymentOnOverlay(e) {
-            if (e.target.id === 'paymentModal') closePaymentModal();
-        }
-
-        const shareModal = document.getElementById('shareModal');
         function openShareModal() {
             playCyberClick();
             const currentUrl = window.location.href;
             document.getElementById('shareUrlInput').value = currentUrl;
             document.getElementById('qrCodeImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(currentUrl)}`;
-            shareModal.classList.add('active');
+            document.getElementById('shareModal').classList.add('active');
         }
-
-        function closeShareModal() {
-            playCyberClick();
-            shareModal.classList.remove('active');
-        }
-
-        function closeShareOnOverlay(e) {
-            if (e.target.id === 'shareModal') closeShareModal();
-        }
-
-        function copyCurrentSiteUrl() {
-            const currentUrl = window.location.href;
-            copyToClipboard(currentUrl, 'رابط المتجر', 'Store URL');
-        }
-
-        function shareToWhatsApp() {
-            playCyberClick();
-            const text = encodeURIComponent(`شحن ألعاب فوري ومضمون مع Hassan El-Tahan:\n${window.location.href}`);
-            window.open(`https://wa.me/?text=${text}`, '_blank');
-        }
-
-        function shareToTelegram() {
-            playCyberClick();
-            const text = encodeURIComponent(`متجر شحن الألعاب المعتمد - Hassan El-Tahan`);
-            window.open(`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${text}`, '_blank');
-        }
-
+        function closeShareModal() { playCyberClick(); document.getElementById('shareModal').classList.remove('active'); }
+        function copyCurrentSiteUrl() { copyToClipboard(window.location.href, 'رابط المتجر', 'Store URL'); }
+        function shareToWhatsApp() { playCyberClick(); window.open(`https://wa.me/?text=${encodeURIComponent(window.location.href)}`, '_blank'); }
+        function shareToTelegram() { playCyberClick(); window.open(`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}`, '_blank'); }
         function shareNative() {
             playCyberClick();
-            if (navigator.share) {
-                navigator.share({
-                    title: 'Hassan El-Tahan | Portfolio & Gaming Store',
-                    text: 'شحن ألعاب فوري ومضمون (ببجي، فري فاير، تيك توك، بيس، روبوكس)',
-                    url: window.location.href
-                }).catch(() => {});
-            } else {
-                copyCurrentSiteUrl();
-            }
+            if (navigator.share) navigator.share({ title: 'Hassan El-Tahan', url: window.location.href }).catch(() => {});
+            else copyCurrentSiteUrl();
         }
 
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                closePricingModal();
-                closeCartDrawer();
-                closePaymentModal();
-                closeShareModal();
+                closePricingModal(); closeCartDrawer(); closePaymentModal(); closeShareModal(); closeWheelModal(); closeSupportModal();
             }
         });
 
         async function initVisitorCounter() {
             const counterDisplay = document.getElementById('visitorCountDisplay');
             const BASE_OFFSET = 1250;
-            const COUNTER_KEY = 'tahan_store_shop_visits_v1';
-            
             try {
-                const res = await fetch(`https://countapi.mileshilliard.com/api/v1/hit/${COUNTER_KEY}`);
+                const res = await fetch(`https://countapi.mileshilliard.com/api/v1/hit/tahan_store_shop_visits_v1`);
                 const data = await res.json();
                 if (data && data.value) {
                     const totalVisits = BASE_OFFSET + parseInt(data.value);
                     counterDisplay.innerText = Number(totalVisits).toLocaleString();
                     localStorage.setItem('tahan_cached_views', totalVisits);
-                } else {
-                    throw new Error('Fallback');
-                }
+                } else throw new Error();
             } catch (err) {
-                let localVisits = parseInt(localStorage.getItem('tahan_cached_views')) || (BASE_OFFSET + 14);
-                localVisits += 1;
+                let localVisits = (parseInt(localStorage.getItem('tahan_cached_views')) || (BASE_OFFSET + 14)) + 1;
                 localStorage.setItem('tahan_cached_views', localVisits);
                 counterDisplay.innerText = Number(localVisits).toLocaleString();
             }
@@ -2282,89 +1577,17 @@
         let currentFormatIndex = 0;
         function tryNextFormat(imgElement) {
             currentFormatIndex++;
-            if (currentFormatIndex < formats.length) {
-                imgElement.src = formats[currentFormatIndex];
-            }
+            if (currentFormatIndex < formats.length) imgElement.src = formats[currentFormatIndex];
         }
-
-        const hiddenInput = document.getElementById('hiddenPhotoInput');
-        const avatarImg = document.getElementById('avatarPreview');
-
-        if (localStorage.getItem('hassan_saved_avatar')) {
-            avatarImg.src = localStorage.getItem('hassan_saved_avatar');
-        }
-
-        function requestPhotoChange() {
-            playCyberClick();
-            const promptText = currentLang === 'ar' ? "أدخل رمز المرور السري (PIN) لتغيير الصورة الشخصية:" : "Enter PIN to update profile picture:";
-            const enteredPin = prompt(promptText);
-            if (enteredPin === null) return;
-            if (enteredPin.trim() === ADMIN_PIN) {
-                hiddenInput.click();
-            } else {
-                showToast(currentLang === 'ar' ? "رمز المرور غير صحيح! هذه الصلاحية لصاحب الملف فقط." : "Incorrect PIN! Access denied.");
-            }
-        }
-
-        hiddenInput.addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(event) {
-                    avatarImg.src = event.target.result;
-                    localStorage.setItem('hassan_saved_avatar', event.target.result);
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-
-        let isOnline = localStorage.getItem('hassan_status') !== 'offline';
-        function updateStatusUI() {
-            const text = document.getElementById('statusText');
-            const circle = document.getElementById('statusCircle');
-            if (isOnline) {
-                text.innerText = i18nTranslations[currentLang].onlineStatus;
-                text.style.color = "#34d399";
-                circle.style.background = "#10b981";
-                circle.style.boxShadow = "0 0 8px #10b981";
-            } else {
-                text.innerText = i18nTranslations[currentLang].offlineStatus;
-                text.style.color = "#f87171";
-                circle.style.background = "#ef4444";
-                circle.style.boxShadow = "0 0 8px #ef4444";
-            }
-        }
-
-        function requestAdminToggle() {
-            playCyberClick();
-            const promptText = currentLang === 'ar' ? "أدخل رمز المرور السري (PIN) لتعديل الحالة:" : "Enter PIN to change status:";
-            const enteredPin = prompt(promptText);
-            if (enteredPin === null) return;
-            if (enteredPin.trim() === ADMIN_PIN) {
-                isOnline = !isOnline;
-                localStorage.setItem('hassan_status', isOnline ? 'online' : 'offline');
-                updateStatusUI();
-            } else {
-                showToast(currentLang === 'ar' ? "رمز المرور غير صحيح! هذه الصلاحية لصاحب الملف فقط." : "Incorrect PIN! Access denied.");
-            }
-        }
-
-        setLanguage(currentLang);
-        updateCartBadge();
 
         function copyToClipboard(text, labelAr, labelEn) {
             playSuccessSound();
             const label = currentLang === 'ar' ? labelAr : (labelEn || labelAr);
             const successMsg = currentLang === 'ar' ? `تم نسخ ${label}: ${text}` : `${label} copied: ${text}`;
-            navigator.clipboard.writeText(text).then(() => {
-                showToast(successMsg);
-            }).catch(() => {
+            navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => {
                 const input = document.createElement('input');
-                input.value = text;
-                document.body.appendChild(input);
-                input.select();
-                document.execCommand('copy');
-                document.body.removeChild(input);
+                input.value = text; document.body.appendChild(input); input.select();
+                document.execCommand('copy'); document.body.removeChild(input);
                 showToast(successMsg);
             });
         }
@@ -2372,14 +1595,15 @@
         let toastTimer = null;
         function showToast(message) {
             const toast = document.getElementById('toastNotice');
-            const msg = document.getElementById('toastMsg');
-            msg.innerText = message;
+            document.getElementById('toastMsg').innerText = message;
             toast.classList.add('show');
             if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('show');
-            }, 2600);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
         }
+
+        setLanguage(currentLang);
+        updateCartBadge();
+        loadLiveConfigFromBot();
     </script>
 </body>
 </html>
