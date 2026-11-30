@@ -1,6 +1,6 @@
 const BOT_TOKEN = "8812418657:AAGUcaCZT3pVeoC3mQUaGlgZcPo35Oyhyh8";
 const ADMIN_ID = "5180158812";
-const TG_API = `https://api.telegram.org/bot${BOT_TOKEN}`;
+const TG_API = "https://api.telegram.org/bot" + BOT_TOKEN;
 const NL = String.fromCharCode(10);
 
 const DEFAULT_CONFIG = {
@@ -20,6 +20,17 @@ const DEFAULT_CONFIG = {
     enabled: false,
     title: "مسابقة المتجر الأسبوعية 🎁",
     desc: "اشحن بأكثر من 200 جنيه وادخل السحب على 325 شدة مجاناً!"
+  },
+  hotDeals: {
+    enabled: true,
+    ribbonEnabled: true,
+    ribbonText: "🔥 الأكثر مبيعاً وأحدث العروض متوفرة الآن — شحن فوري ومضمون",
+    defaultBadge: "الأكثر مبيعاً 🔥",
+    items: [
+      { id: "hot_p660", gameKey: "pubg", name: "660 شدة", name_en: "660 UC", egp: 490, tag: "الأكثر مبيعاً 🔥" },
+      { id: "hot_ff583", gameKey: "freefire", name: "583 جوهرة", name_en: "583 Diamonds", egp: 275, tag: "أحدث عرض ✨" },
+      { id: "hot_tt1000", gameKey: "tiktok", name: "1000 عملة", name_en: "1000 Coins", egp: 580, tag: "الأكثر مبيعاً 🔥" }
+    ]
   },
   wheel: {
     enabled: false,
@@ -42,102 +53,116 @@ const DEFAULT_CONFIG = {
   },
   games: {
     pubg: [
-      { id: 'h_p1', type: 'header', title: 'أسعار PUBG ID', title_en: 'PUBG Mobile ID Prices' },
-      { id: 'p35', name: '35 شدة', name_en: '35 UC', egp: 35 },
-      { id: 'p60', name: '60 شدة', name_en: '60 UC', egp: 60 },
-      { id: 'p325', name: '325 شدة', name_en: '325 UC', egp: 250 },
-      { id: 'p385', name: '385 شدة', name_en: '385 UC', egp: 310 },
-      { id: 'p660', name: '660 شدة', name_en: '660 UC', egp: 490 },
-      { id: 'p720', name: '720 شدة', name_en: '720 UC', egp: 540 },
-      { id: 'p1800', name: '1800 شدة', name_en: '1800 UC', egp: 1200 },
-      { id: 'p3850', name: '3850 شدة', name_en: '3850 UC', egp: 2400 },
-      { id: 'p8100', name: '8100 شدة', name_en: '8100 UC', egp: 4500 },
-      { id: 'p16200', name: '16200 شدة', name_en: '16200 UC', egp: 9000 },
-      { id: 'h_p2', type: 'header', title: 'أسعار PUBG QR', title_en: 'PUBG Mobile QR Prices' },
-      { id: 'pq60', name: '60 شدة (QR)', name_en: '60 UC (QR)', egp: 60 },
-      { id: 'pq230', name: '230 شدة (QR)', name_en: '230 UC (QR)', egp: 230 },
-      { id: 'pq385', name: '385 شدة (QR)', name_en: '385 UC (QR)', egp: 290 },
-      { id: 'pq650', name: '650 شدة (QR)', name_en: '650 UC (QR)', egp: 450 },
-      { id: 'pq710', name: '710 شدة (QR)', name_en: '710 UC (QR)', egp: 500 },
-      { id: 'pq1100', name: '1100 شدة (QR)', name_en: '1100 UC (QR)', egp: 1100 },
-      { id: 'pq2150', name: '2150 شدة (QR)', name_en: '2150 UC (QR)', egp: 2150 },
-      { id: 'pq4300', name: '4300 شدة (QR)', name_en: '4300 UC (QR)', egp: 4300 },
-      { id: 'pq16200', name: '16200 شدة (QR)', name_en: '16200 UC (QR)', egp: 8500 },
-      { id: 'h_p3', type: 'header', title: 'عروض الازدهار والاشتراكات', title_en: 'Subscriptions & Passes' },
-      { id: 'psub1', name: 'الانضمام الأول', name_en: 'First Join', egp: 60 },
-      { id: 'psub2', name: 'الانضمام الثاني', name_en: 'Second Join', egp: 160 },
-      { id: 'psub3', name: 'الانضمام الثالث', name_en: 'Third Join', egp: 255 },
-      { id: 'pprm', name: 'برايم عادي', name_en: 'Prime', egp: 70 },
-      { id: 'pprmplus', name: 'برايم بلس', name_en: 'Prime Plus', egp: 480 }
+      { id: "h_p1", type: "header", title: "أسعار PUBG ID", title_en: "PUBG Mobile ID Prices" },
+      { id: "p35", name: "35 شدة", name_en: "35 UC", egp: 35 },
+      { id: "p60", name: "60 شدة", name_en: "60 UC", egp: 60 },
+      { id: "p325", name: "325 شدة", name_en: "325 UC", egp: 250 },
+      { id: "p385", name: "385 شدة", name_en: "385 UC", egp: 310 },
+      { id: "p660", name: "660 شدة", name_en: "660 UC", egp: 490 },
+      { id: "p720", name: "720 شدة", name_en: "720 UC", egp: 540 },
+      { id: "p1800", name: "1800 شدة", name_en: "1800 UC", egp: 1200 },
+      { id: "p3850", name: "3850 شدة", name_en: "3850 UC", egp: 2400 },
+      { id: "p8100", name: "8100 شدة", name_en: "8100 UC", egp: 4500 },
+      { id: "p16200", name: "16200 شدة", name_en: "16200 UC", egp: 9000 },
+      { id: "h_p2", type: "header", title: "أسعار PUBG QR", title_en: "PUBG Mobile QR Prices" },
+      { id: "pq60", name: "60 شدة (QR)", name_en: "60 UC (QR)", egp: 60 },
+      { id: "pq230", name: "230 شدة (QR)", name_en: "230 UC (QR)", egp: 230 },
+      { id: "pq385", name: "385 شدة (QR)", name_en: "385 UC (QR)", egp: 290 },
+      { id: "pq650", name: "650 شدة (QR)", name_en: "650 UC (QR)", egp: 450 },
+      { id: "pq710", name: "710 شدة (QR)", name_en: "710 UC (QR)", egp: 500 },
+      { id: "pq1100", name: "1100 شدة (QR)", name_en: "1100 UC (QR)", egp: 1100 },
+      { id: "pq2150", name: "2150 شدة (QR)", name_en: "2150 UC (QR)", egp: 2150 },
+      { id: "pq4300", name: "4300 شدة (QR)", name_en: "4300 UC (QR)", egp: 4300 },
+      { id: "pq16200", name: "16200 شدة (QR)", name_en: "16200 UC (QR)", egp: 8500 },
+      { id: "h_p3", type: "header", title: "عروض الازدهار والاشتراكات", title_en: "Subscriptions & Passes" },
+      { id: "psub1", name: "الانضمام الأول", name_en: "First Join", egp: 60 },
+      { id: "psub2", name: "الانضمام الثاني", name_en: "Second Join", egp: 160 },
+      { id: "psub3", name: "الانضمام الثالث", name_en: "Third Join", egp: 255 },
+      { id: "pprm", name: "برايم عادي", name_en: "Prime", egp: 70 },
+      { id: "pprmplus", name: "برايم بلس", name_en: "Prime Plus", egp: 480 }
     ],
     freefire: [
-      { id: 'h_ff1', type: 'header', title: 'أسعار شحن Free Fire بالأيدي (ID)', title_en: 'Free Fire ID Top-up' },
-      { id: 'ff110', name: '110 جوهرة', name_en: '110 Diamonds', egp: 60 },
-      { id: 'ff231', name: '231 جوهرة', name_en: '231 Diamonds', egp: 120 },
-      { id: 'ff341', name: '341 جوهرة', name_en: '341 Diamonds', egp: 165 },
-      { id: 'ff462', name: '462 جوهرة', name_en: '462 Diamonds', egp: 220 },
-      { id: 'ff583', name: '583 جوهرة', name_en: '583 Diamonds', egp: 275 },
-      { id: 'ff1045', name: '1045 جوهرة', name_en: '1045 Diamonds', egp: 470 },
-      { id: 'ff1188', name: '1188 جوهرة', name_en: '1188 Diamonds', egp: 530 },
-      { id: 'ff2002', name: '2002 جوهرة', name_en: '2002 Diamonds', egp: 900 },
-      { id: 'ff3003', name: '3003 جوهرة', name_en: '3003 Diamonds', egp: 1300 },
-      { id: 'ff4070', name: '4070 جوهرة', name_en: '4070 Diamonds', egp: 1800 },
-      { id: 'ff5071', name: '5071 جوهرة', name_en: '5071 Diamonds', egp: 2450 },
-      { id: 'ff10021', name: '10021 جوهرة', name_en: '10021 Diamonds', egp: 4300 },
-      { id: 'h_ff2', type: 'header', title: 'أسعار فري فاير (حساب)', title_en: 'Free Fire Account Login' },
-      { id: 'ffacc110', name: '110 جوهرة (حساب)', name_en: '110 Diamonds (Login)', egp: 60 },
-      { id: 'ffacc310', name: '310 جوهرة (حساب)', name_en: '310 Diamonds (Login)', egp: 145 },
-      { id: 'ffacc520', name: '520 جوهرة (حساب)', name_en: '520 Diamonds (Login)', egp: 210 },
-      { id: 'ffacc1060', name: '1060 جوهرة (حساب)', name_en: '1060 Diamonds (Login)', egp: 380 },
-      { id: 'ffacc2180', name: '2180 جوهرة (حساب)', name_en: '2180 Diamonds (Login)', egp: 750 },
-      { id: 'ffacc3240', name: '3240 جوهرة (حساب)', name_en: '3240 Diamonds (Login)', egp: 1130 },
-      { id: 'ffacc5600', name: '5600 جوهرة (حساب)', name_en: '5600 Diamonds (Login)', egp: 1800 },
-      { id: 'ffacc11200', name: '11200 جوهرة (حساب)', name_en: '11200 Diamonds (Login)', egp: 3550 },
-      { id: 'h_ff3', type: 'header', title: 'العضويات والعروض الخاصة', title_en: 'Memberships & Special Drops' },
-      { id: 'ffw', name: 'العضوية الأسبوعية +100', name_en: 'Weekly Membership +100', egp: 125 },
-      { id: 'ffm', name: 'العضوية الشهرية +500', name_en: 'Monthly Membership +500', egp: 530 },
-      { id: 'ffwacc', name: 'أسبوعي (حساب) +100', name_en: 'Weekly (Login) +100', egp: 85 },
-      { id: 'ffmacc', name: 'شهري (حساب) +500', name_en: 'Monthly (Login) +500', egp: 380 },
-      { id: 'ffdr1', name: 'دروب 1', name_en: 'Airdrop Tier 1', egp: 50 },
-      { id: 'ffdr2', name: 'دروب 2', name_en: 'Airdrop Tier 2', egp: 100 },
-      { id: 'fflvl', name: 'باقة المستوى (ID)', name_en: 'Level Up Pass (ID)', egp: 200 }
+      { id: "h_ff1", type: "header", title: "أسعار شحن Free Fire بالأيدي (ID)", title_en: "Free Fire ID Top-up" },
+      { id: "ff110", name: "110 جوهرة", name_en: "110 Diamonds", egp: 60 },
+      { id: "ff231", name: "231 جوهرة", name_en: "231 Diamonds", egp: 120 },
+      { id: "ff341", name: "341 جوهرة", name_en: "341 Diamonds", egp: 165 },
+      { id: "ff462", name: "462 جوهرة", name_en: "462 Diamonds", egp: 220 },
+      { id: "ff583", name: "583 جوهرة", name_en: "583 Diamonds", egp: 275 },
+      { id: "ff1045", name: "1045 جوهرة", name_en: "1045 Diamonds", egp: 470 },
+      { id: "ff1188", name: "1188 جوهرة", name_en: "1188 Diamonds", egp: 530 },
+      { id: "ff2002", name: "2002 جوهرة", name_en: "2002 Diamonds", egp: 900 },
+      { id: "ff3003", name: "3003 جوهرة", name_en: "3003 Diamonds", egp: 1300 },
+      { id: "ff4070", name: "4070 جوهرة", name_en: "4070 Diamonds", egp: 1800 },
+      { id: "ff5071", name: "5071 جوهرة", name_en: "5071 Diamonds", egp: 2450 },
+      { id: "ff10021", name: "10021 جوهرة", name_en: "10021 Diamonds", egp: 4300 },
+      { id: "h_ff2", type: "header", title: "أسعار فري فاير (حساب)", title_en: "Free Fire Account Login" },
+      { id: "ffacc110", name: "110 جوهرة (حساب)", name_en: "110 Diamonds (Login)", egp: 60 },
+      { id: "ffacc310", name: "310 جوهرة (حساب)", name_en: "310 Diamonds (Login)", egp: 145 },
+      { id: "ffacc520", name: "520 جوهرة (حساب)", name_en: "520 Diamonds (Login)", egp: 210 },
+      { id: "ffacc1060", name: "1060 جوهرة (حساب)", name_en: "1060 Diamonds (Login)", egp: 380 },
+      { id: "ffacc2180", name: "2180 جوهرة (حساب)", name_en: "2180 Diamonds (Login)", egp: 750 },
+      { id: "ffacc3240", name: "3240 جوهرة (حساب)", name_en: "3240 Diamonds (Login)", egp: 1130 },
+      { id: "ffacc5600", name: "5600 جوهرة (حساب)", name_en: "5600 Diamonds (Login)", egp: 1800 },
+      { id: "ffacc11200", name: "11200 جوهرة (حساب)", name_en: "11200 Diamonds (Login)", egp: 3550 },
+      { id: "h_ff3", type: "header", title: "العضويات والعروض الخاصة", title_en: "Memberships & Special Drops" },
+      { id: "ffw", name: "العضوية الأسبوعية +100", name_en: "Weekly Membership +100", egp: 125 },
+      { id: "ffm", name: "العضوية الشهرية +500", name_en: "Monthly Membership +500", egp: 530 },
+      { id: "ffwacc", name: "أسبوعي (حساب) +100", name_en: "Weekly (Login) +100", egp: 85 },
+      { id: "ffmacc", name: "شهري (حساب) +500", name_en: "Monthly (Login) +500", egp: 380 },
+      { id: "ffdr1", name: "دروب 1", name_en: "Airdrop Tier 1", egp: 50 },
+      { id: "ffdr2", name: "دروب 2", name_en: "Airdrop Tier 2", egp: 100 },
+      { id: "fflvl", name: "باقة المستوى (ID)", name_en: "Level Up Pass (ID)", egp: 200 }
     ],
     tiktok: [
-      { id: 'h_tt1', type: 'header', title: 'أسعار عملات TikTok', title_en: 'TikTok Coins Rates' },
-      { id: 'tt70', name: '70 عملة', name_en: '70 Coins', egp: 60 },
-      { id: 'tt200', name: '200 عملة', name_en: '200 Coins', egp: 140 },
-      { id: 'tt350', name: '350 عملة', name_en: '350 Coins', egp: 230 },
-      { id: 'tt500', name: '500 عملة', name_en: '500 Coins', egp: 300 },
-      { id: 'tt700', name: '700 عملة', name_en: '700 Coins', egp: 440 },
-      { id: 'tt1000', name: '1000 عملة', name_en: '1000 Coins', egp: 580 },
-      { id: 'tt2000', name: '2000 عملة', name_en: '2000 Coins', egp: 1150 },
-      { id: 'tt3000', name: '3000 عملة', name_en: '3000 Coins', egp: 1730 },
-      { id: 'tt5000', name: '5000 عملة', name_en: '5000 Coins', egp: 2900 }
+      { id: "h_tt1", type: "header", title: "أسعار عملات TikTok", title_en: "TikTok Coins Rates" },
+      { id: "tt70", name: "70 عملة", name_en: "70 Coins", egp: 60 },
+      { id: "tt200", name: "200 عملة", name_en: "200 Coins", egp: 140 },
+      { id: "tt350", name: "350 عملة", name_en: "350 Coins", egp: 230 },
+      { id: "tt500", name: "500 عملة", name_en: "500 Coins", egp: 300 },
+      { id: "tt700", name: "700 عملة", name_en: "700 Coins", egp: 440 },
+      { id: "tt1000", name: "1000 عملة", name_en: "1000 Coins", egp: 580 },
+      { id: "tt2000", name: "2000 عملة", name_en: "2000 Coins", egp: 1150 },
+      { id: "tt3000", name: "3000 عملة", name_en: "3000 Coins", egp: 1730 },
+      { id: "tt5000", name: "5000 عملة", name_en: "5000 Coins", egp: 2900 }
     ],
     efootball: [
-      { id: 'h_ef1', type: 'header', title: 'أسعار كوينز eFootball', title_en: 'eFootball Coins Rates' },
-      { id: 'ef130', name: '130 كوين', name_en: '130 Coins', egp: 70 },
-      { id: 'ef300', name: '300 كوين', name_en: '300 Coins', egp: 150 },
-      { id: 'ef550', name: '550 كوين', name_en: '550 Coins', egp: 250 },
-      { id: 'ef750', name: '750 كوين', name_en: '750 Coins', egp: 340 },
-      { id: 'ef1040', name: '1040 كوين', name_en: '1040 Coins', egp: 450 },
-      { id: 'ef2130', name: '2130 كوين', name_en: '2130 Coins', egp: 890 },
-      { id: 'ef3250', name: '3250 كوين', name_en: '3250 Coins', egp: 1300 },
-      { id: 'ef5700', name: '5700 كوين', name_en: '5700 Coins', egp: 2150 },
-      { id: 'ef12800', name: '12800 كوين', name_en: '12800 Coins', egp: 4300 }
+      { id: "h_ef1", type: "header", title: "أسعار كوينز eFootball", title_en: "eFootball Coins Rates" },
+      { id: "ef130", name: "130 كوين", name_en: "130 Coins", egp: 70 },
+      { id: "ef300", name: "300 كوين", name_en: "300 Coins", egp: 150 },
+      { id: "ef550", name: "550 كوين", name_en: "550 Coins", egp: 250 },
+      { id: "ef750", name: "750 كوين", name_en: "750 Coins", egp: 340 },
+      { id: "ef1040", name: "1040 كوين", name_en: "1040 Coins", egp: 450 },
+      { id: "ef2130", name: "2130 كوين", name_en: "2130 Coins", egp: 890 },
+      { id: "ef3250", name: "3250 كوين", name_en: "3250 Coins", egp: 1300 },
+      { id: "ef5700", name: "5700 كوين", name_en: "5700 Coins", egp: 2150 },
+      { id: "ef12800", name: "12800 كوين", name_en: "12800 Coins", egp: 4300 }
     ],
     roblox: [
-      { id: 'h_rb1', type: 'header', title: 'أسعار روبوكس Roblox', title_en: 'Roblox Robux Rates' },
-      { id: 'rb80', name: '80 روبوكس', name_en: '80 Robux', egp: 60 },
-      { id: 'rb160', name: '160 روبوكس', name_en: '160 Robux', egp: 120 },
-      { id: 'rb400', name: '400 روبوكس', name_en: '400 Robux', egp: 240 },
-      { id: 'rb800', name: '800 روبوكس', name_en: '800 Robux', egp: 480 },
-      { id: 'rb1600', name: '1600 روبوكس', name_en: '1600 Robux', egp: 940 },
-      { id: 'rb2400', name: '2400 روبوكس', name_en: '2400 Robux', egp: 1420 },
-      { id: 'rb3200', name: '3200 روبوكس', name_en: '3200 Robux', egp: 1850 }
+      { id: "h_rb1", type: "header", title: "أسعار روبوكس Roblox", title_en: "Roblox Robux Rates" },
+      { id: "rb80", name: "80 روبوكس", name_en: "80 Robux", egp: 60 },
+      { id: "rb160", name: "160 روبوكس", name_en: "160 Robux", egp: 120 },
+      { id: "rb400", name: "400 روبوكس", name_en: "400 Robux", egp: 240 },
+      { id: "rb800", name: "800 روبوكس", name_en: "800 Robux", egp: 480 },
+      { id: "rb1600", name: "1600 روبوكس", name_en: "1600 Robux", egp: 940 },
+      { id: "rb2400", name: "2400 روبوكس", name_en: "2400 Robux", egp: 1420 },
+      { id: "rb3200", name: "3200 روبوكس", name_en: "3200 Robux", egp: 1850 }
     ]
   }
 };
+
+function splitFields(str) {
+  return String(str || "").split(/[,|،]/).map(s => s.trim()).filter(Boolean);
+}
+
+function getClientIp(request) {
+  const h = request.headers;
+  return (
+    h.get("CF-Connecting-IP") ||
+    h.get("True-Client-IP") ||
+    (h.get("X-Forwarded-For") ? h.get("X-Forwarded-For").split(",")[0].trim() : "") ||
+    "Unknown"
+  );
+}
 
 async function getConfig(env) {
   let raw = await env.STORE_KV.get("site_config");
@@ -153,6 +178,14 @@ async function getConfig(env) {
   if (!parsed.games || Object.keys(parsed.games).length === 0) {
     parsed.games = DEFAULT_CONFIG.games;
   }
+  if (!parsed.hotDeals || typeof parsed.hotDeals !== "object") {
+    parsed.hotDeals = DEFAULT_CONFIG.hotDeals;
+  }
+  if (!Array.isArray(parsed.hotDeals.items)) parsed.hotDeals.items = [];
+  if (typeof parsed.hotDeals.enabled !== "boolean") parsed.hotDeals.enabled = true;
+  if (typeof parsed.hotDeals.ribbonEnabled !== "boolean") parsed.hotDeals.ribbonEnabled = true;
+  if (!parsed.hotDeals.ribbonText) parsed.hotDeals.ribbonText = DEFAULT_CONFIG.hotDeals.ribbonText;
+  if (!parsed.hotDeals.defaultBadge) parsed.hotDeals.defaultBadge = DEFAULT_CONFIG.hotDeals.defaultBadge;
   return parsed;
 }
 
@@ -168,12 +201,58 @@ async function sendTg(method, payload) {
   });
 }
 
+function isPromoExpired(promo) {
+  if (!promo) return false;
+  if (promo.expiresAt && Date.now() > Number(promo.expiresAt)) return true;
+  return false;
+}
+
+function isPromoUsedUp(promo) {
+  if (!promo) return true;
+  if (isPromoExpired(promo)) return true;
+  const maxUses = parseInt(promo.maxUses) || 1;
+  const usesCount = parseInt(promo.usesCount) || (promo.used ? maxUses : 0);
+  return Boolean(promo.used) || usesCount >= maxUses;
+}
+
+function classifySupportInquiry(msgText) {
+  const t = String(msgText || "").toLowerCase();
+  if (/شحن|باقة|شدة|شدات|جوهرة|جواهر|كوين|روبوكس|uc|vp|pubg|free fire|tiktok|efootball|roblox/i.test(t)) {
+    return {
+      category: "🎮 طلب / استفسار شحن",
+      greeting: "أهلاً بك في Tahan Store! بخصوص طلب الشحن الخاص بك، أرسل لنا الـ ID أو بيانات الحساب وطريقة الدفع المناسبة لك لنبدأ الشحن فوراً."
+    };
+  }
+  if (/دفع|محفظة|انستاباي|فودافون|اورنج|أورنج|بينانس|تحويل|كاش|instapay|vodafone|binance/i.test(t)) {
+    return {
+      category: "💳 استفسار طرق الدفع والتحويل",
+      greeting: "أهلاً بك في Tahan Store! يسعدنا مساعدتك في إتمام الدفع عبر إنستاباي أو فودافون كاش أو أورنج كاش أو بينانس."
+    };
+  }
+  if (/برومو|خصم|كود|عجلة|مسابقة|جائزة|promo/i.test(t)) {
+    return {
+      category: "🎟️ عروض وأكواد الخصم",
+      greeting: "أهلاً بك في Tahan Store! بخصوص كود الخصم أو العروض الحالية، أرسل الكود أو تفاصيل طلبك وسنطبق لك المزايا المتاحة."
+    };
+  }
+  if (/مشكلة|تأخير|غلط|عطل|حساب|مرفوض|بان/i.test(t)) {
+    return {
+      category: "🛠️ بلاغ / متابعة طلب",
+      greeting: "أهلاً بك في Tahan Store! نعتذر عن أي تأخير، أرسل لنا رقم الطلب أو تفاصيل المشكلة وسنتابعها معك فوراً."
+    };
+  }
+  return {
+    category: "💬 استفسار عام",
+    greeting: "أهلاً بك في Tahan Store! تواصلنا معك بخصوص استفسارك، كيف يمكننا خدمتك اليوم؟"
+  };
+}
+
 function parseDevice(ua) {
   if (!ua) return "غير معروف";
   let os = "جهاز غير معروف";
   if (/Android/i.test(ua)) {
     const modelMatch = ua.match(/Android[^;]+;\s*([^)]+)\)/i);
-    os = modelMatch ? `Android (${modelMatch[1].split('Build')[0].trim()}) 📱` : "Android 📱";
+    os = modelMatch ? `Android (${modelMatch[1].split("Build")[0].trim()}) 📱` : "Android 📱";
   } else if (/iPhone/i.test(ua)) os = "iPhone 🍎";
   else if (/iPad/i.test(ua)) os = "iPad 🍎";
   else if (/Windows/i.test(ua)) os = "Windows PC 💻";
@@ -188,6 +267,14 @@ function parseDevice(ua) {
   return browser ? `${os} - ${browser}` : os;
 }
 
+function banPageHtml() {
+  return [
+    '<html dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>',
+    '<body style="background:#080a1f;color:#f87171;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center;margin:0;">',
+    '<div><h1>🚫 تم حظرك من دخول الموقع</h1><p style="color:#94a3b8;">تم تقييد وصول هذا الجهاز من قبل الإدارة.</p></div></body></html>'
+  ].join("");
+}
+
 function mainAdminKeyboard(cfg) {
   const promoCount = Object.keys(cfg.promoCodes || {}).length;
   return {
@@ -195,6 +282,10 @@ function mainAdminKeyboard(cfg) {
       [
         { text: cfg.isOnline ? "🟢 الحالة: أونلاين" : "🔴 الحالة: أوفلاين", callback_data: "toggle_online" },
         { text: `💵 الدولار: ${cfg.usdRate} ج`, callback_data: "ask_usd" }
+      ],
+      [
+        { text: "📊 إحصائيات سريعة", callback_data: "show_stats" },
+        { text: "🔥 الأكثر مبيعاً / العروض", callback_data: "menu_hotdeals" }
       ],
       [
         { text: "✏️ الاسم", callback_data: "ask_name" },
@@ -220,6 +311,33 @@ function mainAdminKeyboard(cfg) {
   };
 }
 
+function hotDealsMenuKeyboard(cfg) {
+  const hd = cfg.hotDeals || DEFAULT_CONFIG.hotDeals;
+  const rows = [
+    [
+      { text: hd.enabled ? "🟢 تبويب العروض: مفعل" : "🔴 تبويب العروض: متوقف", callback_data: "toggle_hotdeals" },
+      { text: hd.ribbonEnabled ? "📢 شريط العروض: مفعل" : "🔇 شريط العروض: متوقف", callback_data: "toggle_hot_ribbon" }
+    ],
+    [
+      { text: "✏️ تعديل نص شريط العروض", callback_data: "ask_hot_ribbon_text" },
+      { text: "🏷️ تعديل وسم الأكثر مبيعاً", callback_data: "ask_hot_badge" }
+    ],
+    [
+      { text: "➕ إضافة باقة/عرض بالفاصلة", callback_data: "hot_add_custom" }
+    ]
+  ];
+
+  (hd.items || []).slice(-12).forEach((item, idx) => {
+    rows.push([
+      { text: `${item.name} (${item.egp} ج) — ${item.tag || hd.defaultBadge}`, callback_data: `hot_edit_tag:${idx}` },
+      { text: "🗑️", callback_data: `hot_del:${idx}` }
+    ]);
+  });
+
+  rows.push([{ text: "🔙 رجوع للقائمة الرئيسية", callback_data: "back_main" }]);
+  return { inline_keyboard: rows };
+}
+
 function gamesMenuKeyboard(cfg) {
   const keys = Object.keys(cfg.gamesMeta || {});
   const rows = [];
@@ -233,6 +351,7 @@ function gamesMenuKeyboard(cfg) {
     }
     rows.push(row);
   }
+  rows.push([{ text: "🔥 إدارة الأكثر مبيعاً والعروض", callback_data: "menu_hotdeals" }]);
   rows.push([{ text: "➕ إضافة لعبة جديدة بالكامل", callback_data: "addnewgame" }]);
   rows.push([{ text: "🔙 رجوع للقائمة الرئيسية", callback_data: "back_main" }]);
   return { inline_keyboard: rows };
@@ -242,14 +361,21 @@ function singleGameKeyboard(cfg, gKey) {
   const list = cfg.games[gKey] || [];
   const rows = [];
   list.forEach((item, idx) => {
-    if (item.type === 'header') {
+    if (item.type === "header") {
       rows.push([
-        { text: `📂 [قسم] ${item.title}`, callback_data: `noop` },
-        { text: "🗑️ حذف القسم", callback_data: `delidx:${gKey}:${idx}` }
+        { text: `📂 [قسم] ${item.title}`, callback_data: `editcat:${gKey}:${idx}` },
+        { text: "⬆️", callback_data: `moveidx:${gKey}:${idx}:up` },
+        { text: "⬇️", callback_data: `moveidx:${gKey}:${idx}:down` },
+        { text: "🗑️", callback_data: `delidx:${gKey}:${idx}` }
       ]);
     } else {
+      const badgeMark = item.badge ? ` [${item.badge}]` : "";
       rows.push([
-        { text: `${item.name} — ${item.egp} ج`, callback_data: `editidx:${gKey}:${idx}` },
+        { text: `${item.name}${badgeMark} — ${item.egp} ج`, callback_data: `editidx:${gKey}:${idx}` },
+        { text: "✏️ الاسم", callback_data: `editname:${gKey}:${idx}` },
+        { text: "🔥", callback_data: `markhot:${gKey}:${idx}` },
+        { text: "⬆️", callback_data: `moveidx:${gKey}:${idx}:up` },
+        { text: "⬇️", callback_data: `moveidx:${gKey}:${idx}:down` },
         { text: "🗑️", callback_data: `delidx:${gKey}:${idx}` }
       ]);
     }
@@ -278,14 +404,23 @@ function promosMenuKeyboard(cfg) {
   const codes = Object.keys(cfg.promoCodes || {});
   const rows = codes.slice(-15).reverse().map(code => {
     const info = cfg.promoCodes[code];
-    const statusLabel = info.used ? "🔴 مستخدم (اضغط لإتاحته)" : "🟢 متاح (اضغط لجعله مستخدماً)";
+    const expired = isPromoExpired(info);
+    const usedUp = isPromoUsedUp(info);
+    const maxUses = parseInt(info.maxUses) || 1;
+    const usesCount = parseInt(info.usesCount) || (info.used ? maxUses : 0);
+    const statusLabel = expired
+      ? "⏳ منتهي"
+      : (usedUp ? `🔴 مستخدم (${usesCount}/${maxUses})` : `🟢 متاح (${usesCount}/${maxUses})`);
     const pctText = info.discountPercent ? ` | خصم ${info.discountPercent}%` : "";
     return [
       { text: `${code} (${info.prize}${pctText}) — ${statusLabel}`, callback_data: `ptoggle:${code}` },
       { text: "🗑️", callback_data: `pdel:${code}` }
     ];
   });
-  rows.push([{ text: "➕ إنشاء بروموكود جديد", callback_data: "padd" }]);
+  rows.push([
+    { text: "➕ إنشاء بروموكود مخصص", callback_data: "padd" },
+    { text: "🎲 توليد كود عشوائي", callback_data: "pgen_random" }
+  ]);
   rows.push([{ text: "🔙 رجوع", callback_data: "back_main" }]);
   return { inline_keyboard: rows };
 }
@@ -300,7 +435,7 @@ function bansKeyboard(cfg) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const clientIp = request.headers.get("CF-Connecting-IP") || "Unknown";
+    const clientIp = getClientIp(request);
     const cf = request.cf || {};
     const country = cf.country || "غير معروف";
     const city = cf.city || "غير معروفة";
@@ -310,11 +445,12 @@ export default {
 
     const cfg = await getConfig(env);
 
-    if (cfg.bannedIps.includes(clientIp) && url.pathname !== "/api/webhook" && url.pathname !== "/api/setup") {
-      return new Response(
-        `<html dir="rtl"><body style="background:#080a1f;color:#f87171;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;text-align:center;"><div><h1>🚫 تم حظرك من دخول الموقع</h1><p style="color:#94a3b8;">تم تقييد وصول هذا الجهاز من قبل الإدارة.</p></div></body></html>`,
-        { status: 403, headers: { "Content-Type": "text/html; charset=utf-8" } }
-      );
+    const isBanned = clientIp !== "Unknown" && cfg.bannedIps.includes(clientIp);
+    if (isBanned && url.pathname !== "/api/webhook" && url.pathname !== "/api/setup") {
+      return new Response(banPageHtml(), {
+        status: 403,
+        headers: { "Content-Type": "text/html; charset=utf-8" }
+      });
     }
 
     if (url.pathname === "/api/setup") {
@@ -332,7 +468,7 @@ export default {
         const visitKey = `seen_${deviceHash}`;
         const alreadySeen = await env.STORE_KV.get(visitKey);
         if (!alreadySeen) {
-          await env.STORE_KV.put(visitKey, "1", { expirationTtl: 180 });
+          await env.STORE_KV.put(visitKey, "1", { expirationTtl: 120 });
           const visitMsg = [
             "👁️ **زائر جديد فتح الموقع**",
             "",
@@ -385,6 +521,8 @@ export default {
         cfg.promoCodes[code] = {
           prize,
           discountPercent,
+          maxUses: 1,
+          usesCount: 0,
           used: false,
           ip: clientIp,
           createdAt: Date.now()
@@ -415,6 +553,70 @@ export default {
       }
     }
 
+    if (url.pathname === "/api/promo/redeem" && request.method === "POST") {
+      try {
+        const body = await request.json();
+        const code = (body.code || "").trim().toUpperCase();
+        const promo = cfg.promoCodes[code];
+
+        if (!promo) {
+          return new Response(JSON.stringify({ ok: false, status: "invalid", message: "كود الخصم غير صحيح!" }), {
+            headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+          });
+        }
+        if (isPromoExpired(promo)) {
+          promo.used = true;
+          await saveConfig(env, cfg);
+          return new Response(JSON.stringify({ ok: false, status: "expired", message: "انتهت صلاحية هذا البروموكود!" }), {
+            headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+          });
+        }
+        if (isPromoUsedUp(promo)) {
+          return new Response(JSON.stringify({ ok: false, status: "used", message: "هذا البروموكود مستخدم من قبل!" }), {
+            headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+          });
+        }
+
+        const maxUses = parseInt(promo.maxUses) || 1;
+        const nextUses = (parseInt(promo.usesCount) || 0) + 1;
+        promo.usesCount = nextUses;
+        promo.used = nextUses >= maxUses;
+        promo.usedAt = Date.now();
+        promo.usedByIp = clientIp;
+        await saveConfig(env, cfg);
+
+        let pct = parseInt(promo.discountPercent) || 0;
+        if (!pct && promo.prize) {
+          const m = String(promo.prize).match(/(\d+)\s*%/);
+          if (m) pct = parseInt(m[1]) || 0;
+        }
+
+        await sendTg("sendMessage", {
+          chat_id: ADMIN_ID,
+          text: [
+            "🎟️ **تم تفعيل واستخدام بروموكود تلقائياً**",
+            `الكود: \`${code}\``,
+            `الجائزة: ${promo.prize} (خصم ${pct}%)`,
+            `الاستخدام: ${nextUses}/${maxUses} — ${promo.used ? "🔴 مستخدم" : "🟢 متاح"}`,
+            `IP: \`${clientIp}\``
+          ].join(NL),
+          parse_mode: "Markdown"
+        });
+
+        return new Response(JSON.stringify({
+          ok: true,
+          status: "redeemed",
+          code,
+          prize: promo.prize,
+          discountPercent: pct
+        }), {
+          headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+        });
+      } catch (e) {
+        return new Response(JSON.stringify({ ok: false }), { status: 500 });
+      }
+    }
+
     if (url.pathname === "/api/promo/check" && request.method === "POST") {
       try {
         const body = await request.json();
@@ -426,15 +628,10 @@ export default {
             headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
           });
         }
-        if (promo.used) {
-          return new Response(JSON.stringify({ ok: false, status: "used", message: "هذا البروموكود مستخدم من قبل!" }), {
-            headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
-          });
-        }
 
         return new Response(JSON.stringify({
           ok: true,
-          status: "valid",
+          status: isPromoUsedUp(promo) ? "used" : "valid",
           code,
           prize: promo.prize,
           discountPercent: promo.discountPercent || 0
@@ -458,9 +655,14 @@ export default {
           return new Response(JSON.stringify({ ok: false, error: "يرجى إدخال رقم هاتف صحيح وجميع البيانات" }), { status: 400 });
         }
 
-        const waLink = phoneDigits.startsWith("01") ? `https://wa.me/2${phoneDigits}` : `https://wa.me/${phoneDigits}`;
+        const smartInfo = classifySupportInquiry(message);
+        const waPhone = phoneDigits.startsWith("01") ? `2${phoneDigits}` : phoneDigits;
+        const waReplyText = `مرحباً ${senderName}، ${smartInfo.greeting}`;
+        const waLink = `https://wa.me/${waPhone}?text=${encodeURIComponent(waReplyText)}`;
+
         const supMsg = [
           "📩 **استفسار جديد من داخل الموقع**",
+          `🏷️ **التصنيف الذكي:** ${smartInfo.category}`,
           "",
           `👤 **الاسم:** ${senderName}`,
           `📞 **رقم الهاتف:** \`${senderPhone}\``,
@@ -478,7 +680,7 @@ export default {
           parse_mode: "Markdown",
           reply_markup: {
             inline_keyboard: [
-              [{ text: "💬 مراسلته واتساب فوراً", url: waLink }],
+              [{ text: "💬 رد جاهز عبر واتساب", url: waLink }],
               [{ text: "🚫 حظر هذا الشخص (Ban IP)", callback_data: `banip:${clientIp}` }]
             ]
           }
@@ -501,7 +703,7 @@ export default {
         if (chatId !== ADMIN_ID) return new Response("OK");
 
         const msgId = cb.message.message_id;
-        const data = cb.data;
+        const data = cb.data || "";
 
         if (data === "noop") {
           await sendTg("answerCallbackQuery", { callback_query_id: cb.id });
@@ -517,6 +719,89 @@ export default {
             parse_mode: "Markdown",
             reply_markup: mainAdminKeyboard(cfg)
           });
+        } else if (data === "show_stats") {
+          const allCodes = Object.values(cfg.promoCodes || {});
+          const usedCodesCount = allCodes.filter(p => isPromoUsedUp(p)).length;
+          const activeCodesCount = allCodes.length - usedCodesCount;
+          const gamesCount = Object.keys(cfg.gamesMeta || {}).length;
+          let packagesCount = 0;
+          Object.values(cfg.games || {}).forEach(arr => {
+            if (Array.isArray(arr)) {
+              packagesCount += arr.filter(x => x.type !== "header").length;
+            }
+          });
+          const hotCount = (cfg.hotDeals && Array.isArray(cfg.hotDeals.items)) ? cfg.hotDeals.items.length : 0;
+
+          const statsText = [
+            "📊 **إحصائيات متجر Tahan Store السريعة**",
+            "",
+            `🟢 **حالة المتجر:** ${cfg.isOnline ? "أونلاين" : "أوفلاين"}`,
+            `💵 **سعر الدولار:** ${cfg.usdRate} ج`,
+            `🎮 **عدد الألعاب:** ${gamesCount} | **الباقات:** ${packagesCount}`,
+            `🔥 **عروض/أكثر مبيعاً:** ${hotCount}`,
+            `🎟️ **البروموكود:** إجمالي ${allCodes.length} (🟢 متاح: ${activeCodesCount} | 🔴 مستخدم/منتهي: ${usedCodesCount})`,
+            `🚫 **عدد المحظورين:** ${cfg.bannedIps.length}`
+          ].join(NL);
+
+          await sendTg("editMessageText", {
+            chat_id: chatId,
+            message_id: msgId,
+            text: statsText,
+            parse_mode: "Markdown",
+            reply_markup: {
+              inline_keyboard: [
+                [{ text: "🔄 تحديث الإحصائيات", callback_data: "show_stats" }],
+                [{ text: "🔙 رجوع للقائمة الرئيسية", callback_data: "back_main" }]
+              ]
+            }
+          });
+        } else if (data === "menu_hotdeals") {
+          const hd = cfg.hotDeals;
+          await sendTg("editMessageText", {
+            chat_id: chatId,
+            message_id: msgId,
+            text: [
+              "🔥 **إدارة الأكثر مبيعاً وأحدث العروض**",
+              `التبويب: ${hd.enabled ? "مفعل ✅" : "متوقف ❌"} | الشريط: ${hd.ribbonEnabled ? "مفعل ✅" : "متوقف ❌"}`,
+              `الوسم الافتراضي: **${hd.defaultBadge}**`,
+              `نص الشريط: _${hd.ribbonText}_`
+            ].join(NL),
+            parse_mode: "Markdown",
+            reply_markup: hotDealsMenuKeyboard(cfg)
+          });
+        } else if (data === "toggle_hotdeals") {
+          cfg.hotDeals.enabled = !cfg.hotDeals.enabled;
+          await saveConfig(env, cfg);
+          await sendTg("editMessageReplyMarkup", { chat_id: chatId, message_id: msgId, reply_markup: hotDealsMenuKeyboard(cfg) });
+        } else if (data === "toggle_hot_ribbon") {
+          cfg.hotDeals.ribbonEnabled = !cfg.hotDeals.ribbonEnabled;
+          await saveConfig(env, cfg);
+          await sendTg("editMessageReplyMarkup", { chat_id: chatId, message_id: msgId, reply_markup: hotDealsMenuKeyboard(cfg) });
+        } else if (data === "ask_hot_ribbon_text") {
+          await env.STORE_KV.put(`state_${chatId}`, "wait_hot_ribbon_text");
+          await sendTg("sendMessage", { chat_id: chatId, text: "✏️ أرسل النص الجديد لشريط الأكثر مبيعاً / العروض:" });
+        } else if (data === "ask_hot_badge") {
+          await env.STORE_KV.put(`state_${chatId}`, "wait_hot_badge");
+          await sendTg("sendMessage", { chat_id: chatId, text: "🏷️ أرسل وسم الأكثر مبيعاً/العروض الجديد (مثال: الأكثر مبيعاً 🔥 أو عرض خاص ⚡):" });
+        } else if (data === "hot_add_custom") {
+          await env.STORE_KV.put(`state_${chatId}`, "wait_hot_custom");
+          await sendTg("sendMessage", {
+            chat_id: chatId,
+            text: ["➕ أرسل العرض أو الباقة بالفاصلة:", "`الاسم عربي, الاسم انجليزي, السعر, الوسم (اختياري)`", "مثال:", "`660 شدة, 660 UC, 490, الأكثر مبيعاً 🔥`"].join(NL),
+            parse_mode: "Markdown"
+          });
+        } else if (data.startsWith("hot_edit_tag:")) {
+          const idx = parseInt(data.split(":")[1]);
+          await env.STORE_KV.put(`state_${chatId}`, `wait_hot_tag:${idx}`);
+          await sendTg("sendMessage", { chat_id: chatId, text: "🏷️ أرسل الوسم الجديد لهذا العرض (مثال: الأكثر مبيعاً 🔥 أو أحدث عرض ✨):" });
+        } else if (data.startsWith("hot_del:")) {
+          const idx = parseInt(data.split(":")[1]);
+          if (cfg.hotDeals.items[idx]) {
+            cfg.hotDeals.items.splice(idx, 1);
+            await saveConfig(env, cfg);
+          }
+          await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: "تم حذف العرض ✅" });
+          await sendTg("editMessageReplyMarkup", { chat_id: chatId, message_id: msgId, reply_markup: hotDealsMenuKeyboard(cfg) });
         } else if (data === "toggle_online") {
           cfg.isOnline = !cfg.isOnline;
           await saveConfig(env, cfg);
@@ -525,9 +810,9 @@ export default {
           cfg.notifyVisitors = !cfg.notifyVisitors;
           await saveConfig(env, cfg);
           await sendTg("editMessageReplyMarkup", { chat_id: chatId, message_id: msgId, reply_markup: mainAdminKeyboard(cfg) });
-        } else if (data.startsWith("banip:")) {
-          const ipToBan = data.replace("banip:", "");
-          if (!cfg.bannedIps.includes(ipToBan)) {
+        } else if (data.startsWith("banip:") || data.startsWith("banip_")) {
+          const ipToBan = data.replace(/^banip[:_]/, "").trim();
+          if (ipToBan && ipToBan !== "Unknown" && !cfg.bannedIps.includes(ipToBan)) {
             cfg.bannedIps.push(ipToBan);
             await saveConfig(env, cfg);
           }
@@ -543,8 +828,8 @@ export default {
         } else if (data === "ask_manual_ban") {
           await env.STORE_KV.put(`state_${chatId}`, "wait_manual_ban");
           await sendTg("sendMessage", { chat_id: chatId, text: "🚫 أرسل عنوان الـ IP الذي تريد حظره من الموقع:" });
-        } else if (data.startsWith("unbanip:")) {
-          const ipToUnban = data.replace("unbanip:", "");
+        } else if (data.startsWith("unbanip:") || data.startsWith("unbanip_")) {
+          const ipToUnban = data.replace(/^unbanip[:_]/, "").trim();
           cfg.bannedIps = cfg.bannedIps.filter(ip => ip !== ipToUnban);
           await saveConfig(env, cfg);
           await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: `تم فك الحظر عن ${ipToUnban} ✅` });
@@ -627,32 +912,39 @@ export default {
           await env.STORE_KV.put(`state_${chatId}`, `wait_wedit:${idx}`);
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: ["✏️ أرسل تعديل الجائزة بالصيغة:", "`الاسم | نسبة الظهور | نسبة الخصم %`", "مثال:", "`خصم 10% | 20 | 10`", "*(لو كتبت حظ أوفر مش هيطلع بروموكود)*"].join(NL),
+            text: ["✏️ أرسل تعديل الجائزة بالفاصلة:", "`الاسم, نسبة الظهور, نسبة الخصم %`", "مثال:", "`خصم 10%, 20, 10`"].join(NL),
             parse_mode: "Markdown"
           });
         } else if (data === "wadd") {
           await env.STORE_KV.put(`state_${chatId}`, "wait_wadd");
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: ["➕ أرسل الجائزة الجديدة بالصيغة:", "`الاسم | نسبة الظهور | نسبة الخصم %`", "مثال:", "`خصم 15% | 15 | 15`"].join(NL),
+            text: ["➕ أرسل الجائزة الجديدة بالفاصلة:", "`الاسم, نسبة الظهور, نسبة الخصم %`", "مثال:", "`خصم 15%, 15, 15`"].join(NL),
             parse_mode: "Markdown"
           });
         } else if (data === "menu_promos") {
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
-            text: ["🎟️ **إدارة أكواد الخصم (Promo Codes)**", "اضغط على أي كود لتغيير حالته بين (🟢 متاح) و (🔴 مستخدم):"].join(NL),
+            text: ["🎟️ **إدارة أكواد الخصم (Promo Codes)**", "اضغط على أي كود لتغيير حالته، أو أنشئ كوداً / ولّد كوداً عشوائياً:"].join(NL),
             parse_mode: "Markdown",
             reply_markup: promosMenuKeyboard(cfg)
           });
         } else if (data.startsWith("ptoggle:")) {
           const code = data.split(":")[1];
           if (cfg.promoCodes[code]) {
-            cfg.promoCodes[code].used = !cfg.promoCodes[code].used;
+            const p = cfg.promoCodes[code];
+            const maxUses = parseInt(p.maxUses) || 1;
+            const nextUsed = !isPromoUsedUp(p);
+            p.used = nextUsed;
+            p.usesCount = nextUsed ? maxUses : 0;
+            if (!nextUsed && isPromoExpired(p)) {
+              p.expiresAt = Date.now() + 24 * 3600 * 1000;
+            }
             await saveConfig(env, cfg);
             await sendTg("answerCallbackQuery", {
               callback_query_id: cb.id,
-              text: cfg.promoCodes[code].used ? `تم تحديد ${code} كمستخدم 🔴` : `تم إعادة تفعيل ${code} 🟢`
+              text: nextUsed ? `تم تحديد ${code} كمستخدم 🔴` : `تم إعادة تفعيل ${code} 🟢`
             });
             await sendTg("editMessageReplyMarkup", { chat_id: chatId, message_id: msgId, reply_markup: promosMenuKeyboard(cfg) });
           }
@@ -666,7 +958,24 @@ export default {
           await env.STORE_KV.put(`state_${chatId}`, "wait_padd");
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: ["➕ أرسل البروموكود الجديد بالصيغة:", "`الكود | وصف الجائزة | نسبة الخصم %`", "مثال:", "`VIP20 | خصم 20% خاص | 20`"].join(NL),
+            text: [
+              "➕ أرسل البروموكود الجديد بالفاصلة:",
+              "`الكود, نسبة الخصم %, عدد مرات الاستخدام (اختياري), مدة الصلاحية بالساعات (اختياري)`",
+              "مثال:",
+              "`VIP20, 20, 1, 48`"
+            ].join(NL),
+            parse_mode: "Markdown"
+          });
+        } else if (data === "pgen_random") {
+          await env.STORE_KV.put(`state_${chatId}`, "wait_pgen_random");
+          await sendTg("sendMessage", {
+            chat_id: chatId,
+            text: [
+              "🎲 أرسل نسبة الخصم وعدد الاستخدامات/الساعات بالفاصلة:",
+              "`نسبة الخصم %, عدد مرات الاستخدام (اختياري), مدة الصلاحية بالساعات (اختياري)`",
+              "مثال:",
+              "`15, 1, 24`"
+            ].join(NL),
             parse_mode: "Markdown"
           });
         } else if (data === "menu_contest") {
@@ -701,7 +1010,7 @@ export default {
           });
         } else if (data === "ask_contest_text") {
           await env.STORE_KV.put(`state_${chatId}`, "wait_contest_text");
-          await sendTg("sendMessage", { chat_id: chatId, text: ["🏆 أرسل عنوان المسابقة وتفاصيلها مفصولين بعلامة |", "مثال:", "مسابقة الجمعة | اشحن 660 شدة واكسب 60 مجاناً"].join(NL) });
+          await sendTg("sendMessage", { chat_id: chatId, text: ["🏆 أرسل عنوان المسابقة وتفاصيلها مفصولين بفاصلة ,", "مثال:", "مسابقة الجمعة, اشحن 660 شدة واكسب 60 مجاناً"].join(NL) });
         } else if (data === "menu_games") {
           await sendTg("editMessageText", {
             chat_id: chatId,
@@ -714,7 +1023,7 @@ export default {
           await env.STORE_KV.put(`state_${chatId}`, "wait_newgame");
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: ["🎮 أرسل اسم اللعبة الجديدة بالعربي والإنجليزي مفصولين بـ `|`", "مثال:", "`فالورانت | Valorant`"].join(NL),
+            text: ["🎮 أرسل اسم اللعبة الجديدة بالعربي والإنجليزي مفصولين بفاصلة ,", "مثال:", "`فالورانت, valorant`"].join(NL),
             parse_mode: "Markdown"
           });
         } else if (data.startsWith("gview:")) {
@@ -723,9 +1032,60 @@ export default {
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
-            text: [`📦 **إدارة ${gTitle}**`, "اضغط على أي باقة لتعديل سعرها، أو احذفها، أو أضف قسم/باقة جديدة:"].join(NL),
+            text: [`📦 **إدارة ${gTitle}**`, "يمكنك تعديل السعر أو الاسم أو الترتيب أو إضافة قسم/باقة:"].join(NL),
             parse_mode: "Markdown",
             reply_markup: singleGameKeyboard(cfg, gKey)
+          });
+        } else if (data.startsWith("moveidx:")) {
+          const [, gKey, idxStr, dir] = data.split(":");
+          const idx = parseInt(idxStr);
+          const arr = cfg.games[gKey] || [];
+          const targetIdx = dir === "up" ? idx - 1 : idx + 1;
+          if (arr[idx] && arr[targetIdx]) {
+            const temp = arr[idx];
+            arr[idx] = arr[targetIdx];
+            arr[targetIdx] = temp;
+            await saveConfig(env, cfg);
+            await sendTg("editMessageReplyMarkup", { chat_id: chatId, message_id: msgId, reply_markup: singleGameKeyboard(cfg, gKey) });
+          }
+        } else if (data.startsWith("markhot:")) {
+          const [, gKey, idxStr] = data.split(":");
+          const idx = parseInt(idxStr);
+          const item = (cfg.games[gKey] || [])[idx];
+          if (item && item.type !== "header") {
+            const tag = cfg.hotDeals.defaultBadge || "الأكثر مبيعاً 🔥";
+            item.badge = tag;
+            const exists = cfg.hotDeals.items.some(h => h.name === item.name && h.gameKey === gKey);
+            if (!exists) {
+              cfg.hotDeals.items.push({
+                id: "hot_" + Date.now(),
+                gameKey: gKey,
+                name: item.name,
+                name_en: item.name_en || item.name,
+                egp: item.egp,
+                tag
+              });
+            }
+            cfg.hotDeals.enabled = true;
+            await saveConfig(env, cfg);
+            await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: `تمت إضافة (${item.name}) إلى الأكثر مبيعاً 🔥` });
+            await sendTg("editMessageReplyMarkup", { chat_id: chatId, message_id: msgId, reply_markup: singleGameKeyboard(cfg, gKey) });
+          }
+        } else if (data.startsWith("editname:")) {
+          const [, gKey, idxStr] = data.split(":");
+          await env.STORE_KV.put(`state_${chatId}`, `wait_nameidx:${gKey}:${idxStr}`);
+          await sendTg("sendMessage", {
+            chat_id: chatId,
+            text: ["✏️ أرسل الاسم الجديد بالفاصلة:", "`الاسم بالعربي, الاسم بالإنجليزي`", "مثال:", "`325 شدة VIP, 325 UC VIP`"].join(NL),
+            parse_mode: "Markdown"
+          });
+        } else if (data.startsWith("editcat:")) {
+          const [, gKey, idxStr] = data.split(":");
+          await env.STORE_KV.put(`state_${chatId}`, `wait_catidx:${gKey}:${idxStr}`);
+          await sendTg("sendMessage", {
+            chat_id: chatId,
+            text: ["✏️ أرسل اسم القسم الجديد بالفاصلة:", "`العنوان بالعربي, العنوان بالإنجليزي`", "مثال:", "`عروض الشحن السريع, Fast Offers`"].join(NL),
+            parse_mode: "Markdown"
           });
         } else if (data.startsWith("delidx:")) {
           const [, gKey, idxStr] = data.split(":");
@@ -745,7 +1105,7 @@ export default {
           await env.STORE_KV.put(`state_${chatId}`, `wait_newitem:${gKey}`);
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: ["➕ أرسل الباقة الجديدة بالصيغة:", "`الاسم بالعربي | الاسم بالإنجليزي | السعر بالجنيه`", "مثال:", "`120 شدة | 120 UC | 115`"].join(NL),
+            text: ["➕ أرسل الباقة الجديدة بالفاصلة:", "`الاسم بالعربي, الاسم بالإنجليزي, السعر بالجنيه`", "مثال:", "`120 نقطة, 120 VP, 115`"].join(NL),
             parse_mode: "Markdown"
           });
         } else if (data.startsWith("addcat:")) {
@@ -753,7 +1113,7 @@ export default {
           await env.STORE_KV.put(`state_${chatId}`, `wait_newcat:${gKey}`);
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: ["📂 أرسل اسم الكاتيجوري (القسم) الجديد بالعربي والإنجليزي:", "مثال:", "`عروض الشحن السريع | Fast Top-Up Offers`"].join(NL),
+            text: ["📂 أرسل اسم الكاتيجوري (القسم) الجديد بالفاصلة:", "`عروض الشحن, Top-up Offers`"].join(NL),
             parse_mode: "Markdown"
           });
         } else if (data.startsWith("delgame:")) {
@@ -804,7 +1164,43 @@ export default {
 
         const state = await env.STORE_KV.get(`state_${chatId}`);
         if (state) {
-          if (state === "wait_manual_ban" && text) {
+          if (state === "wait_hot_ribbon_text" && text) {
+            cfg.hotDeals.ribbonText = text;
+            cfg.hotDeals.ribbonEnabled = true;
+            await saveConfig(env, cfg);
+            await env.STORE_KV.delete(`state_${chatId}`);
+            await sendTg("sendMessage", { chat_id: chatId, text: "✅ تم تحديث شريط الأكثر مبيعاً / العروض!", reply_markup: hotDealsMenuKeyboard(cfg) });
+          } else if (state === "wait_hot_badge" && text) {
+            cfg.hotDeals.defaultBadge = text;
+            await saveConfig(env, cfg);
+            await env.STORE_KV.delete(`state_${chatId}`);
+            await sendTg("sendMessage", { chat_id: chatId, text: `✅ تم تحديث الوسم إلى: ${text}`, reply_markup: hotDealsMenuKeyboard(cfg) });
+          } else if (state === "wait_hot_custom") {
+            const parts = splitFields(text);
+            if (parts.length >= 3 && !isNaN(parseFloat(parts[2]))) {
+              const tag = parts[3] || cfg.hotDeals.defaultBadge || "الأكثر مبيعاً 🔥";
+              cfg.hotDeals.items.push({
+                id: "hot_" + Date.now(),
+                gameKey: "pubg",
+                name: parts[0],
+                name_en: parts[1],
+                egp: parseFloat(parts[2]),
+                tag
+              });
+              cfg.hotDeals.enabled = true;
+              await saveConfig(env, cfg);
+              await env.STORE_KV.delete(`state_${chatId}`);
+              await sendTg("sendMessage", { chat_id: chatId, text: `✅ تمت إضافة العرض: ${parts[0]} (${tag})`, reply_markup: hotDealsMenuKeyboard(cfg) });
+            }
+          } else if (state.startsWith("wait_hot_tag:")) {
+            const idx = parseInt(state.split(":")[1]);
+            if (text && cfg.hotDeals.items[idx]) {
+              cfg.hotDeals.items[idx].tag = text;
+              await saveConfig(env, cfg);
+              await env.STORE_KV.delete(`state_${chatId}`);
+              await sendTg("sendMessage", { chat_id: chatId, text: `✅ تم تحديث وسم العرض إلى: ${text}`, reply_markup: hotDealsMenuKeyboard(cfg) });
+            }
+          } else if (state === "wait_manual_ban" && text) {
             if (!cfg.bannedIps.includes(text)) {
               cfg.bannedIps.push(text);
               await saveConfig(env, cfg);
@@ -848,17 +1244,19 @@ export default {
             await saveConfig(env, cfg);
             await env.STORE_KV.delete(`state_${chatId}`);
             await sendTg("sendMessage", { chat_id: chatId, text: "✅ تم تحديث وتشغيل الشريط المتحرك!", reply_markup: mainAdminKeyboard(cfg) });
-          } else if (state === "wait_contest_text" && text.includes("|")) {
-            const [cTitle, cDesc] = text.split("|").map(s => s.trim());
-            cfg.contest.title = cTitle;
-            cfg.contest.desc = cDesc;
-            cfg.contest.enabled = true;
-            await saveConfig(env, cfg);
-            await env.STORE_KV.delete(`state_${chatId}`);
-            await sendTg("sendMessage", { chat_id: chatId, text: "✅ تم نشر المسابقة في الموقع!", reply_markup: mainAdminKeyboard(cfg) });
+          } else if (state === "wait_contest_text") {
+            const parts = splitFields(text);
+            if (parts.length >= 2) {
+              cfg.contest.title = parts[0];
+              cfg.contest.desc = parts.slice(1).join(", ");
+              cfg.contest.enabled = true;
+              await saveConfig(env, cfg);
+              await env.STORE_KV.delete(`state_${chatId}`);
+              await sendTg("sendMessage", { chat_id: chatId, text: "✅ تم نشر المسابقة في الموقع!", reply_markup: mainAdminKeyboard(cfg) });
+            }
           } else if (state.startsWith("wait_wedit:")) {
             const idx = parseInt(state.split(":")[1]);
-            const parts = text.split("|").map(s => s.trim());
+            const parts = splitFields(text);
             if (parts.length >= 2 && cfg.wheel.prizes[idx]) {
               const isLose = /حظ\s*[أا]وفر|luck|lose|empty/i.test(parts[0]);
               cfg.wheel.prizes[idx] = {
@@ -872,7 +1270,7 @@ export default {
               await sendTg("sendMessage", { chat_id: chatId, text: "✅ تم تعديل جائزة العجلة!", reply_markup: wheelMenuKeyboard(cfg) });
             }
           } else if (state === "wait_wadd") {
-            const parts = text.split("|").map(s => s.trim());
+            const parts = splitFields(text);
             if (parts.length >= 2) {
               const isLose = /حظ\s*[أا]وفر|luck|lose|empty/i.test(parts[0]);
               cfg.wheel.prizes.push({
@@ -886,29 +1284,59 @@ export default {
               await sendTg("sendMessage", { chat_id: chatId, text: "✅ تمت إضافة الجائزة للعجلة!", reply_markup: wheelMenuKeyboard(cfg) });
             }
           } else if (state === "wait_padd") {
-            const parts = text.split("|").map(s => s.trim());
+            const parts = splitFields(text);
             if (parts.length >= 2) {
               const code = parts[0].toUpperCase();
+              const pct = parseInt(parts[1]) || 0;
+              const maxUses = parseInt(parts[2]) || 1;
+              const hours = parseFloat(parts[3]) || 0;
               cfg.promoCodes[code] = {
-                prize: parts[1],
-                discountPercent: parseInt(parts[2]) || 0,
+                prize: `خصم ${pct}%`,
+                discountPercent: pct,
+                maxUses,
+                usesCount: 0,
+                expiresAt: hours > 0 ? Date.now() + hours * 3600 * 1000 : null,
                 used: false,
                 createdAt: Date.now()
               };
               await saveConfig(env, cfg);
               await env.STORE_KV.delete(`state_${chatId}`);
-              await sendTg("sendMessage", { chat_id: chatId, text: `✅ تم إنشاء البروموكود: \`${code}\``, parse_mode: "Markdown", reply_markup: promosMenuKeyboard(cfg) });
+              await sendTg("sendMessage", { chat_id: chatId, text: `✅ تم إنشاء البروموكود: \`${code}\` (خصم ${pct}%)`, parse_mode: "Markdown", reply_markup: promosMenuKeyboard(cfg) });
             }
-          } else if (state === "wait_newgame" && text.includes("|")) {
-            const [arName, enName] = text.split("|").map(s => s.trim());
-            const gKey = "game" + Date.now();
-            cfg.gamesMeta[gKey] = { ar: arName, en: enName };
-            cfg.games[gKey] = [
-              { id: "h_" + Date.now(), type: "header", title: `أسعار ${arName}`, title_en: `${enName} Prices` }
-            ];
-            await saveConfig(env, cfg);
-            await env.STORE_KV.delete(`state_${chatId}`);
-            await sendTg("sendMessage", { chat_id: chatId, text: `✅ تمت إضافة لعبة **${arName}** بنجاح!`, parse_mode: "Markdown", reply_markup: singleGameKeyboard(cfg, gKey) });
+          } else if (state === "wait_pgen_random") {
+            const parts = splitFields(text);
+            if (parts.length >= 1 && !isNaN(parseInt(parts[0]))) {
+              const pct = parseInt(parts[0]) || 0;
+              const maxUses = parseInt(parts[1]) || 1;
+              const hours = parseFloat(parts[2]) || 0;
+              const code = "TAHAN-" + Math.floor(1000 + Math.random() * 9000);
+              cfg.promoCodes[code] = {
+                prize: `خصم ${pct}%`,
+                discountPercent: pct,
+                maxUses,
+                usesCount: 0,
+                expiresAt: hours > 0 ? Date.now() + hours * 3600 * 1000 : null,
+                used: false,
+                createdAt: Date.now()
+              };
+              await saveConfig(env, cfg);
+              await env.STORE_KV.delete(`state_${chatId}`);
+              await sendTg("sendMessage", { chat_id: chatId, text: `🎲 تم توليد الكود العشوائي: \`${code}\` (خصم ${pct}%)`, parse_mode: "Markdown", reply_markup: promosMenuKeyboard(cfg) });
+            }
+          } else if (state === "wait_newgame") {
+            const parts = splitFields(text);
+            if (parts.length >= 2) {
+              const arName = parts[0];
+              const enName = parts[1];
+              const gKey = "game" + Date.now();
+              cfg.gamesMeta[gKey] = { ar: arName, en: enName };
+              cfg.games[gKey] = [
+                { id: "h_" + Date.now(), type: "header", title: `أسعار ${arName}`, title_en: `${enName} Prices` }
+              ];
+              await saveConfig(env, cfg);
+              await env.STORE_KV.delete(`state_${chatId}`);
+              await sendTg("sendMessage", { chat_id: chatId, text: `✅ تمت إضافة لعبة **${arName}** بنجاح!`, parse_mode: "Markdown", reply_markup: singleGameKeyboard(cfg, gKey) });
+            }
           } else if (state.startsWith("wait_priceidx:")) {
             const [, gKey, idxStr] = state.split(":");
             const idx = parseInt(idxStr);
@@ -919,10 +1347,32 @@ export default {
               await env.STORE_KV.delete(`state_${chatId}`);
               await sendTg("sendMessage", { chat_id: chatId, text: `✅ تم تعديل السعر إلى ${newPrice} ج`, reply_markup: singleGameKeyboard(cfg, gKey) });
             }
+          } else if (state.startsWith("wait_nameidx:")) {
+            const [, gKey, idxStr] = state.split(":");
+            const idx = parseInt(idxStr);
+            const parts = splitFields(text);
+            if (parts.length >= 1 && cfg.games[gKey] && cfg.games[gKey][idx]) {
+              cfg.games[gKey][idx].name = parts[0];
+              if (parts[1]) cfg.games[gKey][idx].name_en = parts[1];
+              await saveConfig(env, cfg);
+              await env.STORE_KV.delete(`state_${chatId}`);
+              await sendTg("sendMessage", { chat_id: chatId, text: `✅ تم تعديل الاسم إلى: ${parts[0]}`, reply_markup: singleGameKeyboard(cfg, gKey) });
+            }
+          } else if (state.startsWith("wait_catidx:")) {
+            const [, gKey, idxStr] = state.split(":");
+            const idx = parseInt(idxStr);
+            const parts = splitFields(text);
+            if (parts.length >= 1 && cfg.games[gKey] && cfg.games[gKey][idx]) {
+              cfg.games[gKey][idx].title = parts[0];
+              if (parts[1]) cfg.games[gKey][idx].title_en = parts[1];
+              await saveConfig(env, cfg);
+              await env.STORE_KV.delete(`state_${chatId}`);
+              await sendTg("sendMessage", { chat_id: chatId, text: `✅ تم تعديل اسم القسم إلى: ${parts[0]}`, reply_markup: singleGameKeyboard(cfg, gKey) });
+            }
           } else if (state.startsWith("wait_newitem:")) {
             const gKey = state.split(":")[1];
-            const parts = text.split("|").map(s => s.trim());
-            if (parts.length === 3 && !isNaN(parseFloat(parts[2]))) {
+            const parts = splitFields(text);
+            if (parts.length >= 3 && !isNaN(parseFloat(parts[2]))) {
               cfg.games[gKey].push({
                 id: "item" + Date.now(),
                 name: parts[0],
@@ -935,8 +1385,8 @@ export default {
             }
           } else if (state.startsWith("wait_newcat:")) {
             const gKey = state.split(":")[1];
-            const parts = text.split("|").map(s => s.trim());
-            if (parts.length === 2) {
+            const parts = splitFields(text);
+            if (parts.length >= 2) {
               cfg.games[gKey].push({
                 id: "cat" + Date.now(),
                 type: "header",
