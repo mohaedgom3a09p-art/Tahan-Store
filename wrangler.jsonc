@@ -1,1 +1,14 @@
-
+{
+  "name": "tahan-store",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-30",
+  "assets": {
+    "directory": "./"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "STORE_KV",
+      "id": "860db39c985140cfaec318a9824b8cb7"
+    }
+  ]
+}
