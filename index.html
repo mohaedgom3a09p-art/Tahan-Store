@@ -894,6 +894,12 @@
                 <div class="close-modal-btn" onclick="closePricingModal()"><i class="fa-solid fa-xmark"></i></div>
             </div>
 
+            <div id="hotDealsRibbonBox" class="hidden mb-3 px-3 py-2 rounded-2xl text-xs font-black text-amber-300 bg-amber-500/10 border border-amber-400/30 text-center"></div>
+
+            <div class="mb-3 relative">
+                <input type="text" id="priceSearchInput" oninput="filterPricingList()" placeholder="ابحث عن باقة أو لعبة أو سعر..." data-i18n-ph="ph_search_price" class="support-input" style="padding: 9px 14px; font-size: 13px;">
+            </div>
+
             <div class="tabs-header" id="gameTabsHeader"></div>
 
             <div class="pricing-scroll-area" id="pricingContentArea"></div>
@@ -1182,6 +1188,13 @@
         let USD_FIXED_RATE = 50.0;
         let isOnline = true;
         let wheelConfig = { enabled: false, cooldownHours: 24, prizes: [] };
+        let hotDealsConfig = {
+            enabled: true,
+            ribbonEnabled: true,
+            ribbonText: "🔥 الأكثر مبيعاً وأحدث العروض متوفرة الآن — شحن فوري ومضمون",
+            defaultBadge: "الأكثر مبيعاً 🔥",
+            items: []
+        };
         let gamesMeta = {
             pubg: { ar: "ببجي (PUBG)", en: "PUBG Mobile" },
             freefire: { ar: "فري فاير (Free Fire)", en: "Free Fire" },
@@ -1216,6 +1229,7 @@
                     updateStatusUI();
                 }
                 if (cfg.usdRate) USD_FIXED_RATE = parseFloat(cfg.usdRate) || 50.0;
+                if (cfg.hotDeals && typeof cfg.hotDeals === 'object') hotDealsConfig = cfg.hotDeals;
                 if (cfg.gamesMeta && Object.keys(cfg.gamesMeta).length > 0) gamesMeta = cfg.gamesMeta;
                 if (cfg.games && Object.keys(cfg.games).length > 0) gamesData = cfg.games;
 
@@ -1326,16 +1340,38 @@
             }
         }
 
-        let currentActiveGame = 'pubg';
+        let currentActiveGame = 'hotdeals';
+
+        function updateHotDealsRibbonUI() {
+            const box = document.getElementById('hotDealsRibbonBox');
+            if (!box) return;
+            if (hotDealsConfig && hotDealsConfig.enabled && hotDealsConfig.ribbonEnabled && hotDealsConfig.ribbonText) {
+                box.textContent = hotDealsConfig.ribbonText;
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+            }
+        }
 
         function renderGameTabs() {
             const header = document.getElementById('gameTabsHeader');
             if (!header) return;
+            updateHotDealsRibbonUI();
             const keys = Object.keys(gamesMeta);
-            if (!keys.includes(currentActiveGame) && keys.length > 0) {
-                currentActiveGame = keys[0];
+            const hasHot = hotDealsConfig && hotDealsConfig.enabled;
+            if (!hasHot && currentActiveGame === 'hotdeals') {
+                currentActiveGame = keys[0] || 'pubg';
             }
             header.innerHTML = '';
+
+            if (hasHot) {
+                const hotBtn = document.createElement('button');
+                hotBtn.className = 'tab-btn' + (currentActiveGame === 'hotdeals' ? ' active' : '');
+                hotBtn.innerText = currentLang === 'en' ? '🔥 Top Deals' : '🔥 الأكثر مبيعاً / العروض';
+                hotBtn.onclick = () => switchGameTab('hotdeals', hotBtn);
+                header.appendChild(hotBtn);
+            }
+
             keys.forEach(gKey => {
                 const btn = document.createElement('button');
                 btn.className = 'tab-btn' + (gKey === currentActiveGame ? ' active' : '');
@@ -1345,12 +1381,107 @@
             });
         }
 
+        function filterPricingList() {
+            renderPricingItems(currentActiveGame);
+        }
+
         function renderPricingItems(gameKey) {
             const container = document.getElementById('pricingContentArea');
             const fragment = document.createDocumentFragment();
-            const items = gamesData[gameKey] || [];
             const isEn = (currentLang === 'en');
+            const q = (document.getElementById('priceSearchInput')?.value || '').trim().toLowerCase();
 
+            const hotMap = {};
+            (hotDealsConfig.items || []).forEach(h => {
+                hotMap[String(h.name || '').toLowerCase()] = h.tag || hotDealsConfig.defaultBadge || 'الأكثر مبيعاً 🔥';
+            });
+
+            if (q) {
+                const allMatches = [];
+                (hotDealsConfig.items || []).forEach(h => {
+                    const nAr = String(h.name || '').toLowerCase();
+                    const nEn = String(h.name_en || '').toLowerCase();
+                    if (nAr.includes(q) || nEn.includes(q) || String(h.egp).includes(q)) {
+                        allMatches.push({ ...h, sourceKey: 'hotdeals', badge: h.tag || hotDealsConfig.defaultBadge || '🔥' });
+                    }
+                });
+                Object.keys(gamesData || {}).forEach(gK => {
+                    (gamesData[gK] || []).forEach(it => {
+                        if (it.type === 'header') return;
+                        const nAr = String(it.name || '').toLowerCase();
+                        const nEn = String(it.name_en || '').toLowerCase();
+                        const gAr = String(gamesMeta[gK]?.ar || '').toLowerCase();
+                        const gEn = String(gamesMeta[gK]?.en || '').toLowerCase();
+                        if (nAr.includes(q) || nEn.includes(q) || gAr.includes(q) || gEn.includes(q) || String(it.egp).includes(q)) {
+                            allMatches.push({ ...it, sourceKey: gK, badge: it.badge || hotMap[nAr] || '' });
+                        }
+                    });
+                });
+
+                if (allMatches.length === 0) {
+                    container.innerHTML = `<div class="text-center text-slate-500 py-8 text-xs font-bold">${isEn ? 'No matching packages found' : 'لا توجد باقات مطابقة للبحث'}</div>`;
+                    return;
+                }
+
+                allMatches.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'price-row-item';
+                    const itemName = isEn ? (item.name_en || item.name) : item.name;
+                    const usdPrice = (item.egp / USD_FIXED_RATE).toFixed(2);
+                    const priceFormatted = isEn ? `$${usdPrice} / ${item.egp} EGP` : `${item.egp} ج / $${usdPrice}`;
+                    const btnLabel = isEn ? 'Add +' : 'إضافة +';
+                    const badgeHtml = item.badge ? `<span class="text-[10px] font-black text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 rounded-full mr-1">${item.badge}</span>` : '';
+
+                    row.innerHTML = `
+                        <div class="item-name">${itemName}${badgeHtml}</div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span class="item-price-tag">${priceFormatted}</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('${item.id}', '${item.sourceKey}')">
+                                <i class="fa-solid fa-plus"></i> ${btnLabel}
+                            </button>
+                        </div>
+                    `;
+                    fragment.appendChild(row);
+                });
+                container.innerHTML = '';
+                container.appendChild(fragment);
+                refreshCursorHoverTargets();
+                return;
+            }
+
+            if (gameKey === 'hotdeals') {
+                const hItems = hotDealsConfig.items || [];
+                if (!hItems.length) {
+                    container.innerHTML = `<div class="text-center text-slate-500 py-8 text-xs font-bold">${isEn ? 'No featured deals yet' : 'لا توجد عروض مضافة حالياً'}</div>`;
+                    return;
+                }
+                hItems.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'price-row-item';
+                    const itemName = isEn ? (item.name_en || item.name) : item.name;
+                    const usdPrice = (item.egp / USD_FIXED_RATE).toFixed(2);
+                    const priceFormatted = isEn ? `$${usdPrice} / ${item.egp} EGP` : `${item.egp} ج / $${usdPrice}`;
+                    const btnLabel = isEn ? 'Add +' : 'إضافة +';
+                    const tagText = item.tag || hotDealsConfig.defaultBadge || 'الأكثر مبيعاً 🔥';
+
+                    row.innerHTML = `
+                        <div class="item-name">${itemName} <span class="text-[10px] font-black text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 rounded-full mr-1">${tagText}</span></div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span class="item-price-tag">${priceFormatted}</span>
+                            <button class="add-to-cart-btn" onclick="addToCart('${item.id}', 'hotdeals')">
+                                <i class="fa-solid fa-plus"></i> ${btnLabel}
+                            </button>
+                        </div>
+                    `;
+                    fragment.appendChild(row);
+                });
+                container.innerHTML = '';
+                container.appendChild(fragment);
+                refreshCursorHoverTargets();
+                return;
+            }
+
+            const items = gamesData[gameKey] || [];
             items.forEach(item => {
                 if (item.type === 'header') {
                     const headerEl = document.createElement('div');
@@ -1365,9 +1496,11 @@
                     const usdPrice = (item.egp / USD_FIXED_RATE).toFixed(2);
                     const priceFormatted = isEn ? `$${usdPrice} / ${item.egp} EGP` : `${item.egp} ج / $${usdPrice}`;
                     const btnLabel = isEn ? 'Add +' : 'إضافة +';
+                    const badgeLabel = item.badge || hotMap[String(item.name || '').toLowerCase()] || '';
+                    const badgeHtml = badgeLabel ? `<span class="text-[10px] font-black text-amber-300 bg-amber-500/15 border border-amber-400/30 px-2 py-0.5 rounded-full mr-1">${badgeLabel}</span>` : '';
 
                     row.innerHTML = `
-                        <div class="item-name">${itemName}</div>
+                        <div class="item-name">${itemName}${badgeHtml}</div>
                         <div style="display: flex; align-items: center; gap: 8px;">
                             <span class="item-price-tag">${priceFormatted}</span>
                             <button class="add-to-cart-btn" onclick="addToCart('${item.id}', '${gameKey}')">
@@ -1405,7 +1538,8 @@
         }
         function addToCart(itemId, gameKey) {
             playSuccessSound();
-            const itemObj = (gamesData[gameKey] || []).find(i => i.id === itemId);
+            const pool = gameKey === 'hotdeals' ? (hotDealsConfig.items || []) : (gamesData[gameKey] || []);
+            const itemObj = pool.find(i => i.id === itemId);
             if (!itemObj) return;
             const existing = cart.find(i => i.id === itemId);
             if (existing) existing.qty += 1;
