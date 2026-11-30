@@ -278,9 +278,10 @@ function promosMenuKeyboard(cfg) {
   const codes = Object.keys(cfg.promoCodes || {});
   const rows = codes.slice(-15).reverse().map(code => {
     const info = cfg.promoCodes[code];
-    const statusIcon = info.used ? "🔴 مستخدم" : "🟢 متاح";
+    const statusLabel = info.used ? "🔴 مستخدم (اضغط لإتاحته)" : "🟢 متاح (اضغط لجعله مستخدماً)";
+    const pctText = info.discountPercent ? ` | خصم ${info.discountPercent}%` : "";
     return [
-      { text: `${code} (${info.prize}) — ${statusIcon}`, callback_data: `ptoggle:${code}` },
+      { text: `${code} (${info.prize}${pctText}) — ${statusLabel}`, callback_data: `ptoggle:${code}` },
       { text: "🗑️", callback_data: `pdel:${code}` }
     ];
   });
@@ -374,7 +375,11 @@ export default {
           });
         }
 
-        const discountPercent = parseInt(body.discountPercent) || 0;
+        let discountPercent = parseInt(body.discountPercent) || 0;
+        if (!discountPercent) {
+          const pctMatch = prize.match(/(\d+)\s*%/);
+          if (pctMatch) discountPercent = parseInt(pctMatch[1]) || 0;
+        }
         const code = "TAHAN-" + Math.floor(1000 + Math.random() * 9000);
 
         cfg.promoCodes[code] = {
