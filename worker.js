@@ -45,11 +45,41 @@ const DEFAULT_CONFIG = {
     ]
   },
   gamesMeta: {
-    pubg: { ar: "ببجي (PUBG)", en: "PUBG Mobile" },
-    freefire: { ar: "فري فاير (Free Fire)", en: "Free Fire" },
-    tiktok: { ar: "تيك توك (TikTok)", en: "TikTok" },
-    efootball: { ar: "بيس (eFootball)", en: "eFootball" },
-    roblox: { ar: "روبوكس (Roblox)", en: "Roblox" }
+    pubg: {
+      ar: "ببجي (PUBG)",
+      en: "PUBG Mobile",
+      image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
+      subtitle_ar: "شحن فوري بالـ ID والـ QR واشتراكات الرويال باس",
+      subtitle_en: "Instant ID & QR top-up + passes"
+    },
+    freefire: {
+      ar: "فري فاير (Free Fire)",
+      en: "Free Fire",
+      image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80",
+      subtitle_ar: "شحن جواهر ID والحساب والعضويات والدروبات",
+      subtitle_en: "Diamonds ID/login top-up, memberships & drops"
+    },
+    tiktok: {
+      ar: "تيك توك (TikTok)",
+      en: "TikTok",
+      image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80",
+      subtitle_ar: "شحن عملات تيك توك بأفضل سعر وتوصيل سريع",
+      subtitle_en: "Fast TikTok coins top-up at great rates"
+    },
+    efootball: {
+      ar: "بيس (eFootball)",
+      en: "eFootball",
+      image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80",
+      subtitle_ar: "كوينز eFootball الرسمية لشحن الفرق والباقات",
+      subtitle_en: "Official eFootball coins for squads & packs"
+    },
+    roblox: {
+      ar: "روبوكس (Roblox)",
+      en: "Roblox",
+      image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=900&q=80",
+      subtitle_ar: "شحن روبوكس مضمون وسريع لجميع الحسابات",
+      subtitle_en: "Fast and reliable Robux top-up"
+    }
   },
   games: {
     pubg: [
@@ -152,6 +182,31 @@ const DEFAULT_CONFIG = {
 
 function splitFields(str) {
   return String(str || "").split(/[,|،]/).map(s => s.trim()).filter(Boolean);
+}
+
+function buildWheelPrizeObj(parts) {
+  const label = parts[0] || "جائزة";
+  const chance = parseInt(parts[1]) || 10;
+  const isLose = /حظ\s*[أا]وفر|luck|lose|empty/i.test(label);
+
+  let discountPercent = 0;
+  if (!isLose) {
+    if (parts[2] !== undefined && parts[2] !== "" && !isNaN(parseFloat(parts[2]))) {
+      discountPercent = Math.max(0, Math.min(100, parseFloat(parts[2])));
+    } else {
+      const m = label.match(/(\d+(?:\.\d+)?)\s*%/);
+      if (m) discountPercent = Math.max(0, Math.min(100, parseFloat(m[1])));
+    }
+  }
+
+  const customerMsg = parts.slice(3).join(", ").trim();
+  return {
+    label,
+    chance,
+    discountPercent,
+    customerMsg,
+    isWin: !isLose
+  };
 }
 
 function getClientIp(request) {
@@ -351,6 +406,7 @@ function gamesMenuKeyboard(cfg) {
     }
     rows.push(row);
   }
+  rows.push([{ text: "🖼️ تعيين/تعديل صورة لعبة", callback_data: "ask_game_image" }]);
   rows.push([{ text: "🔥 إدارة الأكثر مبيعاً والعروض", callback_data: "menu_hotdeals" }]);
   rows.push([{ text: "➕ إضافة لعبة جديدة بالكامل", callback_data: "addnewgame" }]);
   rows.push([{ text: "🔙 رجوع للقائمة الرئيسية", callback_data: "back_main" }]);
@@ -363,29 +419,36 @@ function singleGameKeyboard(cfg, gKey) {
   list.forEach((item, idx) => {
     if (item.type === "header") {
       rows.push([
-        { text: `📂 [قسم] ${item.title}`, callback_data: `editcat:${gKey}:${idx}` },
-        { text: "⬆️", callback_data: `moveidx:${gKey}:${idx}:up` },
-        { text: "⬇️", callback_data: `moveidx:${gKey}:${idx}:down` },
-        { text: "🗑️", callback_data: `delidx:${gKey}:${idx}` }
+        { text: `📂 قسم: ${item.title}`, callback_data: `editcat:${gKey}:${idx}` },
+        { text: "حذف القسم 🗑️", callback_data: `delidx:${gKey}:${idx}` }
+      ]);
+      rows.push([
+        { text: "⬆️ لأعلى", callback_data: `moveidx:${gKey}:${idx}:up` },
+        { text: "⬇️ لأسفل", callback_data: `moveidx:${gKey}:${idx}:down` }
       ]);
     } else {
-      const badgeMark = item.badge ? ` [${item.badge}]` : "";
+      const badgeMark = item.badge ? ` (${item.badge})` : "";
       rows.push([
-        { text: `${item.name}${badgeMark} — ${item.egp} ج`, callback_data: `editidx:${gKey}:${idx}` },
+        { text: `${item.name}${badgeMark} — ${item.egp} ج`, callback_data: `editidx:${gKey}:${idx}` }
+      ]);
+      rows.push([
+        { text: "💰 السعر", callback_data: `editidx:${gKey}:${idx}` },
         { text: "✏️ الاسم", callback_data: `editname:${gKey}:${idx}` },
-        { text: "🔥", callback_data: `markhot:${gKey}:${idx}` },
-        { text: "⬆️", callback_data: `moveidx:${gKey}:${idx}:up` },
-        { text: "⬇️", callback_data: `moveidx:${gKey}:${idx}:down` },
-        { text: "🗑️", callback_data: `delidx:${gKey}:${idx}` }
+        { text: "🔥 مميز", callback_data: `markhot:${gKey}:${idx}` },
+        { text: "🗑️ حذف", callback_data: `delidx:${gKey}:${idx}` }
+      ]);
+      rows.push([
+        { text: "⬆️ لأعلى", callback_data: `moveidx:${gKey}:${idx}:up` },
+        { text: "⬇️ لأسفل", callback_data: `moveidx:${gKey}:${idx}:down` }
       ]);
     }
   });
   rows.push([
-    { text: "➕ إضافة باقة/سعر", callback_data: `additem:${gKey}` },
-    { text: "📂 إضافة كاتيجوري (قسم)", callback_data: `addcat:${gKey}` }
+    { text: "➕ إضافة باقة جديدة", callback_data: `additem:${gKey}` },
+    { text: "📂 إضافة قسم جديد", callback_data: `addcat:${gKey}` }
   ]);
   rows.push([{ text: "🗑️ حذف اللعبة بالكامل", callback_data: `delgame:${gKey}` }]);
-  rows.push([{ text: "🔙 رجوع للألعاب", callback_data: "menu_games" }]);
+  rows.push([{ text: "🔙 رجوع لقائمة الألعاب", callback_data: "menu_games" }]);
   return { inline_keyboard: rows };
 }
 
@@ -511,16 +574,18 @@ export default {
           });
         }
 
-        let discountPercent = parseInt(body.discountPercent) || 0;
+        let discountPercent = parseFloat(body.discountPercent) || 0;
         if (!discountPercent) {
-          const pctMatch = prize.match(/(\d+)\s*%/);
-          if (pctMatch) discountPercent = parseInt(pctMatch[1]) || 0;
+          const pctMatch = prize.match(/(\d+(?:\.\d+)?)\s*%/);
+          if (pctMatch) discountPercent = parseFloat(pctMatch[1]) || 0;
         }
+        const customerMsg = (body.customerMsg || "").trim();
         const code = "TAHAN-" + Math.floor(1000 + Math.random() * 9000);
 
         cfg.promoCodes[code] = {
           prize,
           discountPercent,
+          customerMsg,
           maxUses: 1,
           usesCount: 0,
           used: false,
@@ -545,7 +610,7 @@ export default {
           }
         });
 
-        return new Response(JSON.stringify({ ok: true, code, prize, discountPercent }), {
+        return new Response(JSON.stringify({ ok: true, code, prize, discountPercent, customerMsg }), {
           headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
         });
       } catch (e) {
@@ -912,14 +977,26 @@ export default {
           await env.STORE_KV.put(`state_${chatId}`, `wait_wedit:${idx}`);
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: ["✏️ أرسل تعديل الجائزة بالفاصلة:", "`الاسم, نسبة الظهور, نسبة الخصم %`", "مثال:", "`خصم 10%, 20, 10`"].join(NL),
+            text: [
+              "✏️ أرسل تعديل الجائزة بالفاصلة:",
+              "`الاسم على العجلة, نسبة الظهور, نسبة الخصم % (اختياري), رسالة للزبون (اختياري)`",
+              "أمثلة:",
+              "`خصم 50%, 15, 50, مبروك! كسبت خصم 50% على طلبك`",
+              "`35 شدة هدية, 10, 0, مبروك! تواصل معنا لاستلام 35 شدة هدية`"
+            ].join(NL),
             parse_mode: "Markdown"
           });
         } else if (data === "wadd") {
           await env.STORE_KV.put(`state_${chatId}`, "wait_wadd");
           await sendTg("sendMessage", {
             chat_id: chatId,
-            text: ["➕ أرسل الجائزة الجديدة بالفاصلة:", "`الاسم, نسبة الظهور, نسبة الخصم %`", "مثال:", "`خصم 15%, 15, 15`"].join(NL),
+            text: [
+              "➕ أرسل الجائزة الجديدة بالفاصلة:",
+              "`الاسم على العجلة, نسبة الظهور, نسبة الخصم % (اختياري), رسالة للزبون (اختياري)`",
+              "أمثلة:",
+              "`خصم 50%, 15, 50, مبروك! كسبت خصم 50% على طلبك`",
+              "`باقة مميزة, 10, 0, مبروك! لك هدية مميزة عند الشحن`"
+            ].join(NL),
             parse_mode: "Markdown"
           });
         } else if (data === "menu_promos") {
@@ -1018,6 +1095,27 @@ export default {
             text: ["🎮 **إدارة الألعاب والأسعار**", "اختر اللعبة لتعديلها أو أضف لعبة جديدة بالكامل:"].join(NL),
             parse_mode: "Markdown",
             reply_markup: gamesMenuKeyboard(cfg)
+          });
+        } else if (data === "ask_game_image") {
+          const gRows = Object.keys(cfg.gamesMeta || {}).map(gk => ([
+            { text: `🖼️ صورة: ${cfg.gamesMeta[gk]?.ar || gk}`, callback_data: `setgimg:${gk}` }
+          ]));
+          gRows.push([{ text: "🔙 رجوع للألعاب", callback_data: "menu_games" }]);
+          await sendTg("editMessageText", {
+            chat_id: chatId,
+            message_id: msgId,
+            text: "🖼️ **اختر اللعبة التي تريد تعيين أو تغيير صورتها في الموقع:**",
+            parse_mode: "Markdown",
+            reply_markup: { inline_keyboard: gRows }
+          });
+        } else if (data.startsWith("setgimg:")) {
+          const gKey = data.split(":")[1];
+          const gAr = cfg.gamesMeta[gKey]?.ar || gKey;
+          await env.STORE_KV.put(`state_${chatId}`, `wait_game_img:${gKey}`);
+          await sendTg("sendMessage", {
+            chat_id: chatId,
+            text: `🖼️ أرسل الآن صورة غلاف لعبة **${gAr}** (أرسل صورة مباشرة أو رابط صورة HTTPS):`,
+            parse_mode: "Markdown"
           });
         } else if (data === "addnewgame") {
           await env.STORE_KV.put(`state_${chatId}`, "wait_newgame");
@@ -1258,27 +1356,15 @@ export default {
             const idx = parseInt(state.split(":")[1]);
             const parts = splitFields(text);
             if (parts.length >= 2 && cfg.wheel.prizes[idx]) {
-              const isLose = /حظ\s*[أا]وفر|luck|lose|empty/i.test(parts[0]);
-              cfg.wheel.prizes[idx] = {
-                label: parts[0],
-                chance: parseInt(parts[1]) || 10,
-                discountPercent: isLose ? 0 : (parseInt(parts[2]) || 0),
-                isWin: !isLose
-              };
+              cfg.wheel.prizes[idx] = buildWheelPrizeObj(parts);
               await saveConfig(env, cfg);
               await env.STORE_KV.delete(`state_${chatId}`);
-              await sendTg("sendMessage", { chat_id: chatId, text: "✅ تم تعديل جائزة العجلة!", reply_markup: wheelMenuKeyboard(cfg) });
+              await sendTg("sendMessage", { chat_id: chatId, text: "✅ تم تعديل جائزة العجلة والخصم/الرسالة!", reply_markup: wheelMenuKeyboard(cfg) });
             }
           } else if (state === "wait_wadd") {
             const parts = splitFields(text);
             if (parts.length >= 2) {
-              const isLose = /حظ\s*[أا]وفر|luck|lose|empty/i.test(parts[0]);
-              cfg.wheel.prizes.push({
-                label: parts[0],
-                chance: parseInt(parts[1]) || 10,
-                discountPercent: isLose ? 0 : (parseInt(parts[2]) || 0),
-                isWin: !isLose
-              });
+              cfg.wheel.prizes.push(buildWheelPrizeObj(parts));
               await saveConfig(env, cfg);
               await env.STORE_KV.delete(`state_${chatId}`);
               await sendTg("sendMessage", { chat_id: chatId, text: "✅ تمت إضافة الجائزة للعجلة!", reply_markup: wheelMenuKeyboard(cfg) });
@@ -1322,6 +1408,25 @@ export default {
               await saveConfig(env, cfg);
               await env.STORE_KV.delete(`state_${chatId}`);
               await sendTg("sendMessage", { chat_id: chatId, text: `🎲 تم توليد الكود العشوائي: \`${code}\` (خصم ${pct}%)`, parse_mode: "Markdown", reply_markup: promosMenuKeyboard(cfg) });
+            }
+          } else if (state.startsWith("wait_game_img:")) {
+            const gKey = state.split(":")[1];
+            if (cfg.gamesMeta[gKey]) {
+              if (msg.photo) {
+                const fileId = msg.photo[msg.photo.length - 1].file_id;
+                const fileRes = await fetch(`${TG_API}/getFile?file_id=${fileId}`).then(r => r.json());
+                if (fileRes.ok) {
+                  cfg.gamesMeta[gKey].image = `https://api.telegram.org/file/bot${BOT_TOKEN}/${fileRes.result.file_path}`;
+                  await saveConfig(env, cfg);
+                  await env.STORE_KV.delete(`state_${chatId}`);
+                  await sendTg("sendMessage", { chat_id: chatId, text: `✅ تم تحديث صورة لعبة **${cfg.gamesMeta[gKey].ar}** بنجاح!`, parse_mode: "Markdown", reply_markup: gamesMenuKeyboard(cfg) });
+                }
+              } else if (text.startsWith("http")) {
+                cfg.gamesMeta[gKey].image = text;
+                await saveConfig(env, cfg);
+                await env.STORE_KV.delete(`state_${chatId}`);
+                await sendTg("sendMessage", { chat_id: chatId, text: `✅ تم تحديث رابط صورة لعبة **${cfg.gamesMeta[gKey].ar}** بنجاح!`, parse_mode: "Markdown", reply_markup: gamesMenuKeyboard(cfg) });
+              }
             }
           } else if (state === "wait_newgame") {
             const parts = splitFields(text);
