@@ -469,6 +469,44 @@
         .tab-btn { padding: 7px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #94a3b8; white-space: nowrap; }
         .tab-btn.active { background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); border-color: transparent; color: #0b1120; font-weight: 900; }
 
+        .game-banner-card {
+            position: relative;
+            height: 112px;
+            border-radius: 22px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+            flex-shrink: 0;
+        }
+        .game-banner-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.62) saturate(1.2);
+        }
+        .game-banner-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(8, 10, 31, 0.88) 0%, rgba(8, 10, 31, 0.45) 60%, rgba(8, 10, 31, 0.25) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 12px 16px;
+            text-align: inherit;
+        }
+        .game-banner-title {
+            font-size: 16px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+        }
+        .game-banner-sub {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin-top: 2px;
+        }
         .pricing-scroll-area { overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 10px; }
         .section-header-pill { font-size: 13px; font-weight: 800; color: var(--accent-primary); background: rgba(255, 255, 255, 0.06); border: 1px solid var(--glow-color-1); padding: 6px 14px; border-radius: 999px; margin: 6px 0 2px; display: flex; align-items: center; gap: 6px; }
         .price-row-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; }
@@ -902,6 +940,14 @@
 
             <div class="tabs-header" id="gameTabsHeader"></div>
 
+            <div id="gameBannerBox" class="game-banner-card hidden">
+                <img id="gameBannerImg" src="" alt="Game Banner">
+                <div class="game-banner-overlay">
+                    <div id="gameBannerTitle" class="game-banner-title"></div>
+                    <div id="gameBannerSub" class="game-banner-sub"></div>
+                </div>
+            </div>
+
             <div class="pricing-scroll-area" id="pricingContentArea"></div>
         </div>
     </div>
@@ -1196,11 +1242,41 @@
             items: []
         };
         let gamesMeta = {
-            pubg: { ar: "ببجي (PUBG)", en: "PUBG Mobile" },
-            freefire: { ar: "فري فاير (Free Fire)", en: "Free Fire" },
-            tiktok: { ar: "تيك توك (TikTok)", en: "TikTok" },
-            efootball: { ar: "بيس (eFootball)", en: "eFootball" },
-            roblox: { ar: "روبوكس (Roblox)", en: "Roblox" }
+            pubg: {
+                ar: "ببجي (PUBG)",
+                en: "PUBG Mobile",
+                image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
+                subtitle_ar: "شحن فوري بالـ ID والـ QR واشتراكات الرويال باس",
+                subtitle_en: "Instant ID & QR top-up + passes"
+            },
+            freefire: {
+                ar: "فري فاير (Free Fire)",
+                en: "Free Fire",
+                image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80",
+                subtitle_ar: "شحن جواهر ID والحساب والعضويات والدروبات",
+                subtitle_en: "Diamonds ID/login top-up, memberships & drops"
+            },
+            tiktok: {
+                ar: "تيك توك (TikTok)",
+                en: "TikTok",
+                image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80",
+                subtitle_ar: "شحن عملات تيك توك بأفضل سعر وتوصيل سريع",
+                subtitle_en: "Fast TikTok coins top-up at great rates"
+            },
+            efootball: {
+                ar: "بيس (eFootball)",
+                en: "eFootball",
+                image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80",
+                subtitle_ar: "كوينز eFootball الرسمية لشحن الفرق والباقات",
+                subtitle_en: "Official eFootball coins for squads & packs"
+            },
+            roblox: {
+                ar: "روبوكس (Roblox)",
+                en: "Roblox",
+                image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=900&q=80",
+                subtitle_ar: "شحن روبوكس مضمون وسريع لجميع الحسابات",
+                subtitle_en: "Fast and reliable Robux top-up"
+            }
         };
         let gamesData = {
             pubg: [
@@ -1385,11 +1461,46 @@
             renderPricingItems(currentActiveGame);
         }
 
+        function updateGameBannerUI(gameKey, isSearchActive) {
+            const bannerBox = document.getElementById('gameBannerBox');
+            const bannerImg = document.getElementById('gameBannerImg');
+            const bannerTitle = document.getElementById('gameBannerTitle');
+            const bannerSub = document.getElementById('gameBannerSub');
+            if (!bannerBox || !bannerImg || !bannerTitle || !bannerSub) return;
+
+            if (isSearchActive) {
+                bannerBox.classList.add('hidden');
+                return;
+            }
+
+            const isEn = (currentLang === 'en');
+            if (gameKey === 'hotdeals') {
+                bannerImg.src = 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=900&q=80';
+                bannerTitle.innerText = isEn ? '🔥 Featured & Best Sellers' : '🔥 الأكثر مبيعاً وأحدث العروض';
+                bannerSub.innerText = hotDealsConfig.ribbonText || (isEn ? 'Top requested packages right now' : 'الباقات الأكثر طلباً والعروض المميزة حالياً');
+                bannerBox.classList.remove('hidden');
+                return;
+            }
+
+            const meta = gamesMeta[gameKey];
+            if (meta && meta.image) {
+                bannerImg.src = meta.image;
+                bannerTitle.innerText = isEn ? (meta.en || gameKey) : (meta.ar || gameKey);
+                bannerSub.innerText = isEn
+                    ? (meta.subtitle_en || 'Select your package and add to cart')
+                    : (meta.subtitle_ar || 'اختر الباقة المناسبة وأضفها إلى السلة مباشرة');
+                bannerBox.classList.remove('hidden');
+            } else {
+                bannerBox.classList.add('hidden');
+            }
+        }
+
         function renderPricingItems(gameKey) {
             const container = document.getElementById('pricingContentArea');
             const fragment = document.createDocumentFragment();
             const isEn = (currentLang === 'en');
             const q = (document.getElementById('priceSearchInput')?.value || '').trim().toLowerCase();
+            updateGameBannerUI(gameKey, Boolean(q));
 
             const hotMap = {};
             (hotDealsConfig.items || []).forEach(h => {
@@ -1798,14 +1909,19 @@ ${idx + 1}. [${gameName}] - ${displayName} (×${item.qty}) = ${itemTotal} ج`;
                     const res = await fetch('/api/wheel-win', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ prize: wonPrize.label, discountPercent: wonPrize.discountPercent || 0 })
+                        body: JSON.stringify({
+                            prize: wonPrize.label,
+                            discountPercent: wonPrize.discountPercent || 0,
+                            customerMsg: wonPrize.customerMsg || ''
+                        })
                     });
                     const data = await res.json();
                     if (data.ok && data.code) {
+                        const extraNote = data.customerMsg ? `<div class="text-xs text-emerald-300 mt-1 font-bold">${data.customerMsg}</div>` : '';
                         document.getElementById('wheelResultText').innerHTML =
                             currentLang === 'ar'
-                            ? `🎉 مبروك! كسبت: <b>${wonPrize.label}</b><br>البروموكود: <span class="text-sky-400 select-all">${data.code}</span> <button onclick="copyToClipboard('${data.code}','البروموكود','Promo Code')" class="underline text-xs mr-1">نسخ</button>`
-                            : `🎉 Congrats! You won: <b>${wonPrize.label}</b><br>Code: <span class="text-sky-400 select-all">${data.code}</span>`;
+                            ? `🎉 مبروك! كسبت: <b>${data.label || data.prize}</b>${extraNote}<div class="mt-1">البروموكود: <span class="text-sky-400 select-all">${data.code}</span> <button onclick="copyToClipboard('${data.code}','البروموكود','Promo Code')" class="underline text-xs mr-1">نسخ</button></div>`
+                            : `🎉 Congrats! You won: <b>${data.prize}</b>${extraNote}<div class="mt-1">Code: <span class="text-sky-400 select-all">${data.code}</span></div>`;
                     }
                 } catch (e) {}
             }, 4100);
