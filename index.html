@@ -1305,7 +1305,7 @@
                     document.getElementById('avatarPreview').src = cfg.avatar;
                     const fav = document.getElementById('siteFavicon');
                     const touch = document.getElementById('appleTouchIcon');
-                    if (fav && cfg.avatar.startsWith('http')) {
+                    if (fav && (cfg.avatar.startsWith('http') || cfg.avatar.startsWith('data:'))) {
                         fav.type = 'image/jpeg';
                         fav.href = cfg.avatar;
                     }
