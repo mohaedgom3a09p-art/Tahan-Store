@@ -219,33 +219,98 @@ function getClientIp(request) {
   );
 }
 
+function mergeConfigDefaults(parsed) {
+  let changed = false;
+  if (!parsed || typeof parsed !== "object") {
+    return { cfg: JSON.parse(JSON.stringify(DEFAULT_CONFIG)), changed: true };
+  }
+  if (!Array.isArray(parsed.bannedIps)) { parsed.bannedIps = []; changed = true; }
+  if (typeof parsed.notifyVisitors !== "boolean") { parsed.notifyVisitors = true; changed = true; }
+  if (!parsed.promoCodes || typeof parsed.promoCodes !== "object") { parsed.promoCodes = {}; changed = true; }
+  if (!parsed.ticker || typeof parsed.ticker !== "object") { parsed.ticker = JSON.parse(JSON.stringify(DEFAULT_CONFIG.ticker)); changed = true; }
+  if (!parsed.contest || typeof parsed.contest !== "object") { parsed.contest = JSON.parse(JSON.stringify(DEFAULT_CONFIG.contest)); changed = true; }
+  if (!parsed.wheel || typeof parsed.wheel !== "object") { parsed.wheel = JSON.parse(JSON.stringify(DEFAULT_CONFIG.wheel)); changed = true; }
+  if (!Array.isArray(parsed.wheel.prizes) || parsed.wheel.prizes.length < 2) {
+    parsed.wheel.prizes = JSON.parse(JSON.stringify(DEFAULT_CONFIG.wheel.prizes));
+    changed = true;
+  }
+  if (!parsed.gamesMeta || typeof parsed.gamesMeta !== "object") {
+    parsed.gamesMeta = JSON.parse(JSON.stringify(DEFAULT_CONFIG.gamesMeta));
+    changed = true;
+  } else {
+    Object.keys(DEFAULT_CONFIG.gamesMeta).forEach(gk => {
+      if (!parsed.gamesMeta[gk]) {
+        parsed.gamesMeta[gk] = JSON.parse(JSON.stringify(DEFAULT_CONFIG.gamesMeta[gk]));
+        changed = true;
+      } else {
+        const defM = DEFAULT_CONFIG.gamesMeta[gk];
+        if (!parsed.gamesMeta[gk].image && defM.image) { parsed.gamesMeta[gk].image = defM.image; changed = true; }
+        if (!parsed.gamesMeta[gk].subtitle_ar && defM.subtitle_ar) { parsed.gamesMeta[gk].subtitle_ar = defM.subtitle_ar; changed = true; }
+        if (!parsed.gamesMeta[gk].subtitle_en && defM.subtitle_en) { parsed.gamesMeta[gk].subtitle_en = defM.subtitle_en; changed = true; }
+      }
+    });
+  }
+  if (!parsed.games || typeof parsed.games !== "object" || Object.keys(parsed.games).length === 0) {
+    parsed.games = JSON.parse(JSON.stringify(DEFAULT_CONFIG.games));
+    changed = true;
+  } else {
+    Object.keys(DEFAULT_CONFIG.games).forEach(gk => {
+      if (!Array.isArray(parsed.games[gk]) || parsed.games[gk].length === 0) {
+        parsed.games[gk] = JSON.parse(JSON.stringify(DEFAULT_CONFIG.games[gk]));
+        changed = true;
+      }
+    });
+  }
+  if (!parsed.hotDeals || typeof parsed.hotDeals !== "object") {
+    parsed.hotDeals = JSON.parse(JSON.stringify(DEFAULT_CONFIG.hotDeals));
+    changed = true;
+  }
+  if (!Array.isArray(parsed.hotDeals.items)) { parsed.hotDeals.items = []; changed = true; }
+  if (typeof parsed.hotDeals.enabled !== "boolean") { parsed.hotDeals.enabled = true; changed = true; }
+  if (typeof parsed.hotDeals.ribbonEnabled !== "boolean") { parsed.hotDeals.ribbonEnabled = true; changed = true; }
+  if (!parsed.hotDeals.ribbonText) { parsed.hotDeals.ribbonText = DEFAULT_CONFIG.hotDeals.ribbonText; changed = true; }
+  if (!parsed.hotDeals.defaultBadge) { parsed.hotDeals.defaultBadge = DEFAULT_CONFIG.hotDeals.defaultBadge; changed = true; }
+  return { cfg: parsed, changed };
+}
+
 async function getConfig(env) {
   let raw = await env.STORE_KV.get("site_config");
   if (!raw) {
-    await env.STORE_KV.put("site_config", JSON.stringify(DEFAULT_CONFIG));
-    return JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    const fresh = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    await env.STORE_KV.put("site_config", JSON.stringify(fresh));
+    return fresh;
   }
-  const parsed = JSON.parse(raw);
-  if (!Array.isArray(parsed.bannedIps)) parsed.bannedIps = [];
-  if (typeof parsed.notifyVisitors !== "boolean") parsed.notifyVisitors = true;
-  if (!parsed.promoCodes || typeof parsed.promoCodes !== "object") parsed.promoCodes = {};
-  if (!parsed.gamesMeta || typeof parsed.gamesMeta !== "object") parsed.gamesMeta = DEFAULT_CONFIG.gamesMeta;
-  if (!parsed.games || Object.keys(parsed.games).length === 0) {
-    parsed.games = DEFAULT_CONFIG.games;
+  const { cfg, changed } = mergeConfigDefaults(JSON.parse(raw));
+  if (changed) {
+    await env.STORE_KV.put("site_config", JSON.stringify(cfg));
   }
-  if (!parsed.hotDeals || typeof parsed.hotDeals !== "object") {
-    parsed.hotDeals = DEFAULT_CONFIG.hotDeals;
-  }
-  if (!Array.isArray(parsed.hotDeals.items)) parsed.hotDeals.items = [];
-  if (typeof parsed.hotDeals.enabled !== "boolean") parsed.hotDeals.enabled = true;
-  if (typeof parsed.hotDeals.ribbonEnabled !== "boolean") parsed.hotDeals.ribbonEnabled = true;
-  if (!parsed.hotDeals.ribbonText) parsed.hotDeals.ribbonText = DEFAULT_CONFIG.hotDeals.ribbonText;
-  if (!parsed.hotDeals.defaultBadge) parsed.hotDeals.defaultBadge = DEFAULT_CONFIG.hotDeals.defaultBadge;
-  return parsed;
+  return cfg;
 }
 
 async function saveConfig(env, cfg) {
   await env.STORE_KV.put("site_config", JSON.stringify(cfg));
+}
+
+async function tgFileToDataUrl(fileId) {
+  try {
+    const fileRes = await fetch(`${TG_API}/getFile?file_id=${fileId}`).then(r => r.json());
+    if (!fileRes.ok || !fileRes.result?.file_path) return null;
+    const fileUrl = `https://api.telegram.org/file/bot${BOT_TOKEN}/${fileRes.result.file_path}`;
+    const imgRes = await fetch(fileUrl);
+    if (!imgRes.ok) return fileUrl;
+    const contentType = imgRes.headers.get("content-type") || "image/jpeg";
+    const buf = await imgRes.arrayBuffer();
+    if (buf.byteLength > 2 * 1024 * 1024) return fileUrl;
+    const bytes = new Uint8Array(buf);
+    let binary = "";
+    const chunkSize = 0x8000;
+    for (let i = 0; i < bytes.length; i += chunkSize) {
+      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+    }
+    return `data:${contentType};base64,${btoa(binary)}`;
+  } catch (e) {
+    return null;
+  }
 }
 
 async function sendTg(method, payload) {
@@ -361,6 +426,10 @@ function mainAdminKeyboard(cfg) {
       [
         { text: cfg.notifyVisitors ? "👁️ إشعار الزوار: مفعل" : "👁️ إشعار الزوار: متوقف", callback_data: "toggle_notify" },
         { text: `🚫 الحظر (${cfg.bannedIps.length})`, callback_data: "menu_bans" }
+      ],
+      [
+        { text: "🔄 تحديث / مزامنة البيانات", callback_data: "sync_config" },
+        { text: "♻️ استعادة الأسعار الافتراضية", callback_data: "confirm_reset_prices" }
       ]
     ]
   };
@@ -772,6 +841,53 @@ export default {
 
         if (data === "noop") {
           await sendTg("answerCallbackQuery", { callback_query_id: cb.id });
+          return new Response("OK");
+        }
+
+        if (data === "sync_config") {
+          const { cfg: synced } = mergeConfigDefaults(cfg);
+          await saveConfig(env, synced);
+          await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: "✅ تمت مزامنة وتحديث هيكل البيانات بنجاح!", show_alert: true });
+          await sendTg("editMessageText", {
+            chat_id: chatId,
+            message_id: msgId,
+            text: ["✅ **تمت مزامنة وتحديث بيانات المتجر بنجاح!**", "تم استكمال أي حقول أو صور أو ألعاب ناقصة مع الحفاظ على تعديلاتك."].join(NL),
+            parse_mode: "Markdown",
+            reply_markup: mainAdminKeyboard(synced)
+          });
+          return new Response("OK");
+        }
+
+        if (data === "confirm_reset_prices") {
+          await sendTg("editMessageText", {
+            chat_id: chatId,
+            message_id: msgId,
+            text: "⚠️ **هل تريد استعادة قائمة الألعاب والأسعار وصورها الافتراضية؟**\n(سيتم الحفاظ على البروموكود والمحظورين وإعداداتك الأخرى)",
+            parse_mode: "Markdown",
+            reply_markup: {
+              inline_keyboard: [
+                [{ text: "✅ نعم، استعادة الأسعار الافتراضية", callback_data: "do_reset_prices" }],
+                [{ text: "❌ إلغاء ورجوع", callback_data: "back_main" }]
+              ]
+            }
+          });
+          await sendTg("answerCallbackQuery", { callback_query_id: cb.id });
+          return new Response("OK");
+        }
+
+        if (data === "do_reset_prices") {
+          cfg.gamesMeta = JSON.parse(JSON.stringify(DEFAULT_CONFIG.gamesMeta));
+          cfg.games = JSON.parse(JSON.stringify(DEFAULT_CONFIG.games));
+          cfg.hotDeals = JSON.parse(JSON.stringify(DEFAULT_CONFIG.hotDeals));
+          await saveConfig(env, cfg);
+          await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: "✅ تمت استعادة الأسعار الافتراضية!", show_alert: true });
+          await sendTg("editMessageText", {
+            chat_id: chatId,
+            message_id: msgId,
+            text: ["✅ **تمت استعادة قائمة الألعاب والأسعار الافتراضية بنجاح!**", "حدّث صفحة الموقع الآن لمشاهدة الأسعار والصور الجديدة."].join(NL),
+            parse_mode: "Markdown",
+            reply_markup: mainAdminKeyboard(cfg)
+          });
           return new Response("OK");
         }
 
@@ -1323,12 +1439,12 @@ export default {
           } else if (state === "wait_avatar") {
             if (msg.photo) {
               const fileId = msg.photo[msg.photo.length - 1].file_id;
-              const fileRes = await fetch(`${TG_API}/getFile?file_id=${fileId}`).then(r => r.json());
-              if (fileRes.ok) {
-                cfg.avatar = `https://api.telegram.org/file/bot${BOT_TOKEN}/${fileRes.result.file_path}`;
+              const dataUrl = await tgFileToDataUrl(fileId);
+              if (dataUrl) {
+                cfg.avatar = dataUrl;
                 await saveConfig(env, cfg);
                 await env.STORE_KV.delete(`state_${chatId}`);
-                await sendTg("sendMessage", { chat_id: chatId, text: "✅ تم تحديث الصورة الشخصية في الموقع!", reply_markup: mainAdminKeyboard(cfg) });
+                await sendTg("sendMessage", { chat_id: chatId, text: "✅ تم حفظ الصورة الشخصية وتحديثها في الموقع نهائياً!", reply_markup: mainAdminKeyboard(cfg) });
               }
             } else if (text.startsWith("http")) {
               cfg.avatar = text;
@@ -1414,12 +1530,12 @@ export default {
             if (cfg.gamesMeta[gKey]) {
               if (msg.photo) {
                 const fileId = msg.photo[msg.photo.length - 1].file_id;
-                const fileRes = await fetch(`${TG_API}/getFile?file_id=${fileId}`).then(r => r.json());
-                if (fileRes.ok) {
-                  cfg.gamesMeta[gKey].image = `https://api.telegram.org/file/bot${BOT_TOKEN}/${fileRes.result.file_path}`;
+                const dataUrl = await tgFileToDataUrl(fileId);
+                if (dataUrl) {
+                  cfg.gamesMeta[gKey].image = dataUrl;
                   await saveConfig(env, cfg);
                   await env.STORE_KV.delete(`state_${chatId}`);
-                  await sendTg("sendMessage", { chat_id: chatId, text: `✅ تم تحديث صورة لعبة **${cfg.gamesMeta[gKey].ar}** بنجاح!`, parse_mode: "Markdown", reply_markup: gamesMenuKeyboard(cfg) });
+                  await sendTg("sendMessage", { chat_id: chatId, text: `✅ تم حفظ صورة لعبة **${cfg.gamesMeta[gKey].ar}** وتحديثها في الموقع نهائياً!`, parse_mode: "Markdown", reply_markup: gamesMenuKeyboard(cfg) });
                 }
               } else if (text.startsWith("http")) {
                 cfg.gamesMeta[gKey].image = text;
