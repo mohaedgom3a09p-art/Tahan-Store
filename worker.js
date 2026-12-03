@@ -26,11 +26,7 @@ const DEFAULT_CONFIG = {
     ribbonEnabled: true,
     ribbonText: "🔥 الأكثر مبيعاً وأحدث العروض متوفرة الآن — شحن فوري ومضمون",
     defaultBadge: "الأكثر مبيعاً 🔥",
-    items: [
-      { id: "hot_p660", gameKey: "pubg", name: "660 شدة", name_en: "660 UC", egp: 490, tag: "الأكثر مبيعاً 🔥" },
-      { id: "hot_ff583", gameKey: "freefire", name: "583 جوهرة", name_en: "583 Diamonds", egp: 275, tag: "أحدث عرض ✨" },
-      { id: "hot_tt1000", gameKey: "tiktok", name: "1000 عملة", name_en: "1000 Coins", egp: 580, tag: "الأكثر مبيعاً 🔥" }
-    ]
+    items: []
   },
   wheel: {
     enabled: false,
@@ -44,140 +40,8 @@ const DEFAULT_CONFIG = {
       { label: "جائزة كبرى", chance: 5, discountPercent: 20, isWin: true }
     ]
   },
-  gamesMeta: {
-    pubg: {
-      ar: "ببجي (PUBG)",
-      en: "PUBG Mobile",
-      image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
-      subtitle_ar: "شحن فوري بالـ ID والـ QR واشتراكات الرويال باس",
-      subtitle_en: "Instant ID & QR top-up + passes"
-    },
-    freefire: {
-      ar: "فري فاير (Free Fire)",
-      en: "Free Fire",
-      image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80",
-      subtitle_ar: "شحن جواهر ID والحساب والعضويات والدروبات",
-      subtitle_en: "Diamonds ID/login top-up, memberships & drops"
-    },
-    tiktok: {
-      ar: "تيك توك (TikTok)",
-      en: "TikTok",
-      image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80",
-      subtitle_ar: "شحن عملات تيك توك بأفضل سعر وتوصيل سريع",
-      subtitle_en: "Fast TikTok coins top-up at great rates"
-    },
-    efootball: {
-      ar: "بيس (eFootball)",
-      en: "eFootball",
-      image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80",
-      subtitle_ar: "كوينز eFootball الرسمية لشحن الفرق والباقات",
-      subtitle_en: "Official eFootball coins for squads & packs"
-    },
-    roblox: {
-      ar: "روبوكس (Roblox)",
-      en: "Roblox",
-      image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=900&q=80",
-      subtitle_ar: "شحن روبوكس مضمون وسريع لجميع الحسابات",
-      subtitle_en: "Fast and reliable Robux top-up"
-    }
-  },
-  games: {
-    pubg: [
-      { id: "h_p1", type: "header", title: "أسعار PUBG ID", title_en: "PUBG Mobile ID Prices" },
-      { id: "p35", name: "35 شدة", name_en: "35 UC", egp: 35 },
-      { id: "p60", name: "60 شدة", name_en: "60 UC", egp: 60 },
-      { id: "p325", name: "325 شدة", name_en: "325 UC", egp: 250 },
-      { id: "p385", name: "385 شدة", name_en: "385 UC", egp: 310 },
-      { id: "p660", name: "660 شدة", name_en: "660 UC", egp: 490 },
-      { id: "p720", name: "720 شدة", name_en: "720 UC", egp: 540 },
-      { id: "p1800", name: "1800 شدة", name_en: "1800 UC", egp: 1200 },
-      { id: "p3850", name: "3850 شدة", name_en: "3850 UC", egp: 2400 },
-      { id: "p8100", name: "8100 شدة", name_en: "8100 UC", egp: 4500 },
-      { id: "p16200", name: "16200 شدة", name_en: "16200 UC", egp: 9000 },
-      { id: "h_p2", type: "header", title: "أسعار PUBG QR", title_en: "PUBG Mobile QR Prices" },
-      { id: "pq60", name: "60 شدة (QR)", name_en: "60 UC (QR)", egp: 60 },
-      { id: "pq230", name: "230 شدة (QR)", name_en: "230 UC (QR)", egp: 230 },
-      { id: "pq385", name: "385 شدة (QR)", name_en: "385 UC (QR)", egp: 290 },
-      { id: "pq650", name: "650 شدة (QR)", name_en: "650 UC (QR)", egp: 450 },
-      { id: "pq710", name: "710 شدة (QR)", name_en: "710 UC (QR)", egp: 500 },
-      { id: "pq1100", name: "1100 شدة (QR)", name_en: "1100 UC (QR)", egp: 1100 },
-      { id: "pq2150", name: "2150 شدة (QR)", name_en: "2150 UC (QR)", egp: 2150 },
-      { id: "pq4300", name: "4300 شدة (QR)", name_en: "4300 UC (QR)", egp: 4300 },
-      { id: "pq16200", name: "16200 شدة (QR)", name_en: "16200 UC (QR)", egp: 8500 },
-      { id: "h_p3", type: "header", title: "عروض الازدهار والاشتراكات", title_en: "Subscriptions & Passes" },
-      { id: "psub1", name: "الانضمام الأول", name_en: "First Join", egp: 60 },
-      { id: "psub2", name: "الانضمام الثاني", name_en: "Second Join", egp: 160 },
-      { id: "psub3", name: "الانضمام الثالث", name_en: "Third Join", egp: 255 },
-      { id: "pprm", name: "برايم عادي", name_en: "Prime", egp: 70 },
-      { id: "pprmplus", name: "برايم بلس", name_en: "Prime Plus", egp: 480 }
-    ],
-    freefire: [
-      { id: "h_ff1", type: "header", title: "أسعار شحن Free Fire بالأيدي (ID)", title_en: "Free Fire ID Top-up" },
-      { id: "ff110", name: "110 جوهرة", name_en: "110 Diamonds", egp: 60 },
-      { id: "ff231", name: "231 جوهرة", name_en: "231 Diamonds", egp: 120 },
-      { id: "ff341", name: "341 جوهرة", name_en: "341 Diamonds", egp: 165 },
-      { id: "ff462", name: "462 جوهرة", name_en: "462 Diamonds", egp: 220 },
-      { id: "ff583", name: "583 جوهرة", name_en: "583 Diamonds", egp: 275 },
-      { id: "ff1045", name: "1045 جوهرة", name_en: "1045 Diamonds", egp: 470 },
-      { id: "ff1188", name: "1188 جوهرة", name_en: "1188 Diamonds", egp: 530 },
-      { id: "ff2002", name: "2002 جوهرة", name_en: "2002 Diamonds", egp: 900 },
-      { id: "ff3003", name: "3003 جوهرة", name_en: "3003 Diamonds", egp: 1300 },
-      { id: "ff4070", name: "4070 جوهرة", name_en: "4070 Diamonds", egp: 1800 },
-      { id: "ff5071", name: "5071 جوهرة", name_en: "5071 Diamonds", egp: 2450 },
-      { id: "ff10021", name: "10021 جوهرة", name_en: "10021 Diamonds", egp: 4300 },
-      { id: "h_ff2", type: "header", title: "أسعار فري فاير (حساب)", title_en: "Free Fire Account Login" },
-      { id: "ffacc110", name: "110 جوهرة (حساب)", name_en: "110 Diamonds (Login)", egp: 60 },
-      { id: "ffacc310", name: "310 جوهرة (حساب)", name_en: "310 Diamonds (Login)", egp: 145 },
-      { id: "ffacc520", name: "520 جوهرة (حساب)", name_en: "520 Diamonds (Login)", egp: 210 },
-      { id: "ffacc1060", name: "1060 جوهرة (حساب)", name_en: "1060 Diamonds (Login)", egp: 380 },
-      { id: "ffacc2180", name: "2180 جوهرة (حساب)", name_en: "2180 Diamonds (Login)", egp: 750 },
-      { id: "ffacc3240", name: "3240 جوهرة (حساب)", name_en: "3240 Diamonds (Login)", egp: 1130 },
-      { id: "ffacc5600", name: "5600 جوهرة (حساب)", name_en: "5600 Diamonds (Login)", egp: 1800 },
-      { id: "ffacc11200", name: "11200 جوهرة (حساب)", name_en: "11200 Diamonds (Login)", egp: 3550 },
-      { id: "h_ff3", type: "header", title: "العضويات والعروض الخاصة", title_en: "Memberships & Special Drops" },
-      { id: "ffw", name: "العضوية الأسبوعية +100", name_en: "Weekly Membership +100", egp: 125 },
-      { id: "ffm", name: "العضوية الشهرية +500", name_en: "Monthly Membership +500", egp: 530 },
-      { id: "ffwacc", name: "أسبوعي (حساب) +100", name_en: "Weekly (Login) +100", egp: 85 },
-      { id: "ffmacc", name: "شهري (حساب) +500", name_en: "Monthly (Login) +500", egp: 380 },
-      { id: "ffdr1", name: "دروب 1", name_en: "Airdrop Tier 1", egp: 50 },
-      { id: "ffdr2", name: "دروب 2", name_en: "Airdrop Tier 2", egp: 100 },
-      { id: "fflvl", name: "باقة المستوى (ID)", name_en: "Level Up Pass (ID)", egp: 200 }
-    ],
-    tiktok: [
-      { id: "h_tt1", type: "header", title: "أسعار عملات TikTok", title_en: "TikTok Coins Rates" },
-      { id: "tt70", name: "70 عملة", name_en: "70 Coins", egp: 60 },
-      { id: "tt200", name: "200 عملة", name_en: "200 Coins", egp: 140 },
-      { id: "tt350", name: "350 عملة", name_en: "350 Coins", egp: 230 },
-      { id: "tt500", name: "500 عملة", name_en: "500 Coins", egp: 300 },
-      { id: "tt700", name: "700 عملة", name_en: "700 Coins", egp: 440 },
-      { id: "tt1000", name: "1000 عملة", name_en: "1000 Coins", egp: 580 },
-      { id: "tt2000", name: "2000 عملة", name_en: "2000 Coins", egp: 1150 },
-      { id: "tt3000", name: "3000 عملة", name_en: "3000 Coins", egp: 1730 },
-      { id: "tt5000", name: "5000 عملة", name_en: "5000 Coins", egp: 2900 }
-    ],
-    efootball: [
-      { id: "h_ef1", type: "header", title: "أسعار كوينز eFootball", title_en: "eFootball Coins Rates" },
-      { id: "ef130", name: "130 كوين", name_en: "130 Coins", egp: 70 },
-      { id: "ef300", name: "300 كوين", name_en: "300 Coins", egp: 150 },
-      { id: "ef550", name: "550 كوين", name_en: "550 Coins", egp: 250 },
-      { id: "ef750", name: "750 كوين", name_en: "750 Coins", egp: 340 },
-      { id: "ef1040", name: "1040 كوين", name_en: "1040 Coins", egp: 450 },
-      { id: "ef2130", name: "2130 كوين", name_en: "2130 Coins", egp: 890 },
-      { id: "ef3250", name: "3250 كوين", name_en: "3250 Coins", egp: 1300 },
-      { id: "ef5700", name: "5700 كوين", name_en: "5700 Coins", egp: 2150 },
-      { id: "ef12800", name: "12800 كوين", name_en: "12800 Coins", egp: 4300 }
-    ],
-    roblox: [
-      { id: "h_rb1", type: "header", title: "أسعار روبوكس Roblox", title_en: "Roblox Robux Rates" },
-      { id: "rb80", name: "80 روبوكس", name_en: "80 Robux", egp: 60 },
-      { id: "rb160", name: "160 روبوكس", name_en: "160 Robux", egp: 120 },
-      { id: "rb400", name: "400 روبوكس", name_en: "400 Robux", egp: 240 },
-      { id: "rb800", name: "800 روبوكس", name_en: "800 Robux", egp: 480 },
-      { id: "rb1600", name: "1600 روبوكس", name_en: "1600 Robux", egp: 940 },
-      { id: "rb2400", name: "2400 روبوكس", name_en: "2400 Robux", egp: 1420 },
-      { id: "rb3200", name: "3200 روبوكس", name_en: "3200 Robux", egp: 1850 }
-    ]
-  }
+  gamesMeta: {},
+  games: {}
 };
 
 function splitFields(str) {
@@ -235,31 +99,12 @@ function mergeConfigDefaults(parsed) {
     changed = true;
   }
   if (!parsed.gamesMeta || typeof parsed.gamesMeta !== "object") {
-    parsed.gamesMeta = JSON.parse(JSON.stringify(DEFAULT_CONFIG.gamesMeta));
+    parsed.gamesMeta = {};
     changed = true;
-  } else {
-    Object.keys(DEFAULT_CONFIG.gamesMeta).forEach(gk => {
-      if (!parsed.gamesMeta[gk]) {
-        parsed.gamesMeta[gk] = JSON.parse(JSON.stringify(DEFAULT_CONFIG.gamesMeta[gk]));
-        changed = true;
-      } else {
-        const defM = DEFAULT_CONFIG.gamesMeta[gk];
-        if (!parsed.gamesMeta[gk].image && defM.image) { parsed.gamesMeta[gk].image = defM.image; changed = true; }
-        if (!parsed.gamesMeta[gk].subtitle_ar && defM.subtitle_ar) { parsed.gamesMeta[gk].subtitle_ar = defM.subtitle_ar; changed = true; }
-        if (!parsed.gamesMeta[gk].subtitle_en && defM.subtitle_en) { parsed.gamesMeta[gk].subtitle_en = defM.subtitle_en; changed = true; }
-      }
-    });
   }
-  if (!parsed.games || typeof parsed.games !== "object" || Object.keys(parsed.games).length === 0) {
-    parsed.games = JSON.parse(JSON.stringify(DEFAULT_CONFIG.games));
+  if (!parsed.games || typeof parsed.games !== "object") {
+    parsed.games = {};
     changed = true;
-  } else {
-    Object.keys(DEFAULT_CONFIG.games).forEach(gk => {
-      if (!Array.isArray(parsed.games[gk]) || parsed.games[gk].length === 0) {
-        parsed.games[gk] = JSON.parse(JSON.stringify(DEFAULT_CONFIG.games[gk]));
-        changed = true;
-      }
-    });
   }
   if (!parsed.hotDeals || typeof parsed.hotDeals !== "object") {
     parsed.hotDeals = JSON.parse(JSON.stringify(DEFAULT_CONFIG.hotDeals));
@@ -429,7 +274,7 @@ function mainAdminKeyboard(cfg) {
       ],
       [
         { text: "🔄 تحديث / مزامنة البيانات", callback_data: "sync_config" },
-        { text: "♻️ استعادة الأسعار الافتراضية", callback_data: "confirm_reset_prices" }
+        { text: "🗑️ تصفير الألعاب والأسعار", callback_data: "confirm_reset_prices" }
       ]
     ]
   };
@@ -862,11 +707,11 @@ export default {
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
-            text: "⚠️ **هل تريد استعادة قائمة الألعاب والأسعار وصورها الافتراضية؟**\n(سيتم الحفاظ على البروموكود والمحظورين وإعداداتك الأخرى)",
+            text: "⚠️ **هل تريد تصفير وحذف كل الألعاب والأقسام والأسعار الحالية لتبدأ على نظيف؟**\n(سيتم الحفاظ على البروموكود والمحظورين وإعداداتك الأخرى)",
             parse_mode: "Markdown",
             reply_markup: {
               inline_keyboard: [
-                [{ text: "✅ نعم، استعادة الأسعار الافتراضية", callback_data: "do_reset_prices" }],
+                [{ text: "✅ نعم، صفّر الألعاب والأسعار الآن", callback_data: "do_reset_prices" }],
                 [{ text: "❌ إلغاء ورجوع", callback_data: "back_main" }]
               ]
             }
@@ -880,11 +725,11 @@ export default {
           cfg.games = JSON.parse(JSON.stringify(DEFAULT_CONFIG.games));
           cfg.hotDeals = JSON.parse(JSON.stringify(DEFAULT_CONFIG.hotDeals));
           await saveConfig(env, cfg);
-          await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: "✅ تمت استعادة الأسعار الافتراضية!", show_alert: true });
+          await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: "✅ تم تصفير الألعاب والأسعار بالكامل!", show_alert: true });
           await sendTg("editMessageText", {
             chat_id: chatId,
             message_id: msgId,
-            text: ["✅ **تمت استعادة قائمة الألعاب والأسعار الافتراضية بنجاح!**", "حدّث صفحة الموقع الآن لمشاهدة الأسعار والصور الجديدة."].join(NL),
+            text: ["✅ **تم تصفير الألعاب والأسعار بالكامل!**", "تقدر دلوقتي تضيف ألعابك وأقسامك وأسعارك بنفسك من قائمة الألعاب."].join(NL),
             parse_mode: "Markdown",
             reply_markup: mainAdminKeyboard(cfg)
           });
