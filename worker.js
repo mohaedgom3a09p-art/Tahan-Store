@@ -240,6 +240,7 @@ function mainAdminKeyboard(cfg) {
       ],
       [
         { text: "📊 إحصائيات سريعة", callback_data: "show_stats" },
+        { text: "📦 الطلبات", callback_data: "menu_orders" },
         { text: "🔥 الأكثر مبيعاً / العروض", callback_data: "menu_hotdeals" }
       ],
       [
@@ -399,6 +400,52 @@ function bansKeyboard(cfg) {
   return { inline_keyboard: rows };
 }
 
+
+function orderStatusBadge(ord) {
+  const k = ord.statusKey || "pending";
+  if (k === "completed") return "✅ مكتمل";
+  if (k === "cancelled") return "❌ متكنسل";
+  return "⏳ قيد المراجعة";
+}
+
+function orderManageKeyboard(orderCode) {
+  return {
+    inline_keyboard: [
+      [
+        { text: "⏳ قيد المراجعة", callback_data: `ord_st:pending:${orderCode}` },
+        { text: "✅ مكتمل", callback_data: `ord_st:completed:${orderCode}` },
+        { text: "❌ متكنسل", callback_data: `ord_st:cancelled:${orderCode}` }
+      ],
+      [
+        { text: "📋 كل الطلبات", callback_data: "menu_orders" },
+        { text: "🏠 الرئيسية", callback_data: "back_main" }
+      ]
+    ]
+  };
+}
+
+async function listRecentOrders(env, limit = 15) {
+  let codes = [];
+  try {
+    const rawIdx = await env.STORE_KV.get("orders_index");
+    if (rawIdx) codes = JSON.parse(rawIdx);
+  } catch (e) {}
+  if (!Array.isArray(codes) || codes.length === 0) {
+    try {
+      const listed = await env.STORE_KV.list({ prefix: "order_" });
+      codes = (listed.keys || []).map(k => k.name.replace(/^order_/, ""));
+    } catch (e) {}
+  }
+  const orders = [];
+  for (const c of codes.slice(0, limit)) {
+    const raw = await env.STORE_KV.get(`order_${c}`);
+    if (raw) {
+      try { orders.push(JSON.parse(raw)); } catch (e) {}
+    }
+  }
+  return orders;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -508,10 +555,18 @@ export default {
           ip: clientIp,
           location: `${city} - ${country}`,
           device: deviceInfo,
-          status: "قيد المراجعة وتأكيد التحويل",
+          statusKey: "pending",
+          status: "قيد المراجعة",
+          cancelReason: "",
           createdAt: Date.now()
         };
         await env.STORE_KV.put(`order_${orderCode}`, JSON.stringify(orderRecord));
+        try {
+          const rawIdx = await env.STORE_KV.get("orders_index");
+          const idxArr = rawIdx ? JSON.parse(rawIdx) : [];
+          const nextIdx = [orderCode, ...idxArr.filter(c => c !== orderCode)].slice(0, 50);
+          await env.STORE_KV.put("orders_index", JSON.stringify(nextIdx));
+        } catch (e) {}
 
         const amountSummaryLine = paymentMethod === "بينانس"
           ? `💰 **المطلوب تحويله:** $${totalUsd} (${totalEgp} ج)`
@@ -529,10 +584,21 @@ export default {
           `🌐 **IP:** \`${clientIp}\` (${city} - ${country})`
         ].filter(Boolean);
 
+        const orderReplyMarkup = JSON.stringify({
+          inline_keyboard: [
+            [
+              { text: "⏳ قيد المراجعة", callback_data: `ord_st:pending:${orderCode}` },
+              { text: "✅ مكتمل", callback_data: `ord_st:completed:${orderCode}` },
+              { text: "❌ متكنسل", callback_data: `ord_st:cancelled:${orderCode}` }
+            ]
+          ]
+        });
+
         const tgForm = new FormData();
         tgForm.append("chat_id", ADMIN_ID);
         tgForm.append("caption", captionLines.join(NL));
         tgForm.append("parse_mode", "Markdown");
+        tgForm.append("reply_markup", orderReplyMarkup);
 
         const fileName = screenshot.name || "transfer-proof.jpg";
         const fileBlob = new Blob([await screenshot.arrayBuffer()], {
@@ -865,6 +931,105 @@ export default {
             parse_mode: "Markdown",
             reply_markup: mainAdminKeyboard(cfg)
           });
+        } else if (data === "menu_orders") {
+          await env.STORE_KV.delete(`state_${chatId}`);
+          const orders = await listRecentOrders(env, 15);
+          if (!orders.length) {
+            await sendTg("editMessageText", {
+              chat_id: chatId,
+              message_id: msgId,
+              text: "📦 **لا توجد طلبات مسجلة في KV حالياً.**",
+              parse_mode: "Markdown",
+              reply_markup: {
+                inline_keyboard: [[{ text: "🏠 رجوع للرئيسية", callback_data: "back_main" }]]
+              }
+            });
+          } else {
+            const lines = ["📦 **قائمة الطلبات المحفوظة في KV (أحدث الطلبات):**", ""];
+            const kbRows = [];
+            orders.forEach((o, i) => {
+              const st = orderStatusBadge(o);
+              const reasonPart = (o.statusKey === "cancelled" && o.cancelReason) ? ` — السبب: ${o.cancelReason}` : "";
+              lines.push(`${i + 1}. \`${o.orderCode}\` | ${st} | ${o.totalEgp} ج | \`${o.senderPhone}\`${reasonPart}`);
+              kbRows.push([{ text: `📦 ${o.orderCode} (${st})`, callback_data: `ord_view:${o.orderCode}` }]);
+            });
+            kbRows.push([{ text: "🏠 رجوع للرئيسية", callback_data: "back_main" }]);
+            await sendTg("editMessageText", {
+              chat_id: chatId,
+              message_id: msgId,
+              text: lines.join(NL),
+              parse_mode: "Markdown",
+              reply_markup: { inline_keyboard: kbRows }
+            });
+          }
+        } else if (data.startsWith("ord_view:")) {
+          const code = data.split(":")[1];
+          const rawOrd = await env.STORE_KV.get(`order_${code}`);
+          if (!rawOrd) {
+            await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: "❌ الطلب غير موجود", show_alert: true });
+          } else {
+            const o = JSON.parse(rawOrd);
+            const detailLines = [
+              `📦 **تفاصيل الطلب — \`${o.orderCode}\`**`,
+              "",
+              `📌 **الحالة:** ${orderStatusBadge(o)}`,
+              (o.statusKey === "cancelled" && o.cancelReason) ? `📝 **سبب الإلغاء:** ${o.cancelReason}` : "",
+              `💳 **وسيلة الدفع:** ${o.paymentMethod}`,
+              `📱 **رقم المحوّل منه:** \`${o.senderPhone}\``,
+              `💰 **الإجمالي:** ${o.totalEgp} ج ($${o.totalUsd})`,
+              o.appliedPromo ? `🏷️ **بروموكود خصم:** \`${o.appliedPromo}\`` : "",
+              o.cartSummary ? `🛒 **الباقات:**${NL}${o.cartSummary}` : "",
+              `🌐 **IP:** \`${o.ip || "غير معروف"}\` (${o.location || ""})`
+            ].filter(Boolean);
+            await sendTg("editMessageText", {
+              chat_id: chatId,
+              message_id: msgId,
+              text: detailLines.join(NL),
+              parse_mode: "Markdown",
+              reply_markup: orderManageKeyboard(o.orderCode)
+            });
+          }
+        } else if (data.startsWith("ord_st:")) {
+          const [, targetStatus, code] = data.split(":");
+          const rawOrd = await env.STORE_KV.get(`order_${code}`);
+          if (!rawOrd) {
+            await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: "❌ لم يتم العثور على الطلب", show_alert: true });
+            return new Response("OK");
+          }
+          const ord = JSON.parse(rawOrd);
+          if (targetStatus === "pending") {
+            ord.statusKey = "pending";
+            ord.status = "قيد المراجعة";
+            ord.cancelReason = "";
+            await env.STORE_KV.put(`order_${code}`, JSON.stringify(ord));
+            await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: `⏳ تم ضبط ${code} على: قيد المراجعة`, show_alert: true });
+            await sendTg("sendMessage", {
+              chat_id: chatId,
+              text: `⏳ تم تحديث حالة الطلب \`${code}\` إلى **قيد المراجعة** وحفظها في KV.`,
+              parse_mode: "Markdown",
+              reply_markup: orderManageKeyboard(code)
+            });
+          } else if (targetStatus === "completed") {
+            ord.statusKey = "completed";
+            ord.status = "مكتمل";
+            ord.cancelReason = "";
+            await env.STORE_KV.put(`order_${code}`, JSON.stringify(ord));
+            await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: `✅ تم ضبط ${code} على: مكتمل`, show_alert: true });
+            await sendTg("sendMessage", {
+              chat_id: chatId,
+              text: `✅ تم تحديث حالة الطلب \`${code}\` إلى **مكتمل** وحفظها في KV.`,
+              parse_mode: "Markdown",
+              reply_markup: orderManageKeyboard(code)
+            });
+          } else if (targetStatus === "cancelled") {
+            await env.STORE_KV.put(`state_${chatId}`, `wait_cancel_reason:${code}`);
+            await sendTg("answerCallbackQuery", { callback_query_id: cb.id, text: `❌ اكتب سبب إلغاء الطلب ${code}` });
+            await sendTg("sendMessage", {
+              chat_id: chatId,
+              text: `❌ **إلغاء الطلب \`${code}\`**${NL}أرسل الآن سبب إلغاء الطلب ليتم حفظه فوراً في KV وظهوره للعميل عند الاستعلام:`,
+              parse_mode: "Markdown"
+            });
+          }
         } else if (data === "show_stats") {
           const allCodes = Object.values(cfg.promoCodes || {});
           const usedCodesCount = allCodes.filter(p => isPromoUsedUp(p)).length;
@@ -1375,6 +1540,27 @@ export default {
 
         const state = await env.STORE_KV.get(`state_${chatId}`);
         if (state) {
+          if (state.startsWith("wait_cancel_reason:") && text) {
+            const code = state.split(":")[1];
+            const rawOrd = await env.STORE_KV.get(`order_${code}`);
+            if (rawOrd) {
+              const ord = JSON.parse(rawOrd);
+              ord.statusKey = "cancelled";
+              ord.status = "متكنسل";
+              ord.cancelReason = text;
+              await env.STORE_KV.put(`order_${code}`, JSON.stringify(ord));
+              await env.STORE_KV.delete(`state_${chatId}`);
+              await sendTg("sendMessage", {
+                chat_id: chatId,
+                text: [`❌ تم تحديث الطلب \`${code}\` إلى **متكنسل**`, `📝 السبب: ${text}`, "تم الحفظ في KV بنجاح."].join(NL),
+                parse_mode: "Markdown",
+                reply_markup: orderManageKeyboard(code)
+              });
+            } else {
+              await env.STORE_KV.delete(`state_${chatId}`);
+              await sendTg("sendMessage", { chat_id: chatId, text: `❌ لم يتم العثور على الطلب \`${code}\``, parse_mode: "Markdown" });
+            }
+          } else 
           if (state === "wait_hot_ribbon_text" && text) {
             cfg.hotDeals.ribbonText = text;
             cfg.hotDeals.ribbonEnabled = true;
