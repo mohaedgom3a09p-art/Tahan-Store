@@ -442,17 +442,17 @@
         .modal-card {
             background: #0d1128; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 34px;
             max-width: 480px; width: 100%; padding: 24px 20px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
-            transform: scale(0.96); transition: transform 0.2s ease; max-height: 85vh; display: flex; flex-direction: column;
+            transform: scale(0.96); transition: transform 0.2s ease; max-height: 88vh; display: flex; flex-direction: column; overflow-y: auto;
         }
         .modal-overlay.active .modal-card { transform: scale(1); }
 
         .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); flex-shrink: 0; }
         .modal-title { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 10px; color: #f8fafc; }
 
-        .close-modal-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); color: #94a3b8; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .close-modal-btn { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); color: #94a3b8; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .close-modal-btn:hover { color: #fff; background: rgba(239, 68, 68, 0.25); border-color: #ef4444; }
 
-        /* حقول نموذج الدعم الفني */
+        /* حقول نموذج الدعم الفني والتحويل */
         .support-form { display: flex; flex-direction: column; gap: 12px; text-align: inherit; }
         .support-input {
             width: 100%; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.14);
@@ -464,6 +464,84 @@
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             color: #0b1120; padding: 13px; border-radius: 999px; font-weight: 900; font-size: 15px;
             display: flex; align-items: center; justify-content: center; gap: 8px; border: none;
+        }
+
+        /* واجهة صفحة التحويل والدفع من السلة */
+        .transfer-method-pills {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .transfer-method-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 9px 10px;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #cbd5e1;
+            text-align: center;
+            transition: all 0.2s ease;
+        }
+        .transfer-method-pill.active {
+            background: linear-gradient(135deg, rgba(230, 0, 0, 0.25), rgba(139, 92, 246, 0.22));
+            border-color: #f87171;
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.25);
+        }
+        .vodafone-visual-box {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px dashed rgba(248, 113, 113, 0.55);
+            border-radius: 22px;
+            padding: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .vf-badge-card {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #e60000, #991b1b);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(230, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .screenshot-preview-box {
+            margin-top: 8px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(0, 0, 0, 0.35);
+            display: none;
+        }
+        .screenshot-preview-box img {
+            width: 100%;
+            max-height: 190px;
+            object-fit: contain;
+            display: block;
+        }
+        .generated-promo-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(99, 102, 241, 0.18));
+            border: 1.5px solid #34d399;
+            border-radius: 22px;
+            padding: 16px;
+            text-align: center;
+            margin: 12px 0;
+        }
+        .generated-promo-code {
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #fde047;
+            margin: 8px 0;
+            font-family: monospace;
         }
 
         .tabs-header { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); scrollbar-width: none; flex-shrink: 0; }
@@ -547,8 +625,13 @@
             padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 900; border: none;
         }
 
-        .cart-total-box { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 26px; padding: 14px 16px; margin-bottom: 14px; }
-        .whatsapp-checkout-btn { background: #22c55e; color: #ffffff; padding: 14px; border-radius: 999px; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .cart-total-box { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 26px; padding: 14px 16px; margin-bottom: 12px; }
+        .transfer-step-btn {
+            background: linear-gradient(135deg, #e60000, #ec4899);
+            color: #ffffff; padding: 13px; border-radius: 999px; font-weight: 900; font-size: 14px;
+            display: flex; align-items: center; justify-content: center; gap: 8px; border: none; width: 100%; margin-bottom: 8px;
+        }
+        .whatsapp-checkout-btn { background: #22c55e; color: #ffffff; padding: 12px; border-radius: 999px; font-weight: 800; font-size: 13.5px; display: flex; align-items: center; justify-content: center; gap: 8px; border: none; width: 100%; }
 
         .payment-methods-list { display: flex; flex-direction: column; gap: 13px; }
         .method-item { background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 24px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; }
@@ -843,6 +926,110 @@
         </div>
     </div>
 
+    <!-- نافذة صفحة التحويل والدفع بعد السلة -->
+    <div class="modal-overlay" id="transferModal" onclick="if(event.target.id==='transferModal') closeTransferModal()">
+        <div class="modal-card" style="max-width: 450px;">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-money-bill-transfer" style="color: #f87171;"></i>
+                    <span>صفحة التحويل وتأكيد الدفع</span>
+                </div>
+                <div class="close-modal-btn" onclick="closeTransferModal()"><i class="fa-solid fa-xmark"></i></div>
+            </div>
+
+            <div id="transferFormSection">
+                <div class="transfer-method-pills">
+                    <button type="button" id="pillVodafone" class="transfer-method-pill active" onclick="selectTransferMethod('فودافون كاش')">
+                        🔴 فودافون كاش
+                    </button>
+                    <button type="button" id="pillInstapay" class="transfer-method-pill" onclick="selectTransferMethod('إنستا باي')">
+                        ⚡ إنستا باي
+                    </button>
+                    <button type="button" id="pillOrange" class="transfer-method-pill" onclick="selectTransferMethod('أورنج كاش')">
+                        🟠 أورنج كاش
+                    </button>
+                    <button type="button" id="pillBinance" class="transfer-method-pill" onclick="selectTransferMethod('بينانس')">
+                        🟡 بينانس ID
+                    </button>
+                </div>
+
+                <!-- صورة فودافون كاش / بيانات التحويل -->
+                <div class="vodafone-visual-box">
+                    <div class="vf-badge-card" id="transferVisualCard">
+                        <div style="display:flex;align-items:center;gap:3px;font-size:18px;line-height:1;">
+                            <span id="transferVisualSymbol">🔴</span>
+                            <i id="transferVisualIcon" class="fa-solid fa-sim-card" style="font-size:14px;color:#ffffff;"></i>
+                        </div>
+                        <span id="transferVisualTag" style="font-size: 9px; font-weight: 900; color: #fff; margin-top: 4px; letter-spacing: 0.5px;">VF CASH</span>
+                    </div>
+                    <div style="flex: 1; min-width: 0;">
+                        <div class="text-xs text-slate-300 font-bold">
+                            حوّل مبلغ <span id="transferAmountText" class="text-amber-300 font-black">0 ج</span> عبر <span id="transferMethodLabel" class="text-rose-300 font-black">فودافون كاش</span>:
+                        </div>
+                        <div class="flex items-center justify-between gap-2 mt-1">
+                            <strong id="transferTargetValue" style="font-size: 16px; color: #fff; direction: ltr; font-family: monospace;">01064041272</strong>
+                            <button type="button" class="copy-btn" onclick="copyTransferTarget()">
+                                <i class="fa-regular fa-copy"></i> نسخ
+                            </button>
+                        </div>
+                        <div id="transferHelperHint" class="text-[11px] text-slate-400 mt-1">
+                            أرسل المبلغ على رقم فودافون كاش ثم ارفع سكرين التحويل بالأسفل.
+                        </div>
+                    </div>
+                </div>
+
+                <form id="transferSubmitForm" class="support-form" onsubmit="submitTransferProof(event)">
+                    <input type="text" id="transferSenderPhone" class="support-input" placeholder="رقم الهاتف / المحفظة المحوّل منها (مثال: 010xxxxxxxx)" required>
+<div>
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">
+                            <i class="fa-solid fa-image text-emerald-400"></i> ارفع صورة سكرين التحويل *
+                        </label>
+                        <input type="file" id="transferScreenshot" accept="image/*" class="support-input" style="padding: 9px 12px; font-size: 12.5px;" required onchange="previewTransferScreenshot(this)">
+                        <div id="transferPreviewBox" class="screenshot-preview-box">
+                            <img id="transferPreviewImg" src="" alt="معاينة سكرين التحويل">
+                        </div>
+                    </div>
+                    <button type="submit" id="transferSubmitBtn" class="support-submit-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>إرسال التحويل</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- شاشة نجاح الإرسال والبروموكود وإكمال الطلب عبر واتساب -->
+            <div id="transferSuccessSection" style="display: none; text-align: center;">
+                <div class="text-emerald-400 font-black text-lg mb-1.5 flex items-center justify-center gap-2">
+                    <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:rgba(16,185,129,0.2);border:1px solid #34d399;">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+                    <span>تم إرسال الطلب بنجاح</span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                    تم استلام سكرين التحويل ورقم المحوّل منه بنجاح، وهذا هو البروموكود الخاص بطلبك؛ يمكنك إكمال الطلب عبر واتساب برسالة جاهزة:
+                </p>
+                <div class="generated-promo-card">
+                    <div class="text-xs text-slate-300 font-bold">البروموكود الخاص بطلبك</div>
+                    <div id="generatedTransferPromoCode" class="generated-promo-code">TAHAN-XXXX</div>
+                    <div class="flex items-center justify-center gap-2 mt-2 flex-wrap">
+                        <button type="button" class="copy-btn" onclick="copyGeneratedPromo()">
+                            <i class="fa-regular fa-copy"></i> نسخ الكود
+                        </button>
+                        <button type="button" class="promo-apply-btn" onclick="useGeneratedPromoInCart()">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> تفعيله في السلة
+                        </button>
+                    </div>
+                </div>
+                <button type="button" id="completeOrderWhatsappBtn" class="whatsapp-checkout-btn" onclick="completeSubmittedOrderViaWhatsApp()">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>إكمال الطلب عبر واتساب</span>
+                </button>
+                <button type="button" class="mt-2.5 w-full py-2.5 rounded-full text-xs font-extrabold text-slate-300 bg-white/5 border border-white/10" onclick="closeTransferModal()">
+                    إغلاق النافذة
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- نافذة الدعم الفني داخل الموقع -->
     <div class="modal-overlay" id="supportModal" onclick="if(event.target.id==='supportModal') closeSupportModal()">
         <div class="modal-card" style="max-width: 420px;">
@@ -954,7 +1141,7 @@
         </div>
     </div>
 
-    <!-- درج سلة المشتريات + خانة البروموكود -->
+    <!-- درج سلة المشتريات + خانة البروموكود + الانتقال لصفحة التحويل -->
     <div class="cart-drawer-overlay" id="cartDrawerOverlay" onclick="if(event.target.id==='cartDrawerOverlay') closeCartDrawer()">
         <div class="cart-drawer">
             <div class="modal-header">
@@ -985,11 +1172,11 @@
                 </div>
             </div>
 
-            <button class="whatsapp-checkout-btn" id="checkoutWaBtn" onclick="checkoutViaWhatsApp()">
-                <i class="fa-brands fa-whatsapp text-xl"></i>
-                <span data-i18n="checkout_btn">إرسال الطلب عبر واتساب</span>
+            <button class="transfer-step-btn" onclick="proceedToTransferPage()">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>إتمام الدفع والتحويل (فودافون كاش / إنستا باي)</span>
             </button>
-        </div>
+</div>
     </div>
 
     <!-- نافذة طرق الدفع -->
@@ -1064,6 +1251,49 @@
     <script>
         const ORDERS_WHATSAPP_NUMBER = "201214131679";
 
+        const TRANSFER_METHODS_MAP = {
+            "فودافون كاش": {
+                target: "01064041272",
+                tag: "VF CASH",
+                symbol: "🔴",
+                iconClass: "fa-solid fa-sim-card",
+                bg: "linear-gradient(145deg, #e60000, #7f1d1d)",
+                borderColor: "rgba(248, 113, 113, 0.65)",
+                pillBg: "linear-gradient(135deg, rgba(230, 0, 0, 0.28), rgba(153, 27, 27, 0.22))",
+                hint: "حوّل المبلغ بالجنيه على رقم فودافون كاش 01064041272 ثم ارفع سكرين التحويل."
+            },
+            "إنستا باي": {
+                target: "01064041272",
+                tag: "INSTAPAY",
+                symbol: "⚡",
+                iconClass: "fa-solid fa-bolt",
+                bg: "linear-gradient(145deg, #5b21b6, #312e81)",
+                borderColor: "rgba(167, 139, 250, 0.65)",
+                pillBg: "linear-gradient(135deg, rgba(109, 40, 217, 0.3), rgba(49, 46, 129, 0.25))",
+                hint: "أتمم التحويل الفوري عبر إنستا باي إلى 01064041272 ثم ارفع سكرين التحويل."
+            },
+            "أورنج كاش": {
+                target: "01277374145",
+                tag: "ORANGE",
+                symbol: "🟠",
+                iconClass: "fa-solid fa-tower-broadcast",
+                bg: "linear-gradient(145deg, #ea580c, #9a3412)",
+                borderColor: "rgba(251, 146, 60, 0.65)",
+                pillBg: "linear-gradient(135deg, rgba(255, 121, 0, 0.28), rgba(154, 52, 18, 0.22))",
+                hint: "حوّل المبلغ بالجنيه على رقم أورنج كاش 01277374145 ثم ارفع سكرين التحويل."
+            },
+            "بينانس": {
+                target: "1131356421",
+                tag: "USDT / ID",
+                symbol: "💲",
+                iconClass: "fa-solid fa-dollar-sign",
+                bg: "linear-gradient(145deg, #d97706, #181a20)",
+                borderColor: "rgba(250, 204, 21, 0.7)",
+                pillBg: "linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(24, 26, 32, 0.55))",
+                hint: "حوّل المبلغ بالدولار (USDT) على Binance ID: 1131356421 ثم ارفع سكرين التحويل."
+            }
+        };
+
         const cursorDot = document.getElementById('customCursorDot');
         const cursorRing = document.getElementById('customCursorRing');
         const isTouchDevice = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
@@ -1078,7 +1308,7 @@
 
         function refreshCursorHoverTargets() {
             if (isTouchDevice) return;
-            document.querySelectorAll('button, a, input, textarea, .tab-btn, .social-button, .pricing-highlight-btn, .guarantee-btn, .payment-highlight-btn, .floating-cart-trigger, .floating-wheel-trigger').forEach(el => {
+            document.querySelectorAll('button, a, input, textarea, .tab-btn, .social-button, .pricing-highlight-btn, .guarantee-btn, .payment-highlight-btn, .floating-cart-trigger, .floating-wheel-trigger, .transfer-method-pill').forEach(el => {
                 if (!el.dataset.cursorBound) {
                     el.dataset.cursorBound = "1";
                     el.addEventListener('mouseenter', () => cursorRing.classList.add('hovered'));
@@ -1233,63 +1463,18 @@
             }
         };
 
-        let USD_FIXED_RATE = 50.0;
+        let USD_FIXED_RATE = 55.0;
         let isOnline = true;
         let wheelConfig = { enabled: false, cooldownHours: 24, prizes: [] };
         let hotDealsConfig = {
-            enabled: true,
-            ribbonEnabled: true,
-            ribbonText: "🔥 الأكثر مبيعاً وأحدث العروض متوفرة الآن — شحن فوري ومضمون",
+            enabled: false,
+            ribbonEnabled: false,
+            ribbonText: "",
             defaultBadge: "الأكثر مبيعاً 🔥",
             items: []
         };
-        let gamesMeta = {
-            pubg: {
-                ar: "ببجي (PUBG)",
-                en: "PUBG Mobile",
-                image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80",
-                subtitle_ar: "شحن فوري بالـ ID والـ QR واشتراكات الرويال باس",
-                subtitle_en: "Instant ID & QR top-up + passes"
-            },
-            freefire: {
-                ar: "فري فاير (Free Fire)",
-                en: "Free Fire",
-                image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=900&q=80",
-                subtitle_ar: "شحن جواهر ID والحساب والعضويات والدروبات",
-                subtitle_en: "Diamonds ID/login top-up, memberships & drops"
-            },
-            tiktok: {
-                ar: "تيك توك (TikTok)",
-                en: "TikTok",
-                image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80",
-                subtitle_ar: "شحن عملات تيك توك بأفضل سعر وتوصيل سريع",
-                subtitle_en: "Fast TikTok coins top-up at great rates"
-            },
-            efootball: {
-                ar: "بيس (eFootball)",
-                en: "eFootball",
-                image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80",
-                subtitle_ar: "كوينز eFootball الرسمية لشحن الفرق والباقات",
-                subtitle_en: "Official eFootball coins for squads & packs"
-            },
-            roblox: {
-                ar: "روبوكس (Roblox)",
-                en: "Roblox",
-                image: "https://images.unsplash.com/photo-1552820728-8b83bb6b773f?auto=format&fit=crop&w=900&q=80",
-                subtitle_ar: "شحن روبوكس مضمون وسريع لجميع الحسابات",
-                subtitle_en: "Fast and reliable Robux top-up"
-            }
-        };
-        let gamesData = {
-            pubg: [
-                { type: 'header', title: 'أسعار PUBG ID', title_en: 'PUBG Mobile ID Prices' },
-                { id: 'p35', name: '35 شدة', name_en: '35 UC', egp: 35 },
-                { id: 'p60', name: '60 شدة', name_en: '60 UC', egp: 60 },
-                { id: 'p325', name: '325 شدة', name_en: '325 UC', egp: 250 },
-                { id: 'p660', name: '660 شدة', name_en: '660 UC', egp: 490 }
-            ],
-            freefire: [], tiktok: [], efootball: [], roblox: []
-        };
+        let gamesMeta = {};
+        let gamesData = {};
 
         async function loadLiveConfigFromBot() {
             try {
@@ -1315,10 +1500,18 @@
                     isOnline = cfg.isOnline;
                     updateStatusUI();
                 }
-                if (cfg.usdRate) USD_FIXED_RATE = parseFloat(cfg.usdRate) || 50.0;
-                if (cfg.hotDeals && typeof cfg.hotDeals === 'object') hotDealsConfig = cfg.hotDeals;
-                if (cfg.gamesMeta && Object.keys(cfg.gamesMeta).length > 0) gamesMeta = cfg.gamesMeta;
-                if (cfg.games && Object.keys(cfg.games).length > 0) gamesData = cfg.games;
+                if (cfg.usdRate) USD_FIXED_RATE = parseFloat(cfg.usdRate) || 55.0;
+                if (cfg.hotDeals && typeof cfg.hotDeals === 'object') {
+                    hotDealsConfig = {
+                        enabled: Boolean(cfg.hotDeals.enabled && Array.isArray(cfg.hotDeals.items) && cfg.hotDeals.items.length > 0),
+                        ribbonEnabled: Boolean(cfg.hotDeals.ribbonEnabled && cfg.hotDeals.ribbonText),
+                        ribbonText: cfg.hotDeals.ribbonText || "",
+                        defaultBadge: cfg.hotDeals.defaultBadge || "الأكثر مبيعاً 🔥",
+                        items: Array.isArray(cfg.hotDeals.items) ? cfg.hotDeals.items : []
+                    };
+                }
+                gamesMeta = (cfg.gamesMeta && typeof cfg.gamesMeta === 'object') ? cfg.gamesMeta : {};
+                gamesData = (cfg.games && typeof cfg.games === 'object') ? cfg.games : {};
 
                 if (cfg.ticker && cfg.ticker.enabled && cfg.ticker.text) {
                     document.getElementById('newsTickerText').innerText = cfg.ticker.text;
@@ -1447,7 +1640,7 @@
             const keys = Object.keys(gamesMeta);
             const hasHot = hotDealsConfig && hotDealsConfig.enabled;
             if (!hasHot && currentActiveGame === 'hotdeals') {
-                currentActiveGame = keys[0] || 'pubg';
+                currentActiveGame = keys[0] || 'freefire';
             }
             header.innerHTML = '';
 
@@ -1650,6 +1843,19 @@
         let cart = JSON.parse(localStorage.getItem('tahan_cart_items') || '[]');
         let appliedPromo = JSON.parse(localStorage.getItem('tahan_applied_promo') || 'null');
 
+        function getCartTotals() {
+            let rawTotalEgp = 0;
+            cart.forEach(item => {
+                rawTotalEgp += Number(item.egp || 0) * Number(item.qty || 1);
+            });
+            let finalEgp = rawTotalEgp;
+            if (appliedPromo && appliedPromo.discountPercent > 0) {
+                const discountAmount = Math.round(rawTotalEgp * (appliedPromo.discountPercent / 100));
+                finalEgp = Math.max(0, rawTotalEgp - discountAmount);
+            }
+            return { rawTotalEgp, finalEgp };
+        }
+
         function saveCart() {
             localStorage.setItem('tahan_cart_items', JSON.stringify(cart));
             updateCartBadge();
@@ -1679,10 +1885,11 @@
             }
         }
 
-        async function applyPromoCode() {
+        async function applyPromoCode(overrideCode) {
             const input = document.getElementById('promoCodeInput');
-            const code = input.value.trim().toUpperCase();
+            const code = (overrideCode || input.value || '').trim().toUpperCase();
             if (!code) return;
+            input.value = code;
             playCyberClick();
 
             try {
@@ -1742,12 +1949,10 @@
                 return;
             }
             const fragment = document.createDocumentFragment();
-            let rawTotalEgp = 0;
             const isEn = (currentLang === 'en');
 
             cart.forEach(item => {
                 const itemTotal = item.egp * item.qty;
-                rawTotalEgp += itemTotal;
                 const gInfo = gamesMeta[item.gameKey] || { ar: item.gameKey, en: item.gameKey };
                 const gameName = isEn ? gInfo.en : gInfo.ar;
                 const displayName = isEn ? (item.name_en || item.name) : item.name;
@@ -1770,10 +1975,8 @@
             container.innerHTML = '';
             container.appendChild(fragment);
 
-            let finalEgp = rawTotalEgp;
+            const { rawTotalEgp, finalEgp } = getCartTotals();
             if (appliedPromo && appliedPromo.discountPercent > 0) {
-                const discountAmount = Math.round(rawTotalEgp * (appliedPromo.discountPercent / 100));
-                finalEgp = Math.max(0, rawTotalEgp - discountAmount);
                 totalEgpDisplay.innerHTML = `<span class="line-through text-xs text-slate-500 ml-1">${rawTotalEgp} ج</span> <span class="text-emerald-400 font-black">${finalEgp} ج</span> <span class="text-[11px] text-amber-300">(-${appliedPromo.discountPercent}%)</span>`;
             } else {
                 totalEgpDisplay.innerText = `${finalEgp} ج`;
@@ -1782,61 +1985,213 @@
             refreshCursorHoverTargets();
         }
 
-        async function checkoutViaWhatsApp() {
-            if (cart.length === 0) return showToast(currentLang === 'ar' ? 'السلة فارغة!' : 'Cart is empty!');
+        // الانتقال من السلة إلى صفحة التحويل (فودافون كاش / إنستا باي / أورنج / بينانس)
+        let currentTransferMethod = "فودافون كاش";
+        let latestGeneratedPromoCode = "";
+        let lastSubmittedOrderInfo = null;
 
-            if (appliedPromo) {
-                try {
-                    const res = await fetch('/api/promo/check', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ code: appliedPromo.code })
-                    });
-                    const check = await res.json();
-                    if (!check.ok) {
-                        playCyberClick();
-                        alert(currentLang === 'ar'
-                            ? `⚠️ عذراً! البروموكود (${appliedPromo.code}) تم تحديده كمستخدم بالفعل ولا يمكن إتمام الطلب به.
-سيتم إلغاء الكود من السلة.`
-                            : `⚠️ Sorry! Promo code (${appliedPromo.code}) is already marked as USED.`);
-                        removePromoCode();
-                        return;
-                    }
-                } catch (e) {}
+        function formatUsdAmount(egpAmount) {
+            const rate = parseFloat(USD_FIXED_RATE) || 55.0;
+            return (Number(egpAmount || 0) / rate).toFixed(2);
+        }
+
+        function updateTransferAmountDisplay() {
+            const { finalEgp } = getCartTotals();
+            const usdVal = formatUsdAmount(finalEgp);
+            const amountEl = document.getElementById("transferAmountText");
+            if (!amountEl) return;
+            if (currentTransferMethod === "بينانس") {
+                amountEl.innerHTML = `$${usdVal} <span style="color:#cbd5e1;font-size:11.5px;">(${finalEgp} ج)</span>`;
+            } else {
+                amountEl.innerHTML = `${finalEgp} ج <span style="color:#6ee7b7;font-size:11.5px;">($${usdVal})</span>`;
             }
+        }
 
-            playSuccessSound();
-            let rawTotalEgp = 0, itemsText = "";
-            const isEn = (currentLang === 'en');
-            cart.forEach((item, idx) => {
-                const itemTotal = item.egp * item.qty;
-                rawTotalEgp += itemTotal;
-                const gInfo = gamesMeta[item.gameKey] || { ar: item.gameKey, en: item.gameKey };
-                const gameName = isEn ? gInfo.en : gInfo.ar;
-                const displayName = isEn ? (item.name_en || item.name) : item.name;
-                itemsText += `
-${idx + 1}. [${gameName}] - ${displayName} (×${item.qty}) = ${itemTotal} ج`;
+        function selectTransferMethod(methodName) {
+            playCyberClick();
+            currentTransferMethod = methodName;
+            const info = TRANSFER_METHODS_MAP[methodName] || TRANSFER_METHODS_MAP["فودافون كاش"];
+
+            const pillMap = {
+                "فودافون كاش": "pillVodafone",
+                "إنستا باي": "pillInstapay",
+                "أورنج كاش": "pillOrange",
+                "بينانس": "pillBinance"
+            };
+
+            Object.entries(pillMap).forEach(([mName, elId]) => {
+                const pillEl = document.getElementById(elId);
+                if (!pillEl) return;
+                const mInfo = TRANSFER_METHODS_MAP[mName];
+                const isSelected = (mName === methodName);
+                pillEl.classList.toggle("active", isSelected);
+                if (isSelected && mInfo) {
+                    pillEl.style.background = mInfo.pillBg;
+                    pillEl.style.borderColor = mInfo.borderColor;
+                } else {
+                    pillEl.style.background = "";
+                    pillEl.style.borderColor = "";
+                }
             });
 
-            let finalEgp = rawTotalEgp;
-            let promoLine = "";
-            if (appliedPromo) {
-                if (appliedPromo.discountPercent > 0) {
-                    finalEgp = Math.max(0, Math.round(rawTotalEgp * (1 - appliedPromo.discountPercent / 100)));
-                }
-                promoLine = `
-🎟️ البروموكود: ${appliedPromo.code} (${appliedPromo.prize})`;
+            document.getElementById("transferMethodLabel").innerText = methodName;
+            document.getElementById("transferTargetValue").innerText = info.target;
+            document.getElementById("transferVisualSymbol").innerText = info.symbol;
+            document.getElementById("transferVisualIcon").className = info.iconClass;
+            document.getElementById("transferVisualTag").innerText = info.tag;
+            const visualCard = document.getElementById("transferVisualCard");
+            visualCard.style.background = info.bg;
+            visualCard.style.borderColor = info.borderColor;
+            document.getElementById("transferHelperHint").innerText = info.hint;
+            updateTransferAmountDisplay();
+        }
+
+        function copyTransferTarget() {
+            const val = document.getElementById("transferTargetValue").innerText;
+            copyToClipboard(val, `بيانات ${currentTransferMethod}`, currentTransferMethod);
+        }
+
+        function proceedToTransferPage() {
+            if (cart.length === 0) {
+                return showToast(currentLang === 'ar' ? 'أضف باقة للسلة أولاً!' : 'Add an item to cart first!');
+            }
+            playCyberClick();
+            updateTransferAmountDisplay();
+            document.getElementById("transferFormSection").style.display = "block";
+            document.getElementById("transferSuccessSection").style.display = "none";
+            selectTransferMethod(currentTransferMethod);
+            closeCartDrawer();
+            document.getElementById("transferModal").classList.add("active");
+            refreshCursorHoverTargets();
+        }
+
+        function closeTransferModal() {
+            playCyberClick();
+            document.getElementById("transferModal").classList.remove("active");
+        }
+
+        function previewTransferScreenshot(input) {
+            const file = input.files && input.files[0];
+            const box = document.getElementById("transferPreviewBox");
+            const img = document.getElementById("transferPreviewImg");
+            if (!file) {
+                box.style.display = "none";
+                img.src = "";
+                return;
+            }
+            img.src = URL.createObjectURL(file);
+            box.style.display = "block";
+        }
+
+        async function submitTransferProof(e) {
+            e.preventDefault();
+            const senderPhone = document.getElementById("transferSenderPhone").value.trim();
+            const fileInput = document.getElementById("transferScreenshot");
+            const file = fileInput.files && fileInput.files[0];
+            const btn = document.getElementById("transferSubmitBtn");
+
+            if (!senderPhone) {
+                return showToast("يرجى إدخال رقم المحوّل منه!");
+            }
+            if (!file) {
+                return showToast("يرجى رفع صورة سكرين التحويل!");
             }
 
-            const totalUsd = (finalEgp / USD_FIXED_RATE).toFixed(2);
-            const message = currentLang === 'ar'
-                ? `السلام عليكم، عايز أطلب الباقات دي من Tahan Store:${itemsText}${promoLine}
+            const { finalEgp } = getCartTotals();
+            const totalUsd = formatUsdAmount(finalEgp);
+            const cartSummary = cart.map((item, idx) => {
+                const gInfo = gamesMeta[item.gameKey] || { ar: item.gameKey };
+                const itemEgp = item.egp * item.qty;
+                const itemUsd = formatUsdAmount(itemEgp);
+                return `${idx + 1}. [${gInfo.ar}] ${item.name} ×${item.qty} = ${itemEgp} ج ($${itemUsd})`;
+            }).join("\n");
 
-💰 الإجمالي: ${finalEgp} ج.م ($${totalUsd})`
-                : `Hello, I want to order from Tahan Store:${itemsText}${promoLine}
+            const fd = new FormData();
+            fd.append("paymentMethod", currentTransferMethod);
+            fd.append("senderPhone", senderPhone);
+            fd.append("cartSummary", cartSummary);
+            fd.append("totalEgp", String(finalEgp));
+            fd.append("totalUsd", String(totalUsd));
+            fd.append("appliedPromo", appliedPromo ? appliedPromo.code : "");
+            fd.append("screenshot", file);
 
-💰 Total: ${finalEgp} EGP ($${totalUsd})`;
+            btn.disabled = true;
+            btn.style.opacity = "0.65";
+
+            try {
+                const res = await fetch("/api/submit-order", {
+                    method: "POST",
+                    body: fd
+                });
+                const data = await res.json();
+                if (data.ok && data.promoCode) {
+                    playSuccessSound();
+                    latestGeneratedPromoCode = data.promoCode;
+                    lastSubmittedOrderInfo = {
+                        promoCode: data.promoCode,
+                        paymentMethod: currentTransferMethod,
+                        senderPhone,
+                        totalEgp: finalEgp,
+                        totalUsd,
+                        cartSummary,
+                        appliedPromo: appliedPromo ? appliedPromo.code : ""
+                    };
+                    document.getElementById("generatedTransferPromoCode").innerText = data.promoCode;
+                    document.getElementById("transferFormSection").style.display = "none";
+                    document.getElementById("transferSuccessSection").style.display = "block";
+                    document.getElementById("transferSubmitForm").reset();
+                    document.getElementById("transferPreviewBox").style.display = "none";
+                    showToast("تم إرسال الطلب بنجاح ✓");
+                } else {
+                    showToast(data.error || "حدث خطأ أثناء إرسال التحويل");
+                }
+            } catch (err) {
+                showToast("تعذر الاتصال بالسيرفر أثناء رفع السكرين");
+            } finally {
+                btn.disabled = false;
+                btn.style.opacity = "1";
+            }
+        }
+
+        function completeSubmittedOrderViaWhatsApp() {
+            playSuccessSound();
+            const info = lastSubmittedOrderInfo || {};
+            const promoCode = info.promoCode || latestGeneratedPromoCode || "";
+            const method = info.paymentMethod || currentTransferMethod;
+            const phone = info.senderPhone || "";
+            const egp = info.totalEgp ?? getCartTotals().finalEgp;
+            const usd = info.totalUsd || formatUsdAmount(egp);
+            const items = info.cartSummary || cart.map((item, idx) => {
+                const gInfo = gamesMeta[item.gameKey] || { ar: item.gameKey };
+                const itemEgp = item.egp * item.qty;
+                return `${idx + 1}. [${gInfo.ar}] ${item.name} ×${item.qty} = ${itemEgp} ج ($${formatUsdAmount(itemEgp)})`;
+            }).join("\n");
+
+            const lines = [
+                "السلام عليكم، تم إرسال سكرين التحويل على الموقع وأرغب في إكمال طلبي من Tahan Store:",
+                promoCode ? `🎟️ البروموكود: ${promoCode}` : "",
+                `💳 وسيلة التحويل: ${method}`,
+                phone ? `📱 رقم المحوّل منه: ${phone}` : "",
+                items ? `🛒 الباقات:${String.fromCharCode(10)}${items}` : "",
+                method === "بينانس"
+                    ? `💰 المطلوب تحويله: $${usd} (${egp} ج.م)`
+                    : `💰 الإجمالي: ${egp} ج.م ($${usd})`
+            ].filter(Boolean);
+
+            const message = lines.join("\n");
             window.open(`https://wa.me/${ORDERS_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function copyGeneratedPromo() {
+            if (!latestGeneratedPromoCode) return;
+            copyToClipboard(latestGeneratedPromoCode, "البروموكود", "Promo Code");
+        }
+
+        function useGeneratedPromoInCart() {
+            if (!latestGeneratedPromoCode) return;
+            closeTransferModal();
+            openCartDrawer();
+            applyPromoCode(latestGeneratedPromoCode);
         }
 
         // عجلة الحظ
@@ -1968,7 +2323,7 @@ ${idx + 1}. [${gameName}] - ${displayName} (×${item.qty}) = ${itemTotal} ج`;
 
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                closePricingModal(); closeCartDrawer(); closePaymentModal(); closeShareModal(); closeWheelModal(); closeSupportModal();
+                closePricingModal(); closeCartDrawer(); closePaymentModal(); closeShareModal(); closeWheelModal(); closeSupportModal(); closeTransferModal();
             }
         });
 
