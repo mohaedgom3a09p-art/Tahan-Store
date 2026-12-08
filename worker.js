@@ -496,21 +496,22 @@ export default {
           });
         }
 
-        const promoCode = "TAHAN-" + Math.floor(1000 + Math.random() * 9000);
-        cfg.promoCodes[promoCode] = {
-          prize: "كود متابعة وتأكيد طلب 🎟️",
-          discountPercent: 0,
-          orderTotalEgp: totalEgp,
-          orderTotalUsd: totalUsd,
+        const orderCode = "ORD-" + Math.floor(1000 + Math.random() * 9000);
+        const orderRecord = {
+          orderCode,
           paymentMethod,
           senderPhone,
-          maxUses: 1,
-          usesCount: 0,
-          used: false,
+          totalEgp,
+          totalUsd,
+          appliedPromo,
+          cartSummary,
           ip: clientIp,
+          location: `${city} - ${country}`,
+          device: deviceInfo,
+          status: "قيد المراجعة وتأكيد التحويل",
           createdAt: Date.now()
         };
-        await saveConfig(env, cfg);
+        await env.STORE_KV.put(`order_${orderCode}`, JSON.stringify(orderRecord));
 
         const amountSummaryLine = paymentMethod === "بينانس"
           ? `💰 **المطلوب تحويله:** $${totalUsd} (${totalEgp} ج)`
@@ -519,11 +520,11 @@ export default {
         const captionLines = [
           "💸 **إشعار تحويل جديد — Tahan Store**",
           "",
-          `🎟️ **البروموكود المولد:** \`${promoCode}\``,
+          `🔎 **كود تتبع الطلب:** \`${orderCode}\``,
           `💳 **وسيلة الدفع:** ${paymentMethod}`,
           `📱 **رقم المحوّل منه:** \`${senderPhone}\``,
           amountSummaryLine,
-          appliedPromo ? `🏷️ **كود مستخدم بالسلة:** \`${appliedPromo}\`` : "",
+          appliedPromo ? `🏷️ **بروموكود خصم مستخدم:** \`${appliedPromo}\`` : "",
           cartSummary ? `🛒 **تفاصيل السلة:**${NL}${cartSummary}` : "",
           `🌐 **IP:** \`${clientIp}\` (${city} - ${country})`
         ].filter(Boolean);
@@ -554,7 +555,7 @@ export default {
 
         return new Response(JSON.stringify({
           ok: true,
-          promoCode,
+          orderCode,
           paymentMethod,
           senderPhone
         }), {
@@ -562,6 +563,35 @@ export default {
         });
       } catch (e) {
         return new Response(JSON.stringify({ ok: false, error: "حدث خطأ أثناء معالجة التحويل." }), {
+          status: 500,
+          headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+        });
+      }
+    }
+
+    if (url.pathname === "/api/order/lookup" && request.method === "POST") {
+      try {
+        const body = await request.json();
+        const code = String(body.orderCode || "").trim().toUpperCase();
+        if (!code) {
+          return new Response(JSON.stringify({ ok: false, error: "أدخل كود الطلب أولاً" }), {
+            status: 400,
+            headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+          });
+        }
+        const rawOrder = await env.STORE_KV.get(`order_${code}`);
+        if (!rawOrder) {
+          return new Response(JSON.stringify({ ok: false, error: "لم يتم العثور على طلب بهذا الكود" }), {
+            status: 404,
+            headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+          });
+        }
+        const ord = JSON.parse(rawOrder);
+        return new Response(JSON.stringify({ ok: true, order: ord }), {
+          headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+        });
+      } catch (e) {
+        return new Response(JSON.stringify({ ok: false, error: "حدث خطأ أثناء البحث عن الطلب" }), {
           status: 500,
           headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
         });
@@ -1300,6 +1330,38 @@ export default {
         }
 
         const text = (msg.text || "").trim();
+        const orderMatch = text.match(/^(?:\/order\s+)?(ORD-\d{4,})$/i);
+        if (orderMatch) {
+          const lookupCode = orderMatch[1].toUpperCase();
+          const rawOrd = await env.STORE_KV.get(`order_${lookupCode}`);
+          if (!rawOrd) {
+            await sendTg("sendMessage", {
+              chat_id: chatId,
+              text: `❌ لا يوجد طلب مسجل بالكود \`${lookupCode}\``,
+              parse_mode: "Markdown"
+            });
+          } else {
+            const ord = JSON.parse(rawOrd);
+            const infoLines = [
+              `📦 **بيانات الطلب — \`${ord.orderCode}\`**`,
+              "",
+              `📌 **الحالة:** ${ord.status || "قيد المراجعة"}`,
+              `💳 **وسيلة الدفع:** ${ord.paymentMethod}`,
+              `📱 **رقم المحوّل منه:** \`${ord.senderPhone}\``,
+              `💰 **الإجمالي:** ${ord.totalEgp} ج ($${ord.totalUsd})`,
+              ord.appliedPromo ? `🏷️ **بروموكود خصم:** \`${ord.appliedPromo}\`` : "",
+              ord.cartSummary ? `🛒 **الباقات:**${NL}${ord.cartSummary}` : "",
+              `🌐 **IP:** \`${ord.ip || "غير معروف"}\` (${ord.location || ""})`,
+              `📱 **الجهاز:** ${ord.device || ""}`
+            ].filter(Boolean);
+            await sendTg("sendMessage", {
+              chat_id: chatId,
+              text: infoLines.join(NL),
+              parse_mode: "Markdown"
+            });
+          }
+          return new Response("OK");
+        }
         if (text === "/start" || text === "/panel") {
           await env.STORE_KV.delete(`state_${chatId}`);
           await sendTg("sendMessage", {
