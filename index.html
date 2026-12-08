@@ -871,6 +871,18 @@
                 <i class="fa-solid fa-chevron-left arrow-icon" style="font-size: 13px; color: #cbd5e1;"></i>
             </div>
 
+            <!-- زر الاستعلام عن طلبك -->
+            <div class="payment-highlight-btn" onclick="openOrderLookupModal()" style="background: linear-gradient(135deg, rgba(56,189,248,.22), rgba(16,185,129,.12)); border-color: rgba(56, 189, 248, 0.4);">
+                <div class="btn-left-content">
+                    <div class="payment-icon-box" style="background: linear-gradient(135deg, #0284c7, #10b981);"><i class="fa-solid fa-magnifying-glass-location"></i></div>
+                    <div>
+                        <div style="font-weight: 800; font-size: 14.5px;">الاستعلام عن طلبك</div>
+                        <div style="font-size: 11.5px; color: #bae6fd;">متابعة حالة الطلب بالكود (قيد المراجعة / مكتمل / متكنسل)</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-chevron-left arrow-icon" style="font-size: 13px; color: #bae6fd;"></i>
+            </div>
+
             <!-- روابط السوشيال ميديا والدعم الداخلي -->
             <div class="links-wrapper">
                 <div onclick="openSupportModal()" class="social-button btn-support">
@@ -1025,6 +1037,31 @@
                     إغلاق النافذة
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- نافذة الاستعلام عن طلبك -->
+    <div class="modal-overlay" id="orderLookupModal" onclick="if(event.target.id==='orderLookupModal') closeOrderLookupModal()">
+        <div class="modal-card" style="max-width: 430px;">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-magnifying-glass-location" style="color: #38bdf8;"></i>
+                    <span>الاستعلام عن طلبك</span>
+                </div>
+                <div class="close-modal-btn" onclick="closeOrderLookupModal()"><i class="fa-solid fa-xmark"></i></div>
+            </div>
+
+            <div class="text-xs text-slate-400 mb-3">أدخل كود الطلب (مثال: ORD-1234) لمعرفة حالته الحالية وأي تفاصيل أو سبب إلغاء.</div>
+
+            <form class="support-form" onsubmit="submitStandaloneOrderLookup(event)">
+                <input type="text" id="standaloneOrderCodeInput" class="support-input" placeholder="كود الطلب (مثال: ORD-4821)" style="text-transform: uppercase; font-family: monospace;" required>
+                <button type="submit" id="standaloneOrderLookupBtn" class="support-submit-btn">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <span>بحث عن حالة الطلب</span>
+                </button>
+            </form>
+
+            <div id="standaloneOrderResultBox" class="mt-4 text-right text-xs text-slate-200 bg-black/35 border border-white/10 rounded-2xl p-3.5 hidden"></div>
         </div>
     </div>
 
@@ -2193,6 +2230,34 @@
             copyToClipboard(latestGeneratedPromoCode, "كود تتبع الطلب", "Order Code");
         }
 
+        function formatOrderStatusDisplay(o) {
+            const k = o.statusKey || "";
+            if (k === "completed" || o.status === "مكتمل") {
+                return { label: "مكتمل", colorClass: "text-emerald-400", badge: "✅ مكتمل" };
+            }
+            if (k === "cancelled" || o.status === "متكنسل") {
+                return { label: "متكنسل", colorClass: "text-rose-400", badge: "❌ متكنسل" };
+            }
+            return { label: o.status || "قيد المراجعة", colorClass: "text-amber-300", badge: `⏳ ${o.status || "قيد المراجعة"}` };
+        }
+
+        function renderOrderDetailsHtml(o) {
+            const st = formatOrderStatusDisplay(o);
+            const reasonHtml = (st.label === "متكنسل" && o.cancelReason)
+                ? `<div class="mt-1.5 p-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-200"><b>سبب الإلغاء:</b> ${o.cancelReason}</div>`
+                : "";
+            return `
+                <div class="font-black text-sky-300 mb-1.5">تفاصيل الطلب (${o.orderCode})</div>
+                <div>• الحالة: <b class="${st.colorClass}">${st.badge}</b></div>
+                ${reasonHtml}
+                <div>• وسيلة الدفع: <b>${o.paymentMethod}</b></div>
+                <div>• رقم المحوّل منه: <b dir="ltr">${o.senderPhone}</b></div>
+                <div>• الإجمالي: <b>${o.totalEgp} ج ($${o.totalUsd})</b></div>
+                ${o.appliedPromo ? `<div>• بروموكود خصم: <b>${o.appliedPromo}</b></div>` : ""}
+                ${o.cartSummary ? `<div class="mt-1.5 whitespace-pre-line text-[11px] text-slate-300 border-t border-white/10 pt-1.5">${o.cartSummary}</div>` : ""}
+            `;
+        }
+
         async function lookupOrderByCode() {
             const box = document.getElementById("orderLookupResultBox");
             if (!latestGeneratedPromoCode || !box) return;
@@ -2210,18 +2275,62 @@
                     box.innerHTML = `<div class="text-rose-400 font-bold">${data.error || "تعذر العثور على الطلب"}</div>`;
                     return;
                 }
-                const o = data.order;
-                box.innerHTML = `
-                    <div class="font-black text-emerald-300 mb-1">تفاصيل الطلب (${o.orderCode})</div>
-                    <div>• الحالة: <b>${o.status || "قيد المراجعة"}</b></div>
-                    <div>• وسيلة الدفع: <b>${o.paymentMethod}</b></div>
-                    <div>• رقم المحوّل منه: <b dir="ltr">${o.senderPhone}</b></div>
-                    <div>• الإجمالي: <b>${o.totalEgp} ج ($${o.totalUsd})</b></div>
-                    ${o.appliedPromo ? `<div>• بروموكود خصم: <b>${o.appliedPromo}</b></div>` : ""}
-                    ${o.cartSummary ? `<div class="mt-1 whitespace-pre-line text-[11px] text-slate-300">${o.cartSummary}</div>` : ""}
-                `;
+                box.innerHTML = renderOrderDetailsHtml(data.order);
             } catch (e) {
                 box.innerHTML = `<div class="text-rose-400 font-bold">تعذر الاتصال بالسيرفر</div>`;
+            }
+        }
+
+        function openOrderLookupModal(prefillCode) {
+            playCyberClick();
+            const inp = document.getElementById("standaloneOrderCodeInput");
+            const box = document.getElementById("standaloneOrderResultBox");
+            if (inp && prefillCode) inp.value = prefillCode;
+            if (box) {
+                box.classList.add("hidden");
+                box.innerHTML = "";
+            }
+            document.getElementById("orderLookupModal").classList.add("active");
+            refreshCursorHoverTargets();
+        }
+
+        function closeOrderLookupModal() {
+            playCyberClick();
+            document.getElementById("orderLookupModal").classList.remove("active");
+        }
+
+        async function submitStandaloneOrderLookup(e) {
+            e.preventDefault();
+            const inp = document.getElementById("standaloneOrderCodeInput");
+            const btn = document.getElementById("standaloneOrderLookupBtn");
+            const box = document.getElementById("standaloneOrderResultBox");
+            const code = (inp?.value || "").trim().toUpperCase();
+            if (!code || !box) return;
+
+            playCyberClick();
+            box.classList.remove("hidden");
+            box.innerHTML = `<div class="text-slate-400">جاري الاستعلام عن الطلب ${code}...</div>`;
+            btn.disabled = true;
+            btn.style.opacity = "0.65";
+
+            try {
+                const res = await fetch("/api/order/lookup", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ orderCode: code })
+                });
+                const data = await res.json();
+                if (!data.ok || !data.order) {
+                    box.innerHTML = `<div class="text-rose-400 font-bold">${data.error || "لم يتم العثور على طلب بهذا الكود"}</div>`;
+                    return;
+                }
+                playSuccessSound();
+                box.innerHTML = renderOrderDetailsHtml(data.order);
+            } catch (err) {
+                box.innerHTML = `<div class="text-rose-400 font-bold">تعذر الاتصال بالسيرفر</div>`;
+            } finally {
+                btn.disabled = false;
+                btn.style.opacity = "1";
             }
         }
 
@@ -2354,7 +2463,7 @@
 
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                closePricingModal(); closeCartDrawer(); closePaymentModal(); closeShareModal(); closeWheelModal(); closeSupportModal(); closeTransferModal();
+                closePricingModal(); closeCartDrawer(); closePaymentModal(); closeShareModal(); closeWheelModal(); closeSupportModal(); closeTransferModal(); closeOrderLookupModal();
             }
         });
 
