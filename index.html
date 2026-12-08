@@ -956,10 +956,7 @@
                 <!-- صورة فودافون كاش / بيانات التحويل -->
                 <div class="vodafone-visual-box">
                     <div class="vf-badge-card" id="transferVisualCard">
-                        <div style="display:flex;align-items:center;gap:3px;font-size:18px;line-height:1;">
-                            <span id="transferVisualSymbol">🔴</span>
-                            <i id="transferVisualIcon" class="fa-solid fa-sim-card" style="font-size:14px;color:#ffffff;"></i>
-                        </div>
+                        <div id="transferVisualSvg" style="display:flex;align-items:center;justify-content:center;line-height:1;"></div>
                         <span id="transferVisualTag" style="font-size: 9px; font-weight: 900; color: #fff; margin-top: 4px; letter-spacing: 0.5px;">VF CASH</span>
                     </div>
                     <div style="flex: 1; min-width: 0;">
@@ -996,7 +993,7 @@
                 </form>
             </div>
 
-            <!-- شاشة نجاح الإرسال والبروموكود وإكمال الطلب عبر واتساب -->
+            <!-- شاشة نجاح الإرسال وكود تتبع الطلب وإكمال الطلب عبر واتساب -->
             <div id="transferSuccessSection" style="display: none; text-align: center;">
                 <div class="text-emerald-400 font-black text-lg mb-1.5 flex items-center justify-center gap-2">
                     <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:rgba(16,185,129,0.2);border:1px solid #34d399;">
@@ -1005,19 +1002,20 @@
                     <span>تم إرسال الطلب بنجاح</span>
                 </div>
                 <p class="text-xs text-slate-300 leading-relaxed">
-                    تم استلام سكرين التحويل ورقم المحوّل منه بنجاح، وهذا هو البروموكود الخاص بطلبك؛ يمكنك إكمال الطلب عبر واتساب برسالة جاهزة:
+                    تم استلام سكرين التحويل ورقم المحوّل منه بنجاح. احتفظ بكود تتبع الطلب التالي للاستعلام عن تفاصيله، ويمكنك إكمال الطلب عبر واتساب:
                 </p>
                 <div class="generated-promo-card">
-                    <div class="text-xs text-slate-300 font-bold">البروموكود الخاص بطلبك</div>
-                    <div id="generatedTransferPromoCode" class="generated-promo-code">TAHAN-XXXX</div>
+                    <div class="text-xs text-slate-300 font-bold">كود تتبع الطلب (للاستعلام فقط - ليس كود خصم)</div>
+                    <div id="generatedTransferPromoCode" class="generated-promo-code">ORD-XXXX</div>
                     <div class="flex items-center justify-center gap-2 mt-2 flex-wrap">
                         <button type="button" class="copy-btn" onclick="copyGeneratedPromo()">
-                            <i class="fa-regular fa-copy"></i> نسخ الكود
+                            <i class="fa-regular fa-copy"></i> نسخ كود الطلب
                         </button>
-                        <button type="button" class="promo-apply-btn" onclick="useGeneratedPromoInCart()">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i> تفعيله في السلة
+                        <button type="button" class="promo-apply-btn" onclick="lookupOrderByCode()">
+                            <i class="fa-solid fa-magnifying-glass"></i> استعلام عن الطلب
                         </button>
                     </div>
+                    <div id="orderLookupResultBox" class="mt-3 text-right text-xs text-slate-200 bg-black/35 border border-white/10 rounded-2xl p-3 hidden"></div>
                 </div>
                 <button type="button" id="completeOrderWhatsappBtn" class="whatsapp-checkout-btn" onclick="completeSubmittedOrderViaWhatsApp()">
                     <i class="fa-brands fa-whatsapp text-lg"></i>
@@ -1251,13 +1249,18 @@
     <script>
         const ORDERS_WHATSAPP_NUMBER = "201214131679";
 
+        const PAYMENT_BRAND_SVG = {
+            "فودافون كاش": `<svg viewBox="0 0 24 24" fill="#ffffff" style="width:28px;height:28px;"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.148 2.531 7.707 6.137 9.208-.088-.507-.137-1.028-.137-1.56 0-4.223 3.328-7.648 7.434-7.648.742 0 1.458.113 2.133.322C17.07 7.734 14.773 4.5 12 4.5c-4.142 0-7.5 3.358-7.5 7.5 0 2.215.961 4.204 2.49 5.584C6.388 16.326 6 14.73 6 13c0-3.314 2.686-6 6-6s6 2.686 6 6c0 1.05-.27 2.036-.745 2.894A9.972 9.972 0 0022 12c0-5.523-4.477-10-10-10z"/></svg>`,
+            "إنستا باي": `<svg viewBox="0 0 24 24" fill="none" style="width:28px;height:28px;"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="#facc15" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
+            "أورنج كاش": `<svg viewBox="0 0 24 24" fill="none" style="width:28px;height:28px;"><rect x="3" y="3" width="18" height="18" rx="4" fill="#ff7900"/><rect x="5.5" y="14" width="13" height="4.5" fill="#ffffff" rx="1"/></svg>`,
+            "بينانس": `<svg viewBox="0 0 24 24" fill="#f3ba2f" style="width:28px;height:28px;"><path d="M12 2l3.4 3.4-3.4 3.4-3.4-3.4L12 2zm6.6 6.6L22 12l-3.4 3.4-3.4-3.4 3.4-3.4zm-13.2 0L8.8 12l-3.4 3.4L2 12l3.4-3.4zm6.6 6.6l3.4 3.4-3.4 3.4-3.4-3.4 3.4-3.4zm0-4.6l2.3-2.3 2.3 2.3-2.3 2.3-2.3-2.3z"/></svg>`
+        };
+
         const TRANSFER_METHODS_MAP = {
             "فودافون كاش": {
                 target: "01064041272",
                 tag: "VF CASH",
-                symbol: "🔴",
-                iconClass: "fa-solid fa-sim-card",
-                bg: "linear-gradient(145deg, #e60000, #7f1d1d)",
+                bg: "#e60000",
                 borderColor: "rgba(248, 113, 113, 0.65)",
                 pillBg: "linear-gradient(135deg, rgba(230, 0, 0, 0.28), rgba(153, 27, 27, 0.22))",
                 hint: "حوّل المبلغ بالجنيه على رقم فودافون كاش 01064041272 ثم ارفع سكرين التحويل."
@@ -1265,9 +1268,7 @@
             "إنستا باي": {
                 target: "01064041272",
                 tag: "INSTAPAY",
-                symbol: "⚡",
-                iconClass: "fa-solid fa-bolt",
-                bg: "linear-gradient(145deg, #5b21b6, #312e81)",
+                bg: "linear-gradient(135deg, #4c1d95, #6d28d9)",
                 borderColor: "rgba(167, 139, 250, 0.65)",
                 pillBg: "linear-gradient(135deg, rgba(109, 40, 217, 0.3), rgba(49, 46, 129, 0.25))",
                 hint: "أتمم التحويل الفوري عبر إنستا باي إلى 01064041272 ثم ارفع سكرين التحويل."
@@ -1275,22 +1276,19 @@
             "أورنج كاش": {
                 target: "01277374145",
                 tag: "ORANGE",
-                symbol: "🟠",
-                iconClass: "fa-solid fa-tower-broadcast",
-                bg: "linear-gradient(145deg, #ea580c, #9a3412)",
+                bg: "#ff7900",
                 borderColor: "rgba(251, 146, 60, 0.65)",
                 pillBg: "linear-gradient(135deg, rgba(255, 121, 0, 0.28), rgba(154, 52, 18, 0.22))",
                 hint: "حوّل المبلغ بالجنيه على رقم أورنج كاش 01277374145 ثم ارفع سكرين التحويل."
             },
             "بينانس": {
-                target: "1131356421",
-                tag: "USDT / ID",
-                symbol: "💲",
-                iconClass: "fa-solid fa-dollar-sign",
-                bg: "linear-gradient(145deg, #d97706, #181a20)",
+                target: "1131356421 — Hassan El-tahan",
+                copyValue: "1131356421",
+                tag: "BINANCE ID",
+                bg: "#181a20",
                 borderColor: "rgba(250, 204, 21, 0.7)",
                 pillBg: "linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(24, 26, 32, 0.55))",
-                hint: "حوّل المبلغ بالدولار (USDT) على Binance ID: 1131356421 ثم ارفع سكرين التحويل."
+                hint: "حوّل المبلغ بالدولار (USDT) على Binance ID: 1131356421 (اسم المحفظة: Hassan El-tahan) ثم ارفع سكرين التحويل."
             }
         };
 
@@ -2035,9 +2033,13 @@
             });
 
             document.getElementById("transferMethodLabel").innerText = methodName;
-            document.getElementById("transferTargetValue").innerText = info.target;
-            document.getElementById("transferVisualSymbol").innerText = info.symbol;
-            document.getElementById("transferVisualIcon").className = info.iconClass;
+            const targetEl = document.getElementById("transferTargetValue");
+            if (methodName === "بينانس") {
+                targetEl.innerHTML = `1131356421 <span style="font-size:12px;font-weight:800;color:#fcd34d;font-family:'Readex Pro','Cairo',sans-serif;">— Hassan El-tahan</span>`;
+            } else {
+                targetEl.innerText = info.target;
+            }
+            document.getElementById("transferVisualSvg").innerHTML = PAYMENT_BRAND_SVG[methodName] || PAYMENT_BRAND_SVG["فودافون كاش"];
             document.getElementById("transferVisualTag").innerText = info.tag;
             const visualCard = document.getElementById("transferVisualCard");
             visualCard.style.background = info.bg;
@@ -2047,7 +2049,8 @@
         }
 
         function copyTransferTarget() {
-            const val = document.getElementById("transferTargetValue").innerText;
+            const info = TRANSFER_METHODS_MAP[currentTransferMethod] || {};
+            const val = info.copyValue || info.target || document.getElementById("transferTargetValue").innerText;
             copyToClipboard(val, `بيانات ${currentTransferMethod}`, currentTransferMethod);
         }
 
@@ -2124,11 +2127,12 @@
                     body: fd
                 });
                 const data = await res.json();
-                if (data.ok && data.promoCode) {
+                const returnedCode = data.orderCode || data.promoCode;
+                if (data.ok && returnedCode) {
                     playSuccessSound();
-                    latestGeneratedPromoCode = data.promoCode;
+                    latestGeneratedPromoCode = returnedCode;
                     lastSubmittedOrderInfo = {
-                        promoCode: data.promoCode,
+                        orderCode: returnedCode,
                         paymentMethod: currentTransferMethod,
                         senderPhone,
                         totalEgp: finalEgp,
@@ -2136,7 +2140,9 @@
                         cartSummary,
                         appliedPromo: appliedPromo ? appliedPromo.code : ""
                     };
-                    document.getElementById("generatedTransferPromoCode").innerText = data.promoCode;
+                    document.getElementById("orderLookupResultBox").classList.add("hidden");
+                    document.getElementById("orderLookupResultBox").innerHTML = "";
+                    document.getElementById("generatedTransferPromoCode").innerText = returnedCode;
                     document.getElementById("transferFormSection").style.display = "none";
                     document.getElementById("transferSuccessSection").style.display = "block";
                     document.getElementById("transferSubmitForm").reset();
@@ -2156,7 +2162,7 @@
         function completeSubmittedOrderViaWhatsApp() {
             playSuccessSound();
             const info = lastSubmittedOrderInfo || {};
-            const promoCode = info.promoCode || latestGeneratedPromoCode || "";
+            const orderCode = info.orderCode || info.promoCode || latestGeneratedPromoCode || "";
             const method = info.paymentMethod || currentTransferMethod;
             const phone = info.senderPhone || "";
             const egp = info.totalEgp ?? getCartTotals().finalEgp;
@@ -2169,7 +2175,7 @@
 
             const lines = [
                 "السلام عليكم، تم إرسال سكرين التحويل على الموقع وأرغب في إكمال طلبي من Tahan Store:",
-                promoCode ? `🎟️ البروموكود: ${promoCode}` : "",
+                orderCode ? `🔎 كود تتبع الطلب: ${orderCode}` : "",
                 `💳 وسيلة التحويل: ${method}`,
                 phone ? `📱 رقم المحوّل منه: ${phone}` : "",
                 items ? `🛒 الباقات:${String.fromCharCode(10)}${items}` : "",
@@ -2184,14 +2190,39 @@
 
         function copyGeneratedPromo() {
             if (!latestGeneratedPromoCode) return;
-            copyToClipboard(latestGeneratedPromoCode, "البروموكود", "Promo Code");
+            copyToClipboard(latestGeneratedPromoCode, "كود تتبع الطلب", "Order Code");
         }
 
-        function useGeneratedPromoInCart() {
-            if (!latestGeneratedPromoCode) return;
-            closeTransferModal();
-            openCartDrawer();
-            applyPromoCode(latestGeneratedPromoCode);
+        async function lookupOrderByCode() {
+            const box = document.getElementById("orderLookupResultBox");
+            if (!latestGeneratedPromoCode || !box) return;
+            playCyberClick();
+            box.classList.remove("hidden");
+            box.innerHTML = `<div class="text-slate-400">جاري البحث عن بيانات الطلب...</div>`;
+            try {
+                const res = await fetch("/api/order/lookup", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ orderCode: latestGeneratedPromoCode })
+                });
+                const data = await res.json();
+                if (!data.ok || !data.order) {
+                    box.innerHTML = `<div class="text-rose-400 font-bold">${data.error || "تعذر العثور على الطلب"}</div>`;
+                    return;
+                }
+                const o = data.order;
+                box.innerHTML = `
+                    <div class="font-black text-emerald-300 mb-1">تفاصيل الطلب (${o.orderCode})</div>
+                    <div>• الحالة: <b>${o.status || "قيد المراجعة"}</b></div>
+                    <div>• وسيلة الدفع: <b>${o.paymentMethod}</b></div>
+                    <div>• رقم المحوّل منه: <b dir="ltr">${o.senderPhone}</b></div>
+                    <div>• الإجمالي: <b>${o.totalEgp} ج ($${o.totalUsd})</b></div>
+                    ${o.appliedPromo ? `<div>• بروموكود خصم: <b>${o.appliedPromo}</b></div>` : ""}
+                    ${o.cartSummary ? `<div class="mt-1 whitespace-pre-line text-[11px] text-slate-300">${o.cartSummary}</div>` : ""}
+                `;
+            } catch (e) {
+                box.innerHTML = `<div class="text-rose-400 font-bold">تعذر الاتصال بالسيرفر</div>`;
+            }
         }
 
         // عجلة الحظ
