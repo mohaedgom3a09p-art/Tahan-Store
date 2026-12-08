@@ -8,7 +8,7 @@ const DEFAULT_CONFIG = {
   name: "Hassan El-Tahan",
   avatar: "me.jpeg",
   isOnline: true,
-  usdRate: 50.0,
+  usdRate: 55.0,
   bannedIps: [],
   notifyVisitors: true,
   promoCodes: {},
@@ -22,23 +22,16 @@ const DEFAULT_CONFIG = {
     desc: "اشحن بأكثر من 200 جنيه وادخل السحب على 325 شدة مجاناً!"
   },
   hotDeals: {
-    enabled: true,
-    ribbonEnabled: true,
-    ribbonText: "🔥 الأكثر مبيعاً وأحدث العروض متوفرة الآن — شحن فوري ومضمون",
+    enabled: false,
+    ribbonEnabled: false,
+    ribbonText: "",
     defaultBadge: "الأكثر مبيعاً 🔥",
     items: []
   },
   wheel: {
     enabled: false,
     cooldownHours: 24,
-    prizes: [
-      { label: "خصم 5%", chance: 25, discountPercent: 5, isWin: true },
-      { label: "حظ أوفر", chance: 40, discountPercent: 0, isWin: false },
-      { label: "خصم 10%", chance: 15, discountPercent: 10, isWin: true },
-      { label: "10 شدات هدية", chance: 5, discountPercent: 0, isWin: true },
-      { label: "خصم 15%", chance: 10, discountPercent: 15, isWin: true },
-      { label: "جائزة كبرى", chance: 5, discountPercent: 20, isWin: true }
-    ]
+    prizes: []
   },
   gamesMeta: {},
   games: {}
@@ -94,8 +87,8 @@ function mergeConfigDefaults(parsed) {
   if (!parsed.ticker || typeof parsed.ticker !== "object") { parsed.ticker = JSON.parse(JSON.stringify(DEFAULT_CONFIG.ticker)); changed = true; }
   if (!parsed.contest || typeof parsed.contest !== "object") { parsed.contest = JSON.parse(JSON.stringify(DEFAULT_CONFIG.contest)); changed = true; }
   if (!parsed.wheel || typeof parsed.wheel !== "object") { parsed.wheel = JSON.parse(JSON.stringify(DEFAULT_CONFIG.wheel)); changed = true; }
-  if (!Array.isArray(parsed.wheel.prizes) || parsed.wheel.prizes.length < 2) {
-    parsed.wheel.prizes = JSON.parse(JSON.stringify(DEFAULT_CONFIG.wheel.prizes));
+  if (!Array.isArray(parsed.wheel.prizes)) {
+    parsed.wheel.prizes = [];
     changed = true;
   }
   if (!parsed.gamesMeta || typeof parsed.gamesMeta !== "object") {
@@ -106,14 +99,11 @@ function mergeConfigDefaults(parsed) {
     parsed.games = {};
     changed = true;
   }
-  if (!parsed.hotDeals || typeof parsed.hotDeals !== "object") {
-    parsed.hotDeals = JSON.parse(JSON.stringify(DEFAULT_CONFIG.hotDeals));
-    changed = true;
-  }
+  if (!parsed.hotDeals || typeof parsed.hotDeals !== "object") { parsed.hotDeals = JSON.parse(JSON.stringify(DEFAULT_CONFIG.hotDeals)); changed = true; }
   if (!Array.isArray(parsed.hotDeals.items)) { parsed.hotDeals.items = []; changed = true; }
-  if (typeof parsed.hotDeals.enabled !== "boolean") { parsed.hotDeals.enabled = true; changed = true; }
-  if (typeof parsed.hotDeals.ribbonEnabled !== "boolean") { parsed.hotDeals.ribbonEnabled = true; changed = true; }
-  if (!parsed.hotDeals.ribbonText) { parsed.hotDeals.ribbonText = DEFAULT_CONFIG.hotDeals.ribbonText; changed = true; }
+  if (typeof parsed.hotDeals.enabled !== "boolean") { parsed.hotDeals.enabled = parsed.hotDeals.items.length > 0; changed = true; }
+  if (typeof parsed.hotDeals.ribbonEnabled !== "boolean") { parsed.hotDeals.ribbonEnabled = Boolean(parsed.hotDeals.ribbonText); changed = true; }
+  if (typeof parsed.hotDeals.ribbonText !== "string") { parsed.hotDeals.ribbonText = ""; changed = true; }
   if (!parsed.hotDeals.defaultBadge) { parsed.hotDeals.defaultBadge = DEFAULT_CONFIG.hotDeals.defaultBadge; changed = true; }
   return { cfg: parsed, changed };
 }
@@ -476,6 +466,106 @@ export default {
           "Access-Control-Allow-Origin": "*"
         }
       });
+    }
+
+    // استقبال إثبات التحويل (الرقم + السكرين) وتوليد بروموكود وإرسال الكل لبوت التليجرام
+    if (url.pathname === "/api/submit-order" && request.method === "POST") {
+      try {
+        const formData = await request.formData();
+        const paymentMethod = String(formData.get("paymentMethod") || "فودافون كاش").trim();
+        const senderPhone = String(formData.get("senderPhone") || "").trim();
+        const cartSummary = String(formData.get("cartSummary") || "").trim();
+        const totalEgp = String(formData.get("totalEgp") || "0").trim();
+        const rate = parseFloat(cfg.usdRate) || 55.0;
+        const rawUsd = String(formData.get("totalUsd") || "").trim();
+        const totalUsd = rawUsd || (Number(totalEgp || 0) / rate).toFixed(2);
+        const appliedPromo = String(formData.get("appliedPromo") || "").trim();
+        const screenshot = formData.get("screenshot");
+
+        if (!senderPhone) {
+          return new Response(JSON.stringify({ ok: false, error: "يرجى إدخال رقم المحوّل منه." }), {
+            status: 400,
+            headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+          });
+        }
+
+        if (!screenshot || typeof screenshot.arrayBuffer !== "function" || screenshot.size === 0) {
+          return new Response(JSON.stringify({ ok: false, error: "يرجى إرفاق صورة سكرين التحويل." }), {
+            status: 400,
+            headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+          });
+        }
+
+        const promoCode = "TAHAN-" + Math.floor(1000 + Math.random() * 9000);
+        cfg.promoCodes[promoCode] = {
+          prize: "كود متابعة وتأكيد طلب 🎟️",
+          discountPercent: 0,
+          orderTotalEgp: totalEgp,
+          orderTotalUsd: totalUsd,
+          paymentMethod,
+          senderPhone,
+          maxUses: 1,
+          usesCount: 0,
+          used: false,
+          ip: clientIp,
+          createdAt: Date.now()
+        };
+        await saveConfig(env, cfg);
+
+        const amountSummaryLine = paymentMethod === "بينانس"
+          ? `💰 **المطلوب تحويله:** $${totalUsd} (${totalEgp} ج)`
+          : `💰 **الإجمالي المطلوب:** ${totalEgp} ج ($${totalUsd})`;
+
+        const captionLines = [
+          "💸 **إشعار تحويل جديد — Tahan Store**",
+          "",
+          `🎟️ **البروموكود المولد:** \`${promoCode}\``,
+          `💳 **وسيلة الدفع:** ${paymentMethod}`,
+          `📱 **رقم المحوّل منه:** \`${senderPhone}\``,
+          amountSummaryLine,
+          appliedPromo ? `🏷️ **كود مستخدم بالسلة:** \`${appliedPromo}\`` : "",
+          cartSummary ? `🛒 **تفاصيل السلة:**${NL}${cartSummary}` : "",
+          `🌐 **IP:** \`${clientIp}\` (${city} - ${country})`
+        ].filter(Boolean);
+
+        const tgForm = new FormData();
+        tgForm.append("chat_id", ADMIN_ID);
+        tgForm.append("caption", captionLines.join(NL));
+        tgForm.append("parse_mode", "Markdown");
+
+        const fileName = screenshot.name || "transfer-proof.jpg";
+        const fileBlob = new Blob([await screenshot.arrayBuffer()], {
+          type: screenshot.type || "image/jpeg"
+        });
+        tgForm.append("photo", fileBlob, fileName);
+
+        const tgRes = await fetch(`${TG_API}/sendPhoto`, {
+          method: "POST",
+          body: tgForm
+        });
+        const tgData = await tgRes.json();
+
+        if (!tgRes.ok || !tgData.ok) {
+          return new Response(JSON.stringify({ ok: false, error: "تعذر إرسال السكرين إلى بوت التليجرام." }), {
+            status: 502,
+            headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+          });
+        }
+
+        return new Response(JSON.stringify({
+          ok: true,
+          promoCode,
+          paymentMethod,
+          senderPhone
+        }), {
+          headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+        });
+      } catch (e) {
+        return new Response(JSON.stringify({ ok: false, error: "حدث خطأ أثناء معالجة التحويل." }), {
+          status: 500,
+          headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" }
+        });
+      }
     }
 
     if (url.pathname === "/api/wheel-win" && request.method === "POST") {
