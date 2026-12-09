@@ -339,6 +339,43 @@
         .guarantee-btn > i,
         .payment-highlight-btn > i { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, 0.12); flex-shrink: 0; }
 
+        .wa-group-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            border-radius: 30px;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.24), rgba(16, 185, 129, 0.12));
+            border: 1.5px solid rgba(74, 222, 128, 0.45);
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 14px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .wa-group-btn:hover { transform: translateY(-3px); border-color: #4ade80; }
+        .wa-group-icon-box {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .wa-group-btn > i {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+            flex-shrink: 0;
+        }
+
         /* ---------- السوشيال والدعم ---------- */
         .links-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .social-button {
@@ -688,6 +725,29 @@
             .guarantee-btn         { grid-column: 3; grid-row: 2 / span 2; }
             .payment-highlight-btn { grid-column: 4; grid-row: 2 / span 2; }
 
+            .wa-group-btn {
+                grid-column: 2 / span 3;
+                grid-row: 4;
+                margin: 0;
+                padding: 13px 18px;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .wa-group-btn .btn-left-content {
+                flex-direction: row;
+                align-items: center;
+                gap: 14px;
+            }
+            .wa-group-icon-box {
+                width: 48px;
+                height: 48px;
+                font-size: 21px;
+            }
+            .wa-group-btn > i {
+                margin-top: 0;
+            }
+
             .pricing-highlight-btn .btn-left-content,
             .guarantee-btn .btn-left-content,
             .payment-highlight-btn .btn-left-content { flex-direction: column; align-items: flex-start; gap: 16px; }
@@ -700,7 +760,7 @@
 
             .links-wrapper {
                 grid-column: 2 / span 3;
-                grid-row: 4 / span 2;
+                grid-row: 5;
                 grid-template-columns: repeat(6, minmax(0, 1fr));
                 align-self: stretch;
                 gap: 10px;
@@ -882,6 +942,18 @@
                 </div>
                 <i class="fa-solid fa-chevron-left arrow-icon" style="font-size: 13px; color: #bae6fd;"></i>
             </div>
+
+            <!-- زر جروب / لينك الاستور واتساب -->
+            <a href="https://chat.whatsapp.com/DN1PI15w87s7vFJLlXsVwn" target="_blank" rel="noopener noreferrer" class="wa-group-btn" onclick="playCyberClick()">
+                <div class="btn-left-content">
+                    <div class="wa-group-icon-box"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div>
+                        <div style="font-weight: 800; font-size: 14.5px;">جروب الاستور على واتساب</div>
+                        <div style="font-size: 11.5px; color: #bbf7d0;">انضم لمتابعة العروض والباقات الجديدة أولاً بأول</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 13px; color: #bbf7d0;"></i>
+            </a>
 
             <!-- روابط السوشيال ميديا والدعم الداخلي -->
             <div class="links-wrapper">
@@ -1343,7 +1415,7 @@
 
         function refreshCursorHoverTargets() {
             if (isTouchDevice) return;
-            document.querySelectorAll('button, a, input, textarea, .tab-btn, .social-button, .pricing-highlight-btn, .guarantee-btn, .payment-highlight-btn, .floating-cart-trigger, .floating-wheel-trigger, .transfer-method-pill').forEach(el => {
+            document.querySelectorAll('button, a, input, textarea, .tab-btn, .social-button, .pricing-highlight-btn, .guarantee-btn, .payment-highlight-btn, .wa-group-btn, .floating-cart-trigger, .floating-wheel-trigger, .transfer-method-pill').forEach(el => {
                 if (!el.dataset.cursorBound) {
                     el.dataset.cursorBound = "1";
                     el.addEventListener('mouseenter', () => cursorRing.classList.add('hovered'));
